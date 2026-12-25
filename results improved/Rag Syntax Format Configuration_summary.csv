@@ -1,0 +1,4 @@
+Metric,Correct_Count,Partial_Count,Incorrect_Count,Correct_Percent,Partial_Percent,Incorrect_Percent,Total_Samples
+Syntax,82,26,42,54.67,17.33,28.0,150
+Format,150,0,0,100.0,0.0,0.0,150
+Configuration,47,61,42,31.33,40.67,28.0,150
