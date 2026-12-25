@@ -1,0 +1,73 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Set font size
+plt.rc('font', size=24)
+
+# Load both datasets
+df1 = pd.read_csv("llmdata.csv").head(90)
+df2 = pd.read_csv("llmdata_final.csv").head(90)
+
+# Label the data source
+df1['Source'] = 'llmdata.csv'
+df2['Source'] = 'llmdata_final.csv'
+
+# Process df1
+df1.loc[df1['Type'] == 5, 'Type'] = 3
+df1['total_duration_time'] = df1['total_duration_translation'] + df1['total_duration_configuration']
+df1['total_len'] = df1['translation_len'] + df1['configuration_len']
+df1['eval_count_total'] = df1['eval_count_translation'] + df1['eval_count_configuration']
+df1['eval_duration_total'] = df1['eval_duration_translation'] + df1['eval_duration_configuration']
+
+df1['normalized_translation_len'] = (df1['translation_len'] - df1['translation_len'].min()) / (df1['translation_len'].max() - df1['translation_len'].min())
+df1['normalized_translation_eval_count'] = (df1['eval_count_translation'] - df1['eval_count_translation'].min()) / (df1['eval_count_translation'].max() - df1['eval_count_translation'].min())
+df1['normalized_configuration_len'] = (df1['configuration_len'] - df1['configuration_len'].min()) / (df1['configuration_len'].max() - df1['configuration_len'].min())
+df1['normalized_configuration_eval_count'] = (df1['eval_count_configuration'] - df1['eval_count_configuration'].min()) / (df1['eval_count_configuration'].max() - df1['eval_count_configuration'].min())
+df1['normalized_total_len'] = (df1['total_len'] - df1['total_len'].min()) / (df1['total_len'].max() - df1['total_len'].min())
+df1['normalized_total_eval_count'] = (df1['eval_count_total'] - df1['eval_count_total'].min()) / (df1['eval_count_total'].max() - df1['eval_count_total'].min())
+
+df1['composite_total_score'] = (df1['normalized_total_len'] + df1['normalized_total_eval_count']) / 2
+
+# Process df2
+df2.loc[df2['Type'] == 5, 'Type'] = 3
+df2['total_duration_time'] = (df2['Translation Time'] + df2['Configuration Time']) / 60
+df2['total_len'] = df2['translation_len'] + df2['configuration_len']
+
+df2['normalized_translation_len'] = (df2['translation_len'] - df2['translation_len'].min()) / (df2['translation_len'].max() - df2['translation_len'].min())
+df2['normalized_translation_eval_count'] = (df2['Steps Time'] - df2['Steps Time'].min()) / (df2['Steps Time'].max() - df2['Steps Time'].min())
+df2['normalized_configuration_len'] = (df2['configuration_len'] - df2['configuration_len'].min()) / (df2['configuration_len'].max() - df2['configuration_len'].min())
+df2['normalized_configuration_eval_count'] = (df2['Type time'] - df2['Type time'].min()) / (df2['Type time'].max() - df2['Type time'].min())
+df2['normalized_total_len'] = (df2['total_len'] - df2['total_len'].min()) / (df2['total_len'].max() - df2['total_len'].min())
+df2['normalized_total_eval_count'] = (df2['total_duration_time'] - df2['total_duration_time'].min()) / (df2['total_duration_time'].max() - df2['total_duration_time'].min())
+
+df2['composite_total_score'] = (df2['normalized_total_len'] + df2['normalized_total_eval_count']) / 2
+
+# Combine both datasets
+common_cols = ['composite_total_score', 'total_duration_time', 'Type', 'Source']
+combined_df = pd.concat([df1[common_cols], df2[common_cols]], ignore_index=True)
+
+# Define mappings
+category_names = {1: 'CP', 2: 'RP', 3: 'ACL', 4: 'TN'}
+colors = {1: 'blue', 2: 'orange', 3: 'red', 4: 'green'}
+
+# Plot
+plt.figure(figsize=(12, 8))
+for category in sorted(combined_df['Type'].unique()):
+    subset = combined_df[combined_df['Type'] == category]
+    sns.scatterplot(
+        data=subset,
+        x='composite_total_score',
+        y='total_duration_time',
+        hue='Source',
+        style='Source',
+        color=colors.get(category, 'gray'),
+        alpha=0.8,
+        label=category_names.get(category, f'Type {category}')
+    )
+
+plt.xlabel('Complexity (0: low, 1: high)')
+plt.ylabel('Total Time (Minutes)')
+plt.legend(title='Source + Type', fontsize=16, loc='lower right')
+plt.tight_layout()
+plt.show()

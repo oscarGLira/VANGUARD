@@ -1,0 +1,156 @@
+Requirement,Type time,Steps Time,Retrieved Examples Count,LLM Config Agent,Configuration Time,Total Time,translation_len,configuration_len
+Allow HTTP traffic from LAN to WAN on Router1,59.36,126.36,3,Zephyr-RAG,343.88,529.63,1073,1853
+Permit ICMP echo requests from Router3 LAN to Router2 LAN,63.4,163.05,3,Zephyr-RAG,378.0,604.51,1381,1706
+Deny Telnet traffic from Router4 to any destination,85.7,168.17,3,Zephyr-RAG,304.88,558.85,1431,1169
+Allow SSH traffic from Router2 LAN to Router1 LAN,147.22,114.72,3,Zephyr-RAG,513.88,775.89,870,2924
+Permit SNMP traffic from Management Network to all routers,62.93,79.24,3,Zephyr-RAG,532.68,674.92,786,3293
+Deny FTP traffic from Router1 to external networks,131.49,78.17,3,Zephyr-RAG,388.22,597.95,671,1826
+Allow DNS traffic from LAN to WAN on Router3,125.17,106.51,3,Zephyr-RAG,372.25,603.98,777,2076
+Permit ICMP echo replies from WAN to LAN on Router4,64.13,103.64,3,Zephyr-RAG,325.02,492.87,711,1724
+Deny UDP traffic on port 69 from LAN to WAN on Router2,98.96,154.02,3,Zephyr-RAG,489.7,742.79,1063,3235
+Allow NTP traffic from Router4 to external time servers,52.2,143.27,3,Zephyr-RAG,464.17,659.69,1169,3037
+Permit SMTP traffic from Router1 LAN to Router3 LAN,122.43,102.38,3,Zephyr-RAG,289.84,514.67,1141,1406
+Deny SNMP traffic from WAN to LAN on Router2,66.78,82.2,3,Zephyr-RAG,185.17,334.18,987,931
+Allow TFTP traffic from Router3 to Router4,53.78,94.33,3,Zephyr-RAG,244.19,392.34,1011,1018
+Permit HTTPS traffic from LAN to WAN on Router1,104.31,157.66,3,Zephyr-RAG,268.73,530.74,1785,1346
+Deny NetBIOS traffic from Router2 to Router1,66.97,100.58,3,Zephyr-RAG,198.48,366.07,973,1023
+Allow ICMP traffic from Router1 to Router4,80.34,102.53,3,Zephyr-RAG,337.26,520.15,892,2338
+Permit SNMP traps from Router3 to Management Network,59.87,117.16,3,Zephyr-RAG,396.85,573.91,1443,3451
+Deny Telnet traffic from WAN to LAN on Router4,71.14,69.48,3,Zephyr-RAG,360.21,500.86,850,4060
+Allow SSH traffic from WAN to Router3,43.88,155.22,3,Zephyr-RAG,409.72,608.85,1751,2729
+Permit HTTP traffic from Router2 to Router1,86.83,99.33,3,Zephyr-RAG,225.07,411.26,1001,1560
+Deny ICMP traffic from Router4 to Router2,96.85,74.29,3,Zephyr-RAG,197.77,368.95,601,675
+Allow FTP traffic from LAN to WAN on Router2,40.32,105.59,3,Zephyr-RAG,291.59,437.54,894,1722
+Permit ICMP traffic from WAN to LAN on Router1,79.76,87.31,3,Zephyr-RAG,437.31,604.42,841,3332
+Deny DNS traffic from Router1 LAN to Router2 LAN,304.32,185.43,3,Zephyr-RAG,510.47,1000.26,1603,2529
+Allow SMTP traffic from LAN to WAN on Router4,57.39,81.63,3,Zephyr-RAG,428.46,567.52,764,3978
+Permit SSH traffic from Management Network to all routers,46.31,119.62,3,Zephyr-RAG,472.52,638.5,1096,2658
+Permit SSH traffic from Management Network to all routers,42.74,97.25,3,Zephyr-RAG,502.08,642.12,1359,2984
+Deny SNMP traffic from Router2 to Router4,57.88,87.88,3,Zephyr-RAG,227.61,373.43,722,837
+Allow Telnet traffic from Router1 LAN to Router3 LAN,64.78,136.67,3,Zephyr-RAG,271.56,473.07,1128,586
+Permit ICMP traffic from Router3 to Router1,53.99,134.07,3,Zephyr-RAG,322.27,510.37,879,1253
+Deny HTTP traffic from WAN to LAN on Router3,123.34,129.97,3,Zephyr-RAG,296.28,549.63,1368,1541
+Configure IP addresses on Router1 interfaces,59.78,151.5,3,Zephyr-RAG,313.42,524.74,1275,509
+Configure IP addresses on Router1 interfaces,70.29,106.51,3,Zephyr-RAG,445.33,622.22,1206,2866
+Configure IP addresses on Router2 interfaces,55.98,117.45,3,Zephyr-RAG,554.43,727.94,1026,2671
+Configure IP addresses on Router3 interfaces,66.1,153.97,3,Zephyr-RAG,369.33,589.46,1031,1244
+Configure IP addresses on Router4 interfaces,49.12,165.97,3,Zephyr-RAG,409.64,624.81,1185,1234
+Enable interfaces giga0/0 on Router1 and Router3,106.11,175.01,3,Zephyr-RAG,428.79,710.0,1367,2125
+Enable interfaces giga0/1 on Router1 and Router2,62.02,222.75,3,Zephyr-RAG,366.83,651.67,1853,825
+Enable interfaces giga0/2 on Router1 and Router4,64.02,133.64,3,Zephyr-RAG,325.17,522.92,1013,1067
+Enable interfaces giga0/0 on Router2 and Router4,99.61,141.51,3,Zephyr-RAG,458.68,699.84,1242,4016
+Enable interfaces giga0/1 on Router2 and Router1,58.71,103.66,3,Zephyr-RAG,277.84,440.27,970,1790
+Enable interfaces giga0/2 on Router2 and Router3,67.69,105.77,3,Zephyr-RAG,301.96,475.47,1052,1526
+Enable interfaces giga0/0 on Router3 and Router4,83.93,102.04,3,Zephyr-RAG,217.65,403.68,969,811
+Enable interfaces giga0/1 on Router3 and Router2,45.97,88.49,3,Zephyr-RAG,238.24,372.75,785,1228
+Enable interfaces giga0/2 on Router3 and Router1,57.02,125.8,3,Zephyr-RAG,249.75,432.62,1174,946
+Enable interfaces giga0/0 on Router4 and Router2,55.88,135.19,3,Zephyr-RAG,263.03,454.15,1492,896
+Enable interfaces giga0/1 on Router4 and Router3,45.29,97.0,3,Zephyr-RAG,235.89,378.25,893,1031
+Enable interfaces giga0/2 on Router4 and Router1,56.38,112.89,3,Zephyr-RAG,246.81,416.13,1146,1209
+Configure routing protocol between Router1 and Router2,101.05,164.41,3,Zephyr-RAG,317.46,582.99,1440,1237
+Configure routing protocol between Router1 and Router3,82.24,116.71,3,Zephyr-RAG,308.61,507.61,933,1677
+Configure routing protocol between Router1 and Router4,78.81,144.64,3,Zephyr-RAG,486.21,709.71,1168,2677
+Configure routing protocol between Router2 and Router4,49.85,125.38,3,Zephyr-RAG,457.15,632.44,1029,2942
+Configure routing protocol between Router2 and Router3,63.96,111.33,3,Zephyr-RAG,275.6,450.95,1010,1174
+Configure routing protocol between Router3 and Router4,57.22,196.01,3,Zephyr-RAG,435.74,689.02,1698,1965
+Configure static route on Router1 for network 50.0.0.0/24,364.86,106.98,3,Zephyr-RAG,272.65,744.53,841,1024
+Configure static route on Router2 for network 30.0.0.0/24,132.76,371.8,3,Zephyr-RAG,568.72,1073.41,2560,2460
+Configure static route on Router3 for network 40.0.0.0/24,64.58,94.74,3,Zephyr-RAG,376.65,536.0,880,2675
+Configure static route on Router4 for network 20.0.0.0/24,66.97,108.04,3,Zephyr-RAG,220.85,395.9,1132,1174
+Allow traffic from h1 to h2 through Router1,260.36,164.07,3,Zephyr-RAG,334.4,758.89,1103,837
+Allow traffic from h2 to h1 through Router3,58.26,126.58,3,Zephyr-RAG,678.39,863.31,1168,1711
+Configure GRE tunnel between Router2 and Router4,197.45,249.64,3,Zephyr-RAG,428.24,875.4,2233,1006
+Configure IPSec tunnel between Router1 and Router3,47.9,271.6,3,Zephyr-RAG,438.06,757.62,2813,1576
+Configure Router1 LAN interface with IP address 192.168.1.1/24,71.17,110.56,3,Zephyr-RAG,450.0,631.79,960,3823
+Configure Router1 WAN interface with DHCP,185.0,123.99,3,Zephyr-RAG,260.27,569.31,1131,957
+Set Router2 LAN interface IP address to 10.0.0.1/24,48.57,81.95,3,Zephyr-RAG,438.02,568.58,675,3827
+Configure Router2 WAN interface with static IP address 203.0.113.1/24,72.93,107.85,3,Zephyr-RAG,450.55,631.39,909,2964
+Enable Router3 LAN interface with IP address 172.16.1.1/24,79.9,105.58,3,Zephyr-RAG,310.08,495.61,888,1838
+Configure Router3 WAN interface with PPPoE,57.31,89.81,3,Zephyr-RAG,235.78,382.95,751,972
+Set Router4 LAN interface IP address to 192.168.2.1/24,97.03,111.93,3,Zephyr-RAG,267.4,476.41,924,1309
+Configure Router4 WAN interface with DHCP,71.9,67.52,3,Zephyr-RAG,410.45,549.91,569,3086
+Enable interface giga0/0 on Router1,60.15,101.31,3,Zephyr-RAG,444.54,606.05,1268,2713
+Configure Router1 interface giga0/1 with IP address 10.0.0.1/24,60.97,111.31,3,Zephyr-RAG,244.46,416.8,1004,993
+Configure Router1 interface giga0/2 with IP address 40.0.0.1/24,61.95,99.84,3,Zephyr-RAG,438.36,600.2,801,3078
+Enable interface giga0/0 on Router2,55.39,104.09,3,Zephyr-RAG,437.97,597.48,1049,2945
+Configure Router2 interface giga0/1 with IP address 10.0.0.2/24,83.7,116.03,3,Zephyr-RAG,457.48,657.27,1071,3369
+Configure Router2 interface giga0/2 with IP address 20.0.0.1/24,89.21,107.11,3,Zephyr-RAG,234.81,431.17,933,1019
+Enable interface giga0/0 on Router3,34.78,99.3,3,Zephyr-RAG,224.18,358.3,1032,952
+Configure Router3 interface giga0/1 with IP address 30.0.0.1/24,72.68,302.5,3,Zephyr-RAG,595.65,970.89,2885,2950
+Configure Router3 interface giga0/2 with IP address 20.0.0.2/24,111.72,301.15,3,Zephyr-RAG,336.78,749.7,2825,465
+Enable interface giga0/0 on Router4,65.0,107.48,3,Zephyr-RAG,225.68,398.2,1176,959
+Configure Router4 interface giga0/1 with IP address 30.0.0.2/24,99.01,111.43,3,Zephyr-RAG,451.93,662.42,871,4242
+Configure Router4 interface giga0/2 with IP address 40.0.0.2/24,101.92,115.26,3,Zephyr-RAG,247.95,465.18,1052,1208
+Configure Router4 interface giga0/2 with IP address 40.0.0.2/24,55.25,71.0,3,Zephyr-RAG,351.66,477.94,900,3814
+Enable interface giga0/0 on h1,39.9,65.85,3,Zephyr-RAG,352.79,458.57,723,3640
+Enable interface giga0/0 on h2,48.63,164.29,3,Zephyr-RAG,199.3,412.25,2628,551
+Configure Router1 interface giga0/0 with IP address 192.168.1.1/24,79.86,95.51,3,Zephyr-RAG,440.52,615.93,806,3248
+Configure Router2 interface giga0/0 with IP address 50.0.0.1/24,56.49,108.44,3,Zephyr-RAG,235.32,400.29,787,883
+Configure Router3 interface giga0/0 with IP address 172.16.1.1/24,128.95,106.03,3,Zephyr-RAG,480.62,715.64,821,2402
+Configure Router4 interface giga0/0 with IP address 50.0.0.2/24,65.07,103.32,3,Zephyr-RAG,251.35,419.79,1029,1176
+Enable interface giga0/1 on Router1,46.39,164.81,3,Zephyr-RAG,450.27,661.5,1664,2414
+Enable interface giga0/1 on Router1,52.2,110.01,3,Zephyr-RAG,471.35,633.58,1893,3643
+Enable interface giga0/1 on Router2,41.57,167.05,3,Zephyr-RAG,373.86,582.55,1414,1520
+Enable interface giga0/2 on Router1,61.51,146.49,3,Zephyr-RAG,310.47,518.52,1488,1580
+Enable interface giga0/2 on Router3,67.08,183.26,3,Zephyr-RAG,515.52,765.91,1933,3855
+Disable OSPF on Router1,46.29,101.92,3,Zephyr-RAG,455.76,604.04,957,3185
+Enable OSPF on Router2,69.35,108.36,3,Zephyr-RAG,458.63,636.39,1009,3916
+Change the IP address of Router3 LAN interface to a new subnet,55.81,123.82,3,Zephyr-RAG,265.43,445.11,1105,899
+Increase the bandwidth of Router1's WAN interface to accommodate more traffic,57.34,93.0,3,Zephyr-RAG,449.87,600.28,766,3736
+Decrease the bandwidth of Router2's LAN interface to limit traffic,46.28,163.11,3,Zephyr-RAG,269.69,479.14,1796,1011
+Add a new VLAN to Router3's LAN interface for network segmentation,87.88,117.58,3,Zephyr-RAG,454.8,660.33,1156,3944
+Remove VLAN from Router4's LAN interface for simplification,68.54,111.24,3,Zephyr-RAG,289.38,469.22,1092,1787
+Configure Router1 to Router2 link to use a different encapsulation method,302.87,97.79,3,Zephyr-RAG,443.13,843.86,956,4549
+Implement Quality of Service (QoS) policies on Router2 for VoIP traffic,57.71,90.02,3,Zephyr-RAG,291.39,439.18,770,1965
+Increase the MTU size on Router3's WAN interface to support jumbo frames,116.12,181.96,3,Zephyr-RAG,509.94,808.09,1614,2941
+Configure Router4 to use a different routing protocol for WAN connectivity,40.36,92.11,3,Zephyr-RAG,448.28,580.81,837,3973
+Implement Port Address Translation (PAT) on Router1 for outbound internet access,89.84,116.63,3,Zephyr-RAG,290.91,497.45,915,1120
+Implement Dynamic NAT on Router3 for LAN to WAN communication,45.96,135.56,3,Zephyr-RAG,265.94,447.51,1089,778
+Configure Router2 to act as a DHCP server for its LAN network,132.08,309.38,3,Zephyr-RAG,390.42,831.94,2428,656
+Disable IPv6 routing on Router4,58.49,115.17,3,Zephyr-RAG,473.38,647.09,1000,2884
+Implement IPv6 addressing on Router1's WAN interface,53.16,103.91,3,Zephyr-RAG,261.92,419.04,987,967
+Change the administrative distance of OSPF on Router2 to prioritize routes,93.23,193.73,3,Zephyr-RAG,510.43,797.45,1983,3349
+Configure Router3 to advertise specific routes via OSPF,54.47,390.53,3,Zephyr-RAG,543.71,988.76,2840,2921
+Implement IPsec VPN between Router1 and Router4 for secure communication,41.23,142.94,3,Zephyr-RAG,497.39,681.62,1639,2259
+Enable SNMP on all routers for network monitoring,84.82,196.69,3,Zephyr-RAG,297.49,579.07,2141,1359
+Configure Router2 to authenticate users connecting through Telnet,62.09,128.28,3,Zephyr-RAG,494.12,684.56,1480,5488
+Implement SSH on Router3 for secure remote management,75.06,144.46,3,Zephyr-RAG,224.33,443.94,1429,975
+Configure Router4 to use a different DNS server for name resolution,69.24,85.15,3,Zephyr-RAG,237.72,392.19,635,1007
+Implement Access Control Lists (ACLs) on Router1 to filter inbound traffic,49.14,91.47,3,Zephyr-RAG,235.84,376.6,764,1042
+Change the priority of Router3 in the OSPF network,61.12,112.61,3,Zephyr-RAG,241.14,414.92,989,942
+Configure Router4 to perform NAT overload for LAN to WAN traffic,62.17,90.05,3,Zephyr-RAG,325.72,478.0,786,1737
+Implement BGP routing protocol on Router1 for external connectivity,52.1,103.89,3,Zephyr-RAG,282.49,438.53,829,835
+Configure Router2 to use a different routing metric for OSPF,70.93,123.64,3,Zephyr-RAG,284.57,479.2,1171,1262
+Implement VRF (Virtual Routing and Forwarding) on Router3 for network isolation,65.15,182.63,3,Zephyr-RAG,304.39,552.23,1483,937
+Configure Router4 to use a different default gateway for specific traffic,128.26,118.68,3,Zephyr-RAG,462.67,709.67,855,2581
+Implement traffic shaping on Router1 to limit bandwidth for HTTP traffic.,151.48,102.77,3,Zephyr-RAG,224.72,479.03,1027,1141
+Configure Router2 to prioritize VoIP traffic over other traffic types.,40.67,140.12,3,Zephyr-RAG,473.25,654.1,1363,3346
+Implement Class-Based Weighted Fair Queuing (CBWFQ) on Router3 for LAN traffic.,48.73,133.03,3,Zephyr-RAG,248.52,430.33,1138,909
+Configure Router4 to classify and mark packets for expedited forwarding (EF).,114.01,114.06,3,Zephyr-RAG,319.55,547.66,866,1673
+Implement policy-based QoS on Router1 to prioritize traffic from specific VLANs.,60.56,184.39,3,Zephyr-RAG,443.68,688.67,1612,1632
+Configure Router2 to apply traffic policing to limit outbound traffic on WAN interface.,150.31,154.79,3,Zephyr-RAG,308.42,613.62,1037,841
+Implement Low Latency Queuing (LLQ) on Router3 for real-time application traffic.,73.41,156.18,3,Zephyr-RAG,287.56,517.2,1195,1361
+Set up Router4 to throttle P2P traffic to prevent it from consuming excessive bandwidth.,63.82,125.78,3,Zephyr-RAG,262.57,452.25,1174,1269
+Configure Router1 to prioritize VoIP traffic based on DSCP markings.,47.5,125.54,3,Zephyr-RAG,238.41,411.51,1082,909
+Implement Weighted Random Early Detection (WRED) on Router2 to manage congestion.,55.07,123.23,3,Zephyr-RAG,227.58,405.95,1136,962
+Configure Router3 to apply rate limiting on specific subnets.,114.02,127.39,3,Zephyr-RAG,255.14,496.61,1284,949
+Set up Router4 to prioritize video conferencing traffic.,62.68,97.47,3,Zephyr-RAG,202.28,362.49,832,602
+Implement Priority Queuing on Router1 for critical application traffic.,49.71,96.83,3,Zephyr-RAG,491.36,637.95,892,3922
+Configure Router2 to prioritize SIP traffic over HTTP traffic.,63.48,134.69,3,Zephyr-RAG,258.41,456.67,1196,779
+Implement Class-Based Policing (CBP) on Router3 to control traffic rate.,74.43,153.73,3,Zephyr-RAG,333.71,561.96,1244,1282
+Configure Router4 to implement traffic shaping based on ACLs.,61.53,95.39,3,Zephyr-RAG,507.46,664.48,820,3908
+Set up Router1 to apply QoS policies based on MAC addresses.,74.2,138.31,3,Zephyr-RAG,285.16,497.76,1076,1003
+Implement Link Fragmentation and Interleaving (LFI) on Router2 for VoIP traffic.,59.07,124.46,3,Zephyr-RAG,215.56,399.17,813,611
+Configure Router3 to prioritize interactive traffic using IP precedence.,55.69,122.61,3,Zephyr-RAG,264.4,442.8,959,830
+Implement Traffic Classification on Router4 to distinguish between different traffic types.,56.77,210.48,3,Zephyr-RAG,317.13,584.47,2171,1104
+Configure Router1 to apply shaping to outbound traffic based on IP addresses.,73.47,113.37,3,Zephyr-RAG,274.95,461.88,880,1187
+Implement Class-Based Shaping on Router2 to manage bandwidth usage.,82.67,117.62,3,Zephyr-RAG,544.23,744.62,935,3100
+Configure Router3 to classify and mark packets using NBAR (Network-Based Application Recognition).,145.74,120.51,3,Zephyr-RAG,487.61,753.97,868,3469
+Set up Router4 to prioritize VoIP traffic using QoS pre-classification.,60.7,125.66,3,Zephyr-RAG,486.73,673.16,996,3740
+Implement Policer on Router1 to limit traffic from specific VLANs.,72.19,146.88,3,Zephyr-RAG,229.68,448.8,1131,781
+Configure Router2 to prioritize traffic based on MPLS EXP markings.,133.53,105.19,3,Zephyr-RAG,249.13,487.91,845,923
+Implement Class-Based Traffic Management on Router3 for traffic shaping.,94.87,102.39,3,Zephyr-RAG,222.57,419.87,889,695
+Configure Router4 to prioritize video streaming traffic using IP precedence.,59.56,101.63,3,Zephyr-RAG,272.52,433.76,900,1779
+Set up Router1 to apply QoS based on Layer 3 IP Precedence values.,67.71,100.78,3,Zephyr-RAG,207.96,376.5,873,706
+Implement Per-Hop Behavior (PHB) scheduling on Router2 for critical applications.,79.26,113.55,3,Zephyr-RAG,292.91,485.78,960,1620
+Permit ICMP echo replies from WAN to LAN on Router4,72.34,80.61,3,Zephyr-RAG,203.63,356.68,581,96
