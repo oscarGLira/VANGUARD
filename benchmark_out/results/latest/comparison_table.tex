@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\centering
+\caption{Baseline comparison on the first 150 requirements (automatic validator metrics; valid = Is Valid, others = score $\geq 0.80$). Intervals: Wilson 95\%.}
+\label{tab:baselines_n150}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Variant & Syntax & Format & Coverage & Valid (95\% CI) & Time (s) \\
+\midrule
+VANGUARD (fine-tuned) & 67.3 & 100.0 & 77.3 & 94.7 (90--97) & 565 \\
+Zero-shot (base) & 75.3 & 100.0 & 86.7 & 62.7 (55--70) & 45 \\
+RAG (base) & 66.7 & 100.0 & 72.7 & 47.3 (40--55) & 70 \\
+VANGUARD (base) & 56.7 & 100.0 & 85.3 & 44.0 (36--52) & 182 \\
+\bottomrule
+\end{tabular}
+\end{table}

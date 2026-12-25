@@ -1,0 +1,4 @@
+reference,variant,ref_only_valid(n10),variant_only_valid(n01),mcnemar_exact_p
+vanguard_ft,zeroshot_base,51,3,0.0
+vanguard_ft,rag_base,75,4,0.0
+vanguard_ft,vanguard_base,80,4,0.0

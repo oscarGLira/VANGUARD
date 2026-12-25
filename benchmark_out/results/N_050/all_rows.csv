@@ -1,0 +1,201 @@
+Variant,Order_idx,Category,Syntax Score,Format Score,Semantic Score,Coverage Score,Overall Score,Is Valid,Repair_Attempts,Total_Time,Reused
+zeroshot_base,0,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,17.866813898086548,False
+zeroshot_base,1,Access-lists,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,91.56452703475952,False
+zeroshot_base,2,Packet Forwarding,0.8,1.0,1.0,1.0,0.94,True,0,20.441566467285156,False
+zeroshot_base,3,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,46.16875743865967,False
+zeroshot_base,4,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,87.46934485435486,False
+zeroshot_base,5,Tunnel,0.8,1.0,0.9,1.0,0.92,True,0,36.5186710357666,False
+zeroshot_base,6,Configuration Properties,0.8,1.0,1.0,0.5,0.815,False,0,24.79737663269043,False
+zeroshot_base,7,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,95.73664593696594,False
+zeroshot_base,8,Packet Forwarding,0.8,1.0,0.9,1.0,0.92,True,0,21.756059169769287,False
+zeroshot_base,9,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,91.88203120231628,False
+zeroshot_base,10,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,12.898298501968384,False
+zeroshot_base,11,Tunnel,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,93.71830081939697,False
+zeroshot_base,12,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,96.67223048210144,False
+zeroshot_base,13,Access-lists,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,41.66498565673828,False
+zeroshot_base,14,Packet Forwarding,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,32.1495578289032,False
+zeroshot_base,15,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,26.6699275970459,False
+zeroshot_base,16,Routing,0.8,1.0,1.0,1.0,0.94,True,0,14.597502708435059,False
+zeroshot_base,17,Tunnel,0.8,1.0,1.0,0.5,0.815,False,0,65.80679416656494,False
+zeroshot_base,18,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,34.349393129348755,False
+zeroshot_base,19,Access-lists,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,58.2175567150116,False
+zeroshot_base,20,Packet Forwarding,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,46.65628361701965,False
+zeroshot_base,21,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,60.123111724853516,False
+zeroshot_base,22,Routing,0.8,1.0,1.0,1.0,0.94,True,0,24.221372842788696,False
+zeroshot_base,23,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,49.36518883705139,False
+zeroshot_base,24,Access-lists,0.8,1.0,1.0,1.0,0.94,True,0,58.03109359741211,False
+zeroshot_base,25,Packet Forwarding,0.8,1.0,0.855,1.0,0.911,True,0,36.37478852272034,False
+zeroshot_base,26,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,63.30940055847168,False
+zeroshot_base,27,Routing,0.8,1.0,1.0,1.0,0.94,True,0,30.674001216888428,False
+zeroshot_base,28,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,13.666927576065063,False
+zeroshot_base,29,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,44.30218005180359,False
+zeroshot_base,30,Packet Forwarding,0.8,1.0,0.855,1.0,0.911,True,0,42.46362566947937,False
+zeroshot_base,31,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,35.98187017440796,False
+zeroshot_base,32,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,10.57383942604065,False
+zeroshot_base,33,Access-lists,0.5,1.0,0.9,0.3333333333333333,0.6633333333333334,False,0,94.33487391471863,False
+zeroshot_base,34,Packet Forwarding,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,25.933775901794434,False
+zeroshot_base,35,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,35.922770738601685,False
+zeroshot_base,36,Configuration Properties,0.8,1.0,1.0,0.5,0.815,False,0,93.69825172424316,False
+zeroshot_base,37,Access-lists,0.5,1.0,0.855,1.0,0.8210000000000001,False,0,30.69159245491028,False
+zeroshot_base,38,Packet Forwarding,0.8,1.0,1.0,1.0,0.94,True,0,97.54375267028809,False
+zeroshot_base,39,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,39.04037857055664,False
+zeroshot_base,40,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,14.591969728469849,False
+zeroshot_base,41,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,37.54603052139282,False
+zeroshot_base,42,Packet Forwarding,0.8,1.0,0.855,1.0,0.911,True,0,27.050877332687378,False
+zeroshot_base,43,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,62.372838497161865,False
+zeroshot_base,44,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,20.56712508201599,False
+zeroshot_base,45,Access-lists,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,54.284395694732666,False
+zeroshot_base,46,Packet Forwarding,0.8,1.0,1.0,1.0,0.94,True,0,50.817211389541626,False
+zeroshot_base,47,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,54.6742148399353,False
+zeroshot_base,48,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,27.61707615852356,False
+zeroshot_base,49,Access-lists,0.8,1.0,1.0,1.0,0.94,True,0,37.674261808395386,False
+rag_base,0,Configuration Properties,0.5,1.0,0.855,1.0,0.8210000000000001,False,0,18.119066953659058,False
+rag_base,1,Access-lists,0.5,1.0,0.9025,1.0,0.8305,False,0,104.04847455024719,False
+rag_base,2,Packet Forwarding,0.8,1.0,0.9,1.0,0.92,True,0,37.73552703857422,False
+rag_base,3,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,101.37155652046204,False
+rag_base,4,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,91.63788485527039,False
+rag_base,5,Tunnel,0.8,1.0,0.9,1.0,0.92,True,0,97.83837461471558,False
+rag_base,6,Configuration Properties,0.5,1.0,0.9,1.0,0.8300000000000001,False,0,100.90220403671265,False
+rag_base,7,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,64.05802488327026,False
+rag_base,8,Packet Forwarding,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,59.96738839149475,False
+rag_base,9,Topology Routing Protocol,0.8,1.0,0.9,0.5,0.795,False,0,37.6571524143219,False
+rag_base,10,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,71.80013966560364,False
+rag_base,11,Tunnel,0.5,1.0,0.9,1.0,0.8300000000000001,False,0,84.93957543373108,False
+rag_base,12,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,80.05557918548584,False
+rag_base,13,Access-lists,0.8,1.0,1.0,0.6666666666666666,0.8566666666666666,False,0,59.10042643547058,False
+rag_base,14,Packet Forwarding,0.5,1.0,0.9025,1.0,0.8305,False,0,98.54697179794312,False
+rag_base,15,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,57.850345849990845,False
+rag_base,16,Routing,0.8,1.0,1.0,1.0,0.94,True,0,61.11490082740784,False
+rag_base,17,Tunnel,0.8,1.0,0.9,1.0,0.92,True,0,51.704806327819824,False
+rag_base,18,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,62.978421211242676,False
+rag_base,19,Access-lists,0.5,1.0,0.9,1.0,0.8300000000000001,False,0,99.65142941474915,False
+rag_base,20,Packet Forwarding,0.8,1.0,1.0,0.0,0.69,False,0,98.15252161026001,False
+rag_base,21,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,31.167187690734863,False
+rag_base,22,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,76.7567732334137,False
+rag_base,23,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,104.33431816101074,False
+rag_base,24,Access-lists,0.5,1.0,0.9,1.0,0.8300000000000001,False,0,35.02849745750427,False
+rag_base,25,Packet Forwarding,1.0,1.0,0.9,0.0,0.7300000000000001,False,0,67.11212015151978,False
+rag_base,26,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,64.05953860282898,False
+rag_base,27,Routing,0.8,1.0,1.0,1.0,0.94,True,0,118.85400819778442,False
+rag_base,28,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,74.29411721229553,False
+rag_base,29,Access-lists,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,102.39677405357361,False
+rag_base,30,Packet Forwarding,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,56.279263496398926,False
+rag_base,31,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,28.731201887130737,False
+rag_base,32,Configuration Properties,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,99.39707326889038,False
+rag_base,33,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,100.09532976150513,False
+rag_base,34,Packet Forwarding,0.5,1.0,1.0,0.75,0.7875000000000001,False,0,35.20004630088806,False
+rag_base,35,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,116.66573858261108,False
+rag_base,36,Configuration Properties,0.8,1.0,1.0,0.5,0.815,False,0,44.097140073776245,False
+rag_base,37,Access-lists,0.5,1.0,0.8573749999999999,0.6666666666666666,0.7381416666666666,False,0,103.55164909362793,False
+rag_base,38,Packet Forwarding,0.5,1.0,1.0,0.0,0.6000000000000001,False,0,103.73012590408325,False
+rag_base,39,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,111.74812436103821,False
+rag_base,40,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,101.03442454338074,False
+rag_base,41,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,57.000548362731934,False
+rag_base,42,Packet Forwarding,0.8,1.0,0.9,1.0,0.92,True,0,90.0311508178711,False
+rag_base,43,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,76.83230471611023,False
+rag_base,44,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,99.250319480896,False
+rag_base,45,Access-lists,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,37.04770827293396,False
+rag_base,46,Packet Forwarding,0.8,1.0,1.0,1.0,0.94,True,0,100.04051423072815,False
+rag_base,47,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,101.75227689743042,False
+rag_base,48,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,84.85573840141296,False
+rag_base,49,Access-lists,0.8,1.0,1.0,1.0,0.94,True,0,101.53888726234436,False
+vanguard_base,0,Configuration Properties,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,187.317626953125,False
+vanguard_base,1,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,1,404.0304021835327,False
+vanguard_base,2,Packet Forwarding,1.0,1.0,0.95,0.5,0.865,False,0,172.30419826507568,False
+vanguard_base,3,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,131.05018544197083,False
+vanguard_base,4,Routing,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,199.286545753479,False
+vanguard_base,5,Tunnel,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,273.46530318260193,False
+vanguard_base,6,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,200.11703848838806,False
+vanguard_base,7,Access-lists,0.8,1.0,0.8573749999999999,1.0,0.911475,True,0,225.93210673332214,False
+vanguard_base,8,Packet Forwarding,0.8,1.0,1.0,1.0,0.94,True,0,344.62455344200134,False
+vanguard_base,9,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,131.8712375164032,False
+vanguard_base,10,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,164.4257092475891,False
+vanguard_base,11,Tunnel,0.8,1.0,1.0,1.0,0.94,True,0,168.7148518562317,False
+vanguard_base,12,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,142.59153509140015,False
+vanguard_base,13,Access-lists,0.8,1.0,0.9025,0.6666666666666666,0.8371666666666666,False,0,138.04031825065613,False
+vanguard_base,14,Packet Forwarding,0.8,1.0,0.855,1.0,0.911,True,0,205.1009349822998,False
+vanguard_base,15,Topology Routing Protocol,1.0,1.0,1.0,1.0,1.0,True,0,163.89395880699158,False
+vanguard_base,16,Routing,0.5,1.0,0.9,1.0,0.8300000000000001,False,0,149.4808177947998,False
+vanguard_base,17,Tunnel,0.8,1.0,1.0,1.0,0.94,True,0,237.01600098609924,False
+vanguard_base,18,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,196.66668152809143,False
+vanguard_base,19,Access-lists,0.8,1.0,0.9,0.75,0.8575,False,0,169.7529149055481,False
+vanguard_base,20,Packet Forwarding,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,148.74429392814636,False
+vanguard_base,21,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,268.0416667461395,False
+vanguard_base,22,Routing,0.5,1.0,0.9,1.0,0.8300000000000001,False,0,234.9678978919983,False
+vanguard_base,23,Configuration Properties,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,190.01528096199036,False
+vanguard_base,24,Access-lists,0.5,1.0,0.855,1.0,0.8210000000000001,False,0,118.79789876937866,False
+vanguard_base,25,Packet Forwarding,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,185.14882278442383,False
+vanguard_base,26,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,141.08223247528076,False
+vanguard_base,27,Routing,0.5,1.0,0.9,1.0,0.8300000000000001,False,0,145.64941310882568,False
+vanguard_base,28,Configuration Properties,0.5,1.0,0.855,1.0,0.8210000000000001,False,0,185.162752866745,False
+vanguard_base,29,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,111.6098301410675,False
+vanguard_base,30,Packet Forwarding,0.8,1.0,0.8122499999999999,1.0,0.90245,True,0,231.6664206981659,False
+vanguard_base,31,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,131.95036673545837,False
+vanguard_base,32,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,194.27291917800903,False
+vanguard_base,33,Access-lists,0.8,1.0,0.9,0.3333333333333333,0.7533333333333334,False,3,620.2923209667206,False
+vanguard_base,34,Packet Forwarding,0.5,1.0,0.855,1.0,0.8210000000000001,False,0,134.91829752922058,False
+vanguard_base,35,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,180.48994135856628,False
+vanguard_base,36,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,False,0,313.53614234924316,False
+vanguard_base,37,Access-lists,0.5,1.0,0.8122499999999999,1.0,0.81245,False,0,127.10881066322327,False
+vanguard_base,38,Packet Forwarding,0.8,1.0,0.855,1.0,0.911,True,0,228.11923003196716,False
+vanguard_base,39,Topology Routing Protocol,0.5,1.0,0.95,1.0,0.8400000000000001,False,0,272.1743803024292,False
+vanguard_base,40,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,146.90265822410583,False
+vanguard_base,41,Access-lists,0.8,1.0,1.0,1.0,0.94,True,0,144.18499755859375,False
+vanguard_base,42,Packet Forwarding,0.5,1.0,0.95,0.0,0.5900000000000001,False,3,723.3581249713898,False
+vanguard_base,43,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,255.89363956451416,False
+vanguard_base,44,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,0,113.33532214164734,False
+vanguard_base,45,Access-lists,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,145.74925589561462,False
+vanguard_base,46,Packet Forwarding,1.0,1.0,1.0,1.0,1.0,True,0,150.40682864189148,False
+vanguard_base,47,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,191.38308691978455,False
+vanguard_base,48,Configuration Properties,1.0,1.0,1.0,0.6666666666666666,0.9166666666666666,False,0,126.10688161849976,False
+vanguard_base,49,Access-lists,0.8,1.0,1.0,1.0,0.94,True,0,122.82014727592468,False
+vanguard_ft,0,Configuration Properties,0.8,1.0,0.855,1.0,0.911,True,0,531.5729558467865,True
+vanguard_ft,1,Access-lists,0.5,1.0,0.95,1.0,0.8400000000000001,True,1,1019.4463305473328,True
+vanguard_ft,2,Packet Forwarding,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,424.8028929233551,True
+vanguard_ft,3,Topology Routing Protocol,0.8,1.0,0.9,1.0,0.92,True,0,451.0400788784027,True
+vanguard_ft,4,Routing,0.8,1.0,1.0,1.0,0.94,True,0,320.6022562980652,True
+vanguard_ft,5,Tunnel,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,695.7689838409424,True
+vanguard_ft,6,Configuration Properties,0.8,1.0,0.9,0.5,0.795,False,3,954.5303733348846,True
+vanguard_ft,7,Access-lists,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,420.9446635246277,True
+vanguard_ft,8,Packet Forwarding,0.8,1.0,1.0,1.0,0.94,True,0,545.750834941864,True
+vanguard_ft,9,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,380.78421092033386,True
+vanguard_ft,10,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,331.7182915210724,True
+vanguard_ft,11,Tunnel,0.8,1.0,1.0,0.5,0.815,True,0,656.247941493988,True
+vanguard_ft,12,Configuration Properties,0.8,1.0,1.0,1.0,0.94,True,2,903.759015083313,True
+vanguard_ft,13,Access-lists,0.8,1.0,1.0,1.0,0.94,True,1,787.8001973628998,True
+vanguard_ft,14,Packet Forwarding,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,574.7520146369934,True
+vanguard_ft,15,Topology Routing Protocol,0.8,1.0,0.9,1.0,0.92,True,0,353.0834484100342,True
+vanguard_ft,16,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,402.1294984817505,True
+vanguard_ft,17,Tunnel,0.8,1.0,1.0,0.5,0.815,True,0,507.5103087425232,True
+vanguard_ft,18,Configuration Properties,0.8,1.0,0.9,1.0,0.92,True,0,505.7213842868805,True
+vanguard_ft,19,Access-lists,0.8,1.0,0.9,1.0,0.92,True,0,432.22042512893677,True
+vanguard_ft,20,Packet Forwarding,0.5,1.0,0.95,1.0,0.8400000000000001,True,0,727.1645891666412,True
+vanguard_ft,21,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,416.3702189922333,True
+vanguard_ft,22,Routing,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,344.63109374046326,True
+vanguard_ft,23,Configuration Properties,0.8,1.0,1.0,0.6666666666666666,0.8566666666666666,True,0,435.8263819217682,True
+vanguard_ft,24,Access-lists,0.8,1.0,1.0,1.0,0.94,True,0,741.5869257450104,True
+vanguard_ft,25,Packet Forwarding,0.5,1.0,0.9,1.0,0.8300000000000001,True,0,366.22913908958435,True
+vanguard_ft,26,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,282.31279277801514,True
+vanguard_ft,27,Routing,0.8,1.0,1.0,1.0,0.94,True,0,419.0365483760834,True
+vanguard_ft,28,Configuration Properties,0.8,1.0,0.855,1.0,0.911,True,0,750.2601518630981,True
+vanguard_ft,29,Access-lists,0.8,1.0,1.0,0.6666666666666666,0.8566666666666666,True,0,539.0261528491974,True
+vanguard_ft,30,Packet Forwarding,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,830.9451198577881,True
+vanguard_ft,31,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,405.1289596557617,True
+vanguard_ft,32,Configuration Properties,0.5,1.0,0.95,1.0,0.8400000000000001,True,0,712.4339356422424,True
+vanguard_ft,33,Access-lists,1.0,1.0,0.855,1.0,0.9710000000000001,True,1,660.4463918209076,True
+vanguard_ft,34,Packet Forwarding,0.5,1.0,0.8122499999999999,1.0,0.81245,True,0,667.4127519130707,True
+vanguard_ft,35,Topology Routing Protocol,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,602.8236317634583,True
+vanguard_ft,36,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,469.9589874744415,True
+vanguard_ft,37,Access-lists,0.8,1.0,0.855,1.0,0.911,True,1,832.5220866203308,True
+vanguard_ft,38,Packet Forwarding,0.8,1.0,0.9,1.0,0.92,True,0,599.0891509056091,True
+vanguard_ft,39,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,519.9642598628998,True
+vanguard_ft,40,Configuration Properties,0.8,1.0,1.0,0.3333333333333333,0.7733333333333333,False,1,917.7893455028534,True
+vanguard_ft,41,Access-lists,0.8,1.0,1.0,0.6666666666666666,0.8566666666666666,True,0,500.70466470718384,True
+vanguard_ft,42,Packet Forwarding,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,605.6670560836792,True
+vanguard_ft,43,Topology Routing Protocol,1.0,1.0,1.0,1.0,1.0,True,0,354.41647934913635,True
+vanguard_ft,44,Configuration Properties,0.5,1.0,1.0,1.0,0.8500000000000001,True,0,319.7437946796417,True
+vanguard_ft,45,Access-lists,0.8,1.0,0.95,1.0,0.9299999999999999,True,0,624.1048948764801,True
+vanguard_ft,46,Packet Forwarding,0.8,1.0,0.9,0.5,0.795,False,1,881.5918262004852,True
+vanguard_ft,47,Topology Routing Protocol,0.8,1.0,1.0,1.0,0.94,True,0,474.5611934661865,True
+vanguard_ft,48,Configuration Properties,0.8,1.0,1.0,0.6666666666666666,0.8566666666666666,True,0,448.5051791667938,True
+vanguard_ft,49,Access-lists,0.8,1.0,0.9,0.6666666666666666,0.8366666666666667,True,0,514.8427822589874,True

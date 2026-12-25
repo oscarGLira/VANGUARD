@@ -1,0 +1,41 @@
+{
+  "last_index": 0,
+  "results": [
+    {
+      "requirement": "1\tAllow HTTP traffic from LAN to WAN on Router1\tAccess-lists",
+      "type": "ACL (Access Control List) is the correct category for this network requirement. The acronym would be ACL.\n\nExample code in Cisco IOS:\n```\nRouter(config)# access-list 101 permit tcp any any eq http\nRouter(config)# interface FastEthernet0/0\nRouter(config-if)# ip address 192.168.1.1 255.255.255.0\nRouter(config-if)# exit\nRouter(config)# interface Serial0/0\nRouter(config-if)# ip address 172.16.1.1 255.255.255.0\nRouter(config-if)# exit\nRouter(config)# access-group 101 in\n```\nIn this example, the `access-list` command is used to create an ACL that permits HTTP traffic from any source and destination IP address. The `interface` commands are used to configure the interfaces on Router1 with IP addresses. Finally, the `access-group` command is used to apply the ACL to the incoming traffic on Router1's FastEthernet0/0 interface.\n\nNote: This example is for illustrative purposes only and may not be a valid configuration in all scenarios. It's always recommended to consult official Cisco documentation or seek professional advice before implementing any network changes.",
+      "type_time": 96.02853512763977,
+      "steps": "Goal: Configure an access list on Router1 to allow HTTP traffic from the LAN to the WAN.\n\nSteps:\n1. Enable privileged EXEC mode: `enable`\n2. Enter global configuration mode: `configure terminal`\n3. Create a new access list (numbered 101): `access-list 101 permit tcp any eq http`\n4. Apply the access list to an interface (e.g., GigabitEthernet0/0): `interface GigabitEthernet0/0`\n5. Set the access list as inbound: `ip access-group 101 in`\n6. Exit configuration mode: `exit`\n7. Verify the configuration: `show running-config | include access-list`\n\nOutput:\n```\nRouter# show running-config | include access-list\naccess-list 101 permit tcp any eq http\ninterface GigabitEthernet0/0\n ip access-group 101 in\n```\n\nNote: The above steps are just an example and may vary depending on the specific router model and configuration. It's always recommended to consult the device's documentation for accurate and up-to-date information.",
+      "steps_time": 111.4831531047821,
+      "guidance": {
+        "required_commands": [
+          "ip dhcp snooping",
+          "access-list <number> <action> <protocol> <source> <dest> eq <port>",
+          "access-list {number} {action} {protocol} {source} {dest}"
+        ],
+        "pattern_examples": "access-list 1 permit tcp any any eq 80\nip access-list 1 in\naccess-list 10 deny ip 192.168.1.0 0.0.0.255 any\ninterface FastEthernet0/1\nip access-group 10 in",
+        "intent_type": "acl",
+        "category": "security",
+        "complexity": "medium",
+        "verification_commands": [
+          "show ip access-list {number}",
+          "show access-lists"
+        ],
+        "device_type": "router"
+      },
+      "rag_time": 0.06327199935913086,
+      "config_time": 666.2128462791443,
+      "final_config": "command3\n~~~\nRouter1\naccess-list 101 permit tcp any eq 80\ninterface GigabitEthernet0/0\n no shutdown\n ip access-group 101 in\n access-list 1 permit tcp any any eq 80\n ip access-list 1 in\n access-list 10 deny ip 192.168.1.0 0.0.0.255 any\ninterface FastEthernet0/1\n ip access-group 10 in\n~~~",
+      "commands": [
+        "Router1",
+        "access-list 101 permit tcp any eq 80",
+        "interface GigabitEthernet0/0",
+        "no shutdown",
+        "ip access-group 101 in",
+        "access-list 1 permit tcp any any eq 80",
+        "ip access-list 1 in",
+        "access-list 10 deny ip 192.168.1.0 0.0.0.255 any",
+        "interface FastEthernet0/1",
+        "ip access-group 10 in"
+      ],
+      "validation": 

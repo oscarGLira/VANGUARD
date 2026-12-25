@@ -1,0 +1,12 @@
+{
+ "code_dir": "C:\\Users\\Oscar Gonzalez\\Desktop\\Unicamp\\Research\\RAG - Vanguard",
+ "out_dir": "C:\\Users\\Oscar Gonzalez\\Desktop\\Unicamp\\Research\\RAG - Vanguard\\benchmark_out",
+ "base_model": "zephyr:latest",
+ "ft_model": "zephyr-finetuned:latest",
+ "postprocess": "full",
+ "clean_input": false,
+ "max_repairs": 3,
+ "seed": 42,
+ "allow_no_batfish": false,
+ "batfish_wait_min": 120
+}

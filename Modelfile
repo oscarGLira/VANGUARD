@@ -1,0 +1,14 @@
+FROM C:/Users/Oscar Gonzalez/Desktop/Unicamp/Research/RAG/zephyr-config-agent.Q4_K_M.gguf
+
+TEMPLATE """{{ if .System }}<|system|>
+{{ .System }}</s>{{ end }}{{ if .Prompt }}<|user|>
+{{ .Prompt }}</s>{{ end }}<|assistant|>
+"""
+
+SYSTEM """You are a helpful netrwork expert AI assistant."""
+
+PARAMETER temperature 0.1
+PARAMETER stop "<|system|>"
+PARAMETER stop "<|user|>"
+PARAMETER stop "<|assistant|>"
+PARAMETER stop "</s>"

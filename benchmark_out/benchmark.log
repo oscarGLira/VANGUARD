@@ -1,0 +1,57 @@
+[2026-12-23 18:04:53] 150 requirements in fixed order; variants: ['zeroshot_base', 'rag_base', 'vanguard_base', 'vanguard_ft']; milestones: [25, 50, 100, 140]
+[2026-12-23 18:04:53] === milestone 25 ===
+[2026-12-23 18:04:53] start zeroshot_base -> 25 (have 0)
+[2026-12-23 18:12:17] interrupted by user; state is saved. Re-run the same command to resume.
+[2026-12-23 18:12:19] 150 requirements in fixed order; variants: ['zeroshot_base', 'rag_base', 'vanguard_base', 'vanguard_ft']; milestones: [25, 50, 100, 140]
+[2026-12-23 18:12:19] === milestone 25 ===
+[2026-12-23 18:12:19] start zeroshot_base -> 25 (have 0)
+[2026-12-23 20:02:47] 150 requirements in fixed order; variants: ['zeroshot_base', 'rag_base', 'vanguard_base', 'vanguard_ft']; milestones: [25, 50, 100, 140]
+[2026-12-23 20:02:47] === milestone 25 ===
+[2026-12-23 20:02:47] start zeroshot_base -> 25 (have 0)
+[2026-12-23 20:02:52] interrupted by user; state is saved. Re-run the same command to resume.
+[2026-12-24 17:55:25] 150 requirements in fixed order; variants: ['zeroshot_base', 'rag_base', 'vanguard_base', 'vanguard_ft']; milestones: [25, 50, 100, 140]
+[2026-12-24 17:55:25] === milestone 25 ===
+[2026-12-24 17:55:25] START zeroshot_base: 0/25 done, launching worker
+[2026-12-24 17:55:59] interrupted by user; state is saved. Re-run the same command to resume.
+[2026-12-24 17:59:45] 150 requirements in fixed order; variants: ['zeroshot_base', 'rag_base', 'vanguard_base', 'vanguard_ft']; milestones: [25, 50, 100, 140]
+[2026-12-24 17:59:45] === milestone 25 ===
+[2026-12-24 17:59:45] START zeroshot_base: 0/25 done, launching worker
+[2026-12-24 18:20:51] zeroshot_base: worker exit 0, progress 0->25/25
+[2026-12-24 18:20:51] START rag_base: 0/25 done, launching worker
+[2026-12-24 18:50:52] rag_base: worker exit 0, progress 0->25/25
+[2026-12-24 18:50:52] START vanguard_base: 0/25 done, launching worker
+[2026-12-24 20:13:54] vanguard_base: worker exit 0, progress 0->25/25
+[2026-12-24 20:13:56] REPORT n=25 (common=25) -> C:\Users\Oscar Gonzalez\Desktop\Unicamp\Research\RAG - Vanguard\benchmark_out\results\N_025
+[2026-12-24 20:13:56] === milestone 50 ===
+[2026-12-24 20:13:56] START zeroshot_base: 25/50 done, launching worker
+[2026-12-24 20:32:11] zeroshot_base: worker exit 0, progress 25->50/50
+[2026-12-24 20:32:11] START rag_base: 25/50 done, launching worker
+[2026-12-24 21:09:32] rag_base: worker exit 0, progress 25->50/50
+[2026-12-24 21:09:32] START vanguard_base: 25/50 done, launching worker
+[2026-12-24 22:40:30] vanguard_base: worker exit 0, progress 25->50/50
+[2026-12-24 22:40:30] REPORT n=50 (common=50) -> C:\Users\Oscar Gonzalez\Desktop\Unicamp\Research\RAG - Vanguard\benchmark_out\results\N_050
+[2026-12-24 22:40:30] === milestone 100 ===
+[2026-12-24 22:40:30] START zeroshot_base: 50/100 done, launching worker
+[2026-12-24 23:25:02] zeroshot_base: worker exit 0, progress 50->100/100
+[2026-12-24 23:25:02] START rag_base: 50/100 done, launching worker
+[2026-12-25 00:26:49] rag_base: worker exit 0, progress 50->100/100
+[2026-12-25 00:26:49] START vanguard_base: 50/100 done, launching worker
+[2026-12-25 02:55:48] vanguard_base: worker exit 0, progress 50->100/100
+[2026-12-25 02:55:48] REPORT n=100 (common=100) -> C:\Users\Oscar Gonzalez\Desktop\Unicamp\Research\RAG - Vanguard\benchmark_out\results\N_100
+[2026-12-25 02:55:48] === milestone 140 ===
+[2026-12-25 02:55:48] START zeroshot_base: 100/140 done, launching worker
+[2026-12-25 03:23:34] zeroshot_base: worker exit 0, progress 100->140/140
+[2026-12-25 03:23:34] START rag_base: 100/140 done, launching worker
+[2026-12-25 04:04:50] rag_base: worker exit 0, progress 100->140/140
+[2026-12-25 04:04:50] START vanguard_base: 100/140 done, launching worker
+[2026-12-25 05:54:39] vanguard_base: worker exit 0, progress 100->140/140
+[2026-12-25 05:54:39] REPORT n=140 (common=140) -> C:\Users\Oscar Gonzalez\Desktop\Unicamp\Research\RAG - Vanguard\benchmark_out\results\N_140
+[2026-12-25 05:54:39] === milestone 150 ===
+[2026-12-25 05:54:39] START zeroshot_base: 140/150 done, launching worker
+[2026-12-25 05:59:39] zeroshot_base: worker exit 0, progress 140->150/150
+[2026-12-25 05:59:39] START rag_base: 140/150 done, launching worker
+[2026-12-25 06:09:04] rag_base: worker exit 0, progress 140->150/150
+[2026-12-25 06:09:04] START vanguard_base: 140/150 done, launching worker
+[2026-12-25 06:34:50] vanguard_base: worker exit 0, progress 140->150/150
+[2026-12-25 06:34:50] REPORT n=150 (common=150) -> C:\Users\Oscar Gonzalez\Desktop\Unicamp\Research\RAG - Vanguard\benchmark_out\results\N_150
+[2026-12-25 06:34:50] BENCHMARK COMPLETE

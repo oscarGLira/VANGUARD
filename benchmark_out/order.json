@@ -1,0 +1,1052 @@
+[
+ {
+  "idx": 0,
+  "full": "9\tEnable interface giga0/0 on Router1\tConfiguration Properties",
+  "clean": "Enable interface giga0/0 on Router1",
+  "key": "Enable interface giga0/0 on Router1",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 1,
+  "full": "17\tSet up Router1 to apply QoS policies based on MAC addresses.\tAccess-lists",
+  "clean": "Set up Router1 to apply QoS policies based on MAC addresses.",
+  "key": "Set up Router1 to apply QoS policies based on MAC addresses.",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 2,
+  "full": "28\tConfigure Router4 to prioritize video streaming traffic using IP precedence.\tPacket Forwarding",
+  "clean": "Configure Router4 to prioritize video streaming traffic using IP precedence.",
+  "key": "Configure Router4 to prioritize video streaming traffic using IP precedence.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 3,
+  "full": "17\tChange the administrative distance of OSPF on Router2 to prioritize routes\tTopology Routing Protocol",
+  "clean": "Change the administrative distance of OSPF on Router2 to prioritize routes",
+  "key": "Change the administrative distance of OSPF on Router2 to prioritize routes",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 4,
+  "full": "30\tConfigure Router4 to use a different default gateway for specific traffic\tRouting",
+  "clean": "Configure Router4 to use a different default gateway for specific traffic",
+  "key": "Configure Router4 to use a different default gateway for specific traffic",
+  "type": "Routing"
+ },
+ {
+  "idx": 5,
+  "full": "29\tConfigure GRE tunnel between Router2 and Router4\tTunnel",
+  "clean": "Configure GRE tunnel between Router2 and Router4",
+  "key": "Configure GRE tunnel between Router2 and Router4",
+  "type": "Tunnel"
+ },
+ {
+  "idx": 6,
+  "full": "13\tEnable interfaces giga0/2 on Router3 and Router1\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/2 on Router3 and Router1",
+  "key": "Enable interfaces giga0/2 on Router3 and Router1",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 7,
+  "full": "2\tPermit ICMP echo requests from Router3 LAN to Router2 LAN\tAccess-lists",
+  "clean": "Permit ICMP echo requests from Router3 LAN to Router2 LAN",
+  "key": "Permit ICMP echo requests from Router3 LAN to Router2 LAN",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 8,
+  "full": "27\tImplement Class-Based Traffic Management on Router3 for traffic shaping.\tPacket Forwarding",
+  "clean": "Implement Class-Based Traffic Management on Router3 for traffic shaping.",
+  "key": "Implement Class-Based Traffic Management on Router3 for traffic shaping.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 9,
+  "full": "25\tChange the priority of Router3 in the OSPF network\tTopology Routing Protocol",
+  "clean": "Change the priority of Router3 in the OSPF network",
+  "key": "Change the priority of Router3 in the OSPF network",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 10,
+  "full": "24\tConfigure static route on Router2 for network 30.0.0.0/24\tRouting",
+  "clean": "Configure static route on Router2 for network 30.0.0.0/24",
+  "key": "Configure static route on Router2 for network 30.0.0.0/24",
+  "type": "Routing"
+ },
+ {
+  "idx": 11,
+  "full": "19\tImplement IPsec VPN between Router1 and Router4 for secure communication\tTunnel",
+  "clean": "Implement IPsec VPN between Router1 and Router4 for secure communication",
+  "key": "Implement IPsec VPN between Router1 and Router4 for secure communication",
+  "type": "Tunnel"
+ },
+ {
+  "idx": 12,
+  "full": "3\tSet Router2 LAN interface IP address to 10.0.0.1/24\tConfiguration Properties",
+  "clean": "Set Router2 LAN interface IP address to 10.0.0.1/24",
+  "key": "Set Router2 LAN interface IP address to 10.0.0.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 13,
+  "full": "14\tPermit HTTPS traffic from LAN to WAN on Router1\tAccess-lists",
+  "clean": "Permit HTTPS traffic from LAN to WAN on Router1",
+  "key": "Permit HTTPS traffic from LAN to WAN on Router1",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 14,
+  "full": "16\tConfigure Router4 to implement traffic shaping based on ACLs.\tPacket Forwarding",
+  "clean": "Configure Router4 to implement traffic shaping based on ACLs.",
+  "key": "Configure Router4 to implement traffic shaping based on ACLs.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 15,
+  "full": "1\tDisable OSPF on Router1\tTopology Routing Protocol",
+  "clean": "Disable OSPF on Router1",
+  "key": "Disable OSPF on Router1",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 16,
+  "full": "26\tConfigure static route on Router4 for network 20.0.0.0/24\tRouting",
+  "clean": "Configure static route on Router4 for network 20.0.0.0/24",
+  "key": "Configure static route on Router4 for network 20.0.0.0/24",
+  "type": "Routing"
+ },
+ {
+  "idx": 17,
+  "full": "30\tConfigure IPSec tunnel between Router1 and Router3\tTunnel",
+  "clean": "Configure IPSec tunnel between Router1 and Router3",
+  "key": "Configure IPSec tunnel between Router1 and Router3",
+  "type": "Tunnel"
+ },
+ {
+  "idx": 18,
+  "full": "1\tConfigure Router1 LAN interface with IP address 192.168.1.1/24\tConfiguration Properties",
+  "clean": "Configure Router1 LAN interface with IP address 192.168.1.1/24",
+  "key": "Configure Router1 LAN interface with IP address 192.168.1.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 19,
+  "full": "26\tPermit SSH traffic from Management Network to all routers\tAccess-lists",
+  "clean": "Permit SSH traffic from Management Network to all routers",
+  "key": "Permit SSH traffic from Management Network to all routers",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 20,
+  "full": "13\tImplement Dynamic NAT on Router3 for LAN to WAN communication\tPacket Forwarding",
+  "clean": "Implement Dynamic NAT on Router3 for LAN to WAN communication",
+  "key": "Implement Dynamic NAT on Router3 for LAN to WAN communication",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 21,
+  "full": "27\tImplement BGP routing protocol on Router1 for external connectivity\tTopology Routing Protocol",
+  "clean": "Implement BGP routing protocol on Router1 for external connectivity",
+  "key": "Implement BGP routing protocol on Router1 for external connectivity",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 22,
+  "full": "25\tConfigure static route on Router3 for network 40.0.0.0/24\tRouting",
+  "clean": "Configure static route on Router3 for network 40.0.0.0/24",
+  "key": "Configure static route on Router3 for network 40.0.0.0/24",
+  "type": "Routing"
+ },
+ {
+  "idx": 23,
+  "full": "1\tConfigure IP addresses on Router1 interfaces\tConfiguration Properties",
+  "clean": "Configure IP addresses on Router1 interfaces",
+  "key": "Configure IP addresses on Router1 interfaces",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 24,
+  "full": "6\tDeny FTP traffic from Router1 to external networks\tAccess-lists",
+  "clean": "Deny FTP traffic from Router1 to external networks",
+  "key": "Deny FTP traffic from Router1 to external networks",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 25,
+  "full": "4\tConfigure Router4 to classify and mark packets for expedited forwarding (EF).\tPacket Forwarding",
+  "clean": "Configure Router4 to classify and mark packets for expedited forwarding (EF).",
+  "key": "Configure Router4 to classify and mark packets for expedited forwarding (EF).",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 26,
+  "full": "28\tConfigure Router2 to use a different routing metric for OSPF\tTopology Routing Protocol",
+  "clean": "Configure Router2 to use a different routing metric for OSPF",
+  "key": "Configure Router2 to use a different routing metric for OSPF",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 27,
+  "full": "23\tConfigure static route on Router1 for network 50.0.0.0/24\tRouting",
+  "clean": "Configure static route on Router1 for network 50.0.0.0/24",
+  "key": "Configure static route on Router1 for network 50.0.0.0/24",
+  "type": "Routing"
+ },
+ {
+  "idx": 28,
+  "full": "8\tEnable interfaces giga0/0 on Router2 and Router4\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/0 on Router2 and Router4",
+  "key": "Enable interfaces giga0/0 on Router2 and Router4",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 29,
+  "full": "27\tDeny SNMP traffic from Router2 to Router4\tAccess-lists",
+  "clean": "Deny SNMP traffic from Router2 to Router4",
+  "key": "Deny SNMP traffic from Router2 to Router4",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 30,
+  "full": "30\tImplement Per-Hop Behavior (PHB) scheduling on Router2 for critical applications.\tPacket Forwarding",
+  "clean": "Implement Per-Hop Behavior (PHB) scheduling on Router2 for critical applications.",
+  "key": "Implement Per-Hop Behavior (PHB) scheduling on Router2 for critical applications",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 31,
+  "full": "2\tEnable OSPF on Router2\tTopology Routing Protocol",
+  "clean": "Enable OSPF on Router2",
+  "key": "Enable OSPF on Router2",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 32,
+  "full": "15\tEnable interface giga0/0 on Router3\tConfiguration Properties",
+  "clean": "Enable interface giga0/0 on Router3",
+  "key": "Enable interface giga0/0 on Router3",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 33,
+  "full": "5\tImplement policy-based QoS on Router1 to prioritize traffic from specific VLANs.\tAccess-lists",
+  "clean": "Implement policy-based QoS on Router1 to prioritize traffic from specific VLANs.",
+  "key": "Implement policy-based QoS on Router1 to prioritize traffic from specific VLANs.",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 34,
+  "full": "12\tImplement Port Address Translation (PAT) on Router1 for outbound internet access\tPacket Forwarding",
+  "clean": "Implement Port Address Translation (PAT) on Router1 for outbound internet access",
+  "key": "Implement Port Address Translation (PAT) on Router1 for outbound internet access",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 35,
+  "full": "20\tConfigure routing protocol between Router2 and Router4\tTopology Routing Protocol",
+  "clean": "Configure routing protocol between Router2 and Router4",
+  "key": "Configure routing protocol between Router2 and Router4",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 36,
+  "full": "20\tEnable SNMP on all routers for network monitoring\tConfiguration Properties",
+  "clean": "Enable SNMP on all routers for network monitoring",
+  "key": "Enable SNMP on all routers for network monitoring",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 37,
+  "full": "23\tPermit ICMP traffic from WAN to LAN on Router1\tAccess-lists",
+  "clean": "Permit ICMP traffic from WAN to LAN on Router1",
+  "key": "Permit ICMP traffic from WAN to LAN on Router1",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 38,
+  "full": "26\tConfigure Router2 to prioritize traffic based on MPLS EXP markings.\tPacket Forwarding",
+  "clean": "Configure Router2 to prioritize traffic based on MPLS EXP markings.",
+  "key": "Configure Router2 to prioritize traffic based on MPLS EXP markings.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 39,
+  "full": "22\tConfigure routing protocol between Router3 and Router4\tTopology Routing Protocol",
+  "clean": "Configure routing protocol between Router3 and Router4",
+  "key": "Configure routing protocol between Router3 and Router4",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 40,
+  "full": "3\tChange the IP address of Router3 LAN interface to a new subnet\tConfiguration Properties",
+  "clean": "Change the IP address of Router3 LAN interface to a new subnet",
+  "key": "Change the IP address of Router3 LAN interface to a new subnet",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 41,
+  "full": "3\tDeny Telnet traffic from Router4 to any destination\tAccess-lists",
+  "clean": "Deny Telnet traffic from Router4 to any destination",
+  "key": "Deny Telnet traffic from Router4 to any destination",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 42,
+  "full": "13\tImplement Priority Queuing on Router1 for critical application traffic.\tPacket Forwarding",
+  "clean": "Implement Priority Queuing on Router1 for critical application traffic.",
+  "key": "Implement Priority Queuing on Router1 for critical application traffic.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 43,
+  "full": "18\tConfigure routing protocol between Router1 and Router3\tTopology Routing Protocol",
+  "clean": "Configure routing protocol between Router1 and Router3",
+  "key": "Configure routing protocol between Router1 and Router3",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 44,
+  "full": "23\tConfigure Router4 to use a different DNS server for name resolution\tConfiguration Properties",
+  "clean": "Configure Router4 to use a different DNS server for name resolution",
+  "key": "Configure Router4 to use a different DNS server for name resolution",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 45,
+  "full": "28\tAllow traffic from h2 to h1 through Router3\tAccess-lists",
+  "clean": "Allow traffic from h2 to h1 through Router3",
+  "key": "Allow traffic from h2 to h1 through Router3",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 46,
+  "full": "18\tImplement Link Fragmentation and Interleaving (LFI) on Router2 for VoIP traffic.\tPacket Forwarding",
+  "clean": "Implement Link Fragmentation and Interleaving (LFI) on Router2 for VoIP traffic.",
+  "key": "Implement Link Fragmentation and Interleaving (LFI) on Router2 for VoIP traffic.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 47,
+  "full": "21\tConfigure routing protocol between Router2 and Router3\tTopology Routing Protocol",
+  "clean": "Configure routing protocol between Router2 and Router3",
+  "key": "Configure routing protocol between Router2 and Router3",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 48,
+  "full": "4\tConfigure Router2 WAN interface with static IP address 203.0.113.1/24\tConfiguration Properties",
+  "clean": "Configure Router2 WAN interface with static IP address 203.0.113.1/24",
+  "key": "Configure Router2 WAN interface with static IP address 203.0.113.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 49,
+  "full": "21\tDeny ICMP traffic from Router4 to Router2\tAccess-lists",
+  "clean": "Deny ICMP traffic from Router4 to Router2",
+  "key": "Deny ICMP traffic from Router4 to Router2",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 50,
+  "full": "11\tConfigure Router3 to apply rate limiting on specific subnets.\tPacket Forwarding",
+  "clean": "Configure Router3 to apply rate limiting on specific subnets.",
+  "key": "Configure Router3 to apply rate limiting on specific subnets.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 51,
+  "full": "17\tConfigure routing protocol between Router1 and Router2\tTopology Routing Protocol",
+  "clean": "Configure routing protocol between Router1 and Router2",
+  "key": "Configure routing protocol between Router1 and Router2",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 52,
+  "full": "8\tConfigure Router4 WAN interface with DHCP\tConfiguration Properties",
+  "clean": "Configure Router4 WAN interface with DHCP",
+  "key": "Configure Router4 WAN interface with DHCP",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 53,
+  "full": "18\tDeny Telnet traffic from WAN to LAN on Router4\tAccess-lists",
+  "clean": "Deny Telnet traffic from WAN to LAN on Router4",
+  "key": "Deny Telnet traffic from WAN to LAN on Router4",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 54,
+  "full": "21\tConfigure Router1 to apply shaping to outbound traffic based on IP addresses.\tPacket Forwarding",
+  "clean": "Configure Router1 to apply shaping to outbound traffic based on IP addresses.",
+  "key": "Configure Router1 to apply shaping to outbound traffic based on IP addresses.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 55,
+  "full": "11\tConfigure Router4 to use a different routing protocol for WAN connectivity\tTopology Routing Protocol",
+  "clean": "Configure Router4 to use a different routing protocol for WAN connectivity",
+  "key": "Configure Router4 to use a different routing protocol for WAN connectivity",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 56,
+  "full": "21\tEnable interface giga0/0 on h1\tConfiguration Properties",
+  "clean": "Enable interface giga0/0 on h1",
+  "key": "Enable interface giga0/0 on h1",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 57,
+  "full": "19\tAllow SSH traffic from WAN to Router3\tAccess-lists",
+  "clean": "Allow SSH traffic from WAN to Router3",
+  "key": "Allow SSH traffic from WAN to Router3",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 58,
+  "full": "1\tImplement traffic shaping on Router1 to limit bandwidth for HTTP traffic.\tPacket Forwarding",
+  "clean": "Implement traffic shaping on Router1 to limit bandwidth for HTTP traffic.",
+  "key": "Implement traffic shaping on Router1 to limit bandwidth for HTTP traffic.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 59,
+  "full": "18\tConfigure Router3 to advertise specific routes via OSPF\tTopology Routing Protocol",
+  "clean": "Configure Router3 to advertise specific routes via OSPF",
+  "key": "Configure Router3 to advertise specific routes via OSPF",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 60,
+  "full": "16\tImplement IPv6 addressing on Router1's WAN interface\tConfiguration Properties",
+  "clean": "Implement IPv6 addressing on Router1's WAN interface",
+  "key": "Implement IPv6 addressing on Router1's WAN interface",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 61,
+  "full": "30\tDeny HTTP traffic from WAN to LAN on Router3\tAccess-lists",
+  "clean": "Deny HTTP traffic from WAN to LAN on Router3",
+  "key": "Deny HTTP traffic from WAN to LAN on Router3",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 62,
+  "full": "26\tConfigure Router4 to perform NAT overload for LAN to WAN traffic\tPacket Forwarding",
+  "clean": "Configure Router4 to perform NAT overload for LAN to WAN traffic",
+  "key": "Configure Router4 to perform NAT overload for LAN to WAN traffic",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 63,
+  "full": "19\tConfigure routing protocol between Router1 and Router4\tTopology Routing Protocol",
+  "clean": "Configure routing protocol between Router1 and Router4",
+  "key": "Configure routing protocol between Router1 and Router4",
+  "type": "Topology Routing Protocol"
+ },
+ {
+  "idx": 64,
+  "full": "9\tEnable interfaces giga0/1 on Router2 and Router1\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/1 on Router2 and Router1",
+  "key": "Enable interfaces giga0/1 on Router2 and Router1",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 65,
+  "full": "17\tPermit SNMP traps from Router3 to Management Network\tAccess-lists",
+  "clean": "Permit SNMP traps from Router3 to Management Network",
+  "key": "Permit SNMP traps from Router3 to Management Network",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 66,
+  "full": "10\tImplement Weighted Random Early Detection (WRED) on Router2 to manage congestion.\tPacket Forwarding",
+  "clean": "Implement Weighted Random Early Detection (WRED) on Router2 to manage congestion.",
+  "key": "Implement Weighted Random Early Detection (WRED) on Router2 to manage congestion",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 67,
+  "full": "8\tConfigure Router1 to Router2 link to use a different encapsulation method\tConfiguration Properties",
+  "clean": "Configure Router1 to Router2 link to use a different encapsulation method",
+  "key": "Configure Router1 to Router2 link to use a different encapsulation method",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 68,
+  "full": "25\tAllow SMTP traffic from LAN to WAN on Router4\tAccess-lists",
+  "clean": "Allow SMTP traffic from LAN to WAN on Router4",
+  "key": "Allow SMTP traffic from LAN to WAN on Router4",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 69,
+  "full": "22\tImplement Class-Based Shaping on Router2 to manage bandwidth usage.\tPacket Forwarding",
+  "clean": "Implement Class-Based Shaping on Router2 to manage bandwidth usage.",
+  "key": "Implement Class-Based Shaping on Router2 to manage bandwidth usage.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 70,
+  "full": "4\tConfigure IP addresses on Router4 interfaces\tConfiguration Properties",
+  "clean": "Configure IP addresses on Router4 interfaces",
+  "key": "Configure IP addresses on Router4 interfaces",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 71,
+  "full": "5\tPermit SNMP traffic from Management Network to all routers\tAccess-lists",
+  "clean": "Permit SNMP traffic from Management Network to all routers",
+  "key": "Permit SNMP traffic from Management Network to all routers",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 72,
+  "full": "23\tConfigure Router3 to classify and mark packets using NBAR (Network-Based Application Recognition).\tPacket Forwarding",
+  "clean": "Configure Router3 to classify and mark packets using NBAR (Network-Based Application Recognition).",
+  "key": "Configure Router3 to classify and mark packets using NBAR (Network-Based Applica",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 73,
+  "full": "20\tConfigure Router4 interface giga0/2 with IP address 40.0.0.2/24\tConfiguration Properties",
+  "clean": "Configure Router4 interface giga0/2 with IP address 40.0.0.2/24",
+  "key": "Configure Router4 interface giga0/2 with IP address 40.0.0.2/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 74,
+  "full": "15\tDeny NetBIOS traffic from Router2 to Router1\tAccess-lists",
+  "clean": "Deny NetBIOS traffic from Router2 to Router1",
+  "key": "Deny NetBIOS traffic from Router2 to Router1",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 75,
+  "full": "9\tConfigure Router1 to prioritize VoIP traffic based on DSCP markings.\tPacket Forwarding",
+  "clean": "Configure Router1 to prioritize VoIP traffic based on DSCP markings.",
+  "key": "Configure Router1 to prioritize VoIP traffic based on DSCP markings.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 76,
+  "full": "6\tEnable interfaces giga0/1 on Router1 and Router2\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/1 on Router1 and Router2",
+  "key": "Enable interfaces giga0/1 on Router1 and Router2",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 77,
+  "full": "29\tPermit ICMP traffic from Router3 to Router1\tAccess-lists",
+  "clean": "Permit ICMP traffic from Router3 to Router1",
+  "key": "Permit ICMP traffic from Router3 to Router1",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 78,
+  "full": "8\tSet up Router4 to throttle P2P traffic to prevent it from consuming excessive bandwidth.\tPacket Forwarding",
+  "clean": "Set up Router4 to throttle P2P traffic to prevent it from consuming excessive bandwidth.",
+  "key": "Set up Router4 to throttle P2P traffic to prevent it from consuming excessive ba",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 79,
+  "full": "5\tEnable interfaces giga0/0 on Router1 and Router3\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/0 on Router1 and Router3",
+  "key": "Enable interfaces giga0/0 on Router1 and Router3",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 80,
+  "full": "1\tAllow HTTP traffic from LAN to WAN on Router1\tAccess-lists",
+  "clean": "Allow HTTP traffic from LAN to WAN on Router1",
+  "key": "Allow HTTP traffic from LAN to WAN on Router1",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 81,
+  "full": "19\tConfigure Router3 to prioritize interactive traffic using IP precedence.\tPacket Forwarding",
+  "clean": "Configure Router3 to prioritize interactive traffic using IP precedence.",
+  "key": "Configure Router3 to prioritize interactive traffic using IP precedence.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 82,
+  "full": "6\tAdd a new VLAN to Router3's LAN interface for network segmentation\tConfiguration Properties",
+  "clean": "Add a new VLAN to Router3's LAN interface for network segmentation",
+  "key": "Add a new VLAN to Router3's LAN interface for network segmentation",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 83,
+  "full": "8\tPermit ICMP echo replies from WAN to LAN on Router4\tAccess-lists",
+  "clean": "Permit ICMP echo replies from WAN to LAN on Router4",
+  "key": "Permit ICMP echo replies from WAN to LAN on Router4",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 84,
+  "full": "2\tConfigure Router2 to prioritize VoIP traffic over other traffic types.\tPacket Forwarding",
+  "clean": "Configure Router2 to prioritize VoIP traffic over other traffic types.",
+  "key": "Configure Router2 to prioritize VoIP traffic over other traffic types.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 85,
+  "full": "23\tConfigure Router1 interface giga0/0 with IP address 192.168.1.1/24\tConfiguration Properties",
+  "clean": "Configure Router1 interface giga0/0 with IP address 192.168.1.1/24",
+  "key": "Configure Router1 interface giga0/0 with IP address 192.168.1.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 86,
+  "full": "20\tPermit HTTP traffic from Router2 to Router1\tAccess-lists",
+  "clean": "Permit HTTP traffic from Router2 to Router1",
+  "key": "Permit HTTP traffic from Router2 to Router1",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 87,
+  "full": "3\tImplement Class-Based Weighted Fair Queuing (CBWFQ) on Router3 for LAN traffic.\tPacket Forwarding",
+  "clean": "Implement Class-Based Weighted Fair Queuing (CBWFQ) on Router3 for LAN traffic.",
+  "key": "Implement Class-Based Weighted Fair Queuing (CBWFQ) on Router3 for LAN traffic.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 88,
+  "full": "14\tConfigure Router2 interface giga0/2 with IP address 20.0.0.1/24\tConfiguration Properties",
+  "clean": "Configure Router2 interface giga0/2 with IP address 20.0.0.1/24",
+  "key": "Configure Router2 interface giga0/2 with IP address 20.0.0.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 89,
+  "full": "24\tImplement Access Control Lists (ACLs) on Router1 to filter inbound traffic\tAccess-lists",
+  "clean": "Implement Access Control Lists (ACLs) on Router1 to filter inbound traffic",
+  "key": "Implement Access Control Lists (ACLs) on Router1 to filter inbound traffic",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 90,
+  "full": "20\tImplement Traffic Classification on Router4 to distinguish between different traffic types.\tPacket Forwarding",
+  "clean": "Implement Traffic Classification on Router4 to distinguish between different traffic types.",
+  "key": "Implement Traffic Classification on Router4 to distinguish between different tra",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 91,
+  "full": "17\tConfigure Router3 interface giga0/2 with IP address 20.0.0.2/24\tConfiguration Properties",
+  "clean": "Configure Router3 interface giga0/2 with IP address 20.0.0.2/24",
+  "key": "Configure Router3 interface giga0/2 with IP address 20.0.0.2/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 92,
+  "full": "11\tPermit SMTP traffic from Router1 LAN to Router3 LAN\tAccess-lists",
+  "clean": "Permit SMTP traffic from Router1 LAN to Router3 LAN",
+  "key": "Permit SMTP traffic from Router1 LAN to Router3 LAN",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 93,
+  "full": "25\tImplement Policer on Router1 to limit traffic from specific VLANs.\tPacket Forwarding",
+  "clean": "Implement Policer on Router1 to limit traffic from specific VLANs.",
+  "key": "Implement Policer on Router1 to limit traffic from specific VLANs.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 94,
+  "full": "24\tConfigure Router2 interface giga0/0 with IP address 50.0.0.1/24\tConfiguration Properties",
+  "clean": "Configure Router2 interface giga0/0 with IP address 50.0.0.1/24",
+  "key": "Configure Router2 interface giga0/0 with IP address 50.0.0.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 95,
+  "full": "7\tAllow DNS traffic from LAN to WAN on Router3\tAccess-lists",
+  "clean": "Allow DNS traffic from LAN to WAN on Router3",
+  "key": "Allow DNS traffic from LAN to WAN on Router3",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 96,
+  "full": "7\tImplement Low Latency Queuing (LLQ) on Router3 for real-time application traffic.\tPacket Forwarding",
+  "clean": "Implement Low Latency Queuing (LLQ) on Router3 for real-time application traffic.",
+  "key": "Implement Low Latency Queuing (LLQ) on Router3 for real-time application traffic",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 97,
+  "full": "12\tEnable interfaces giga0/1 on Router3 and Router2\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/1 on Router3 and Router2",
+  "key": "Enable interfaces giga0/1 on Router3 and Router2",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 98,
+  "full": "4\tAllow SSH traffic from Router2 LAN to Router1 LAN\tAccess-lists",
+  "clean": "Allow SSH traffic from Router2 LAN to Router1 LAN",
+  "key": "Allow SSH traffic from Router2 LAN to Router1 LAN",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 99,
+  "full": "15\tImplement Class-Based Policing (CBP) on Router3 to control traffic rate.\tPacket Forwarding",
+  "clean": "Implement Class-Based Policing (CBP) on Router3 to control traffic rate.",
+  "key": "Implement Class-Based Policing (CBP) on Router3 to control traffic rate.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 100,
+  "full": "28\tEnable interface giga0/1 on Router2\tConfiguration Properties",
+  "clean": "Enable interface giga0/1 on Router2",
+  "key": "Enable interface giga0/1 on Router2",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 101,
+  "full": "27\tAllow traffic from h1 to h2 through Router1\tAccess-lists",
+  "clean": "Allow traffic from h1 to h2 through Router1",
+  "key": "Allow traffic from h1 to h2 through Router1",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 102,
+  "full": "6\tConfigure Router2 to apply traffic policing to limit outbound traffic on WAN interface.\tPacket Forwarding",
+  "clean": "Configure Router2 to apply traffic policing to limit outbound traffic on WAN interface.",
+  "key": "Configure Router2 to apply traffic policing to limit outbound traffic on WAN int",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 103,
+  "full": "10\tEnable interfaces giga0/2 on Router2 and Router3\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/2 on Router2 and Router3",
+  "key": "Enable interfaces giga0/2 on Router2 and Router3",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 104,
+  "full": "12\tDeny SNMP traffic from WAN to LAN on Router2\tAccess-lists",
+  "clean": "Deny SNMP traffic from WAN to LAN on Router2",
+  "key": "Deny SNMP traffic from WAN to LAN on Router2",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 105,
+  "full": "24\tSet up Router4 to prioritize VoIP traffic using QoS pre-classification.\tPacket Forwarding",
+  "clean": "Set up Router4 to prioritize VoIP traffic using QoS pre-classification.",
+  "key": "Set up Router4 to prioritize VoIP traffic using QoS pre-classification.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 106,
+  "full": "22\tImplement SSH on Router3 for secure remote management\tConfiguration Properties",
+  "clean": "Implement SSH on Router3 for secure remote management",
+  "key": "Implement SSH on Router3 for secure remote management",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 107,
+  "full": "28\tAllow Telnet traffic from Router1 LAN to Router3 LAN\tAccess-lists",
+  "clean": "Allow Telnet traffic from Router1 LAN to Router3 LAN",
+  "key": "Allow Telnet traffic from Router1 LAN to Router3 LAN",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 108,
+  "full": "29\tSet up Router1 to apply QoS based on Layer 3 IP Precedence values.\tPacket Forwarding",
+  "clean": "Set up Router1 to apply QoS based on Layer 3 IP Precedence values.",
+  "key": "Set up Router1 to apply QoS based on Layer 3 IP Precedence values.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 109,
+  "full": "30\tEnable interface giga0/2 on Router3\tConfiguration Properties",
+  "clean": "Enable interface giga0/2 on Router3",
+  "key": "Enable interface giga0/2 on Router3",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 110,
+  "full": "13\tAllow TFTP traffic from Router3 to Router4\tAccess-lists",
+  "clean": "Allow TFTP traffic from Router3 to Router4",
+  "key": "Allow TFTP traffic from Router3 to Router4",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 111,
+  "full": "14\tConfigure Router2 to prioritize SIP traffic over HTTP traffic.\tPacket Forwarding",
+  "clean": "Configure Router2 to prioritize SIP traffic over HTTP traffic.",
+  "key": "Configure Router2 to prioritize SIP traffic over HTTP traffic.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 112,
+  "full": "21\tConfigure Router2 to authenticate users connecting through Telnet\tConfiguration Properties",
+  "clean": "Configure Router2 to authenticate users connecting through Telnet",
+  "key": "Configure Router2 to authenticate users connecting through Telnet",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 113,
+  "full": "9\tDeny UDP traffic on port 69 from LAN to WAN on Router2\tAccess-lists",
+  "clean": "Deny UDP traffic on port 69 from LAN to WAN on Router2",
+  "key": "Deny UDP traffic on port 69 from LAN to WAN on Router2",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 114,
+  "full": "12\tSet up Router4 to prioritize video conferencing traffic.\tPacket Forwarding",
+  "clean": "Set up Router4 to prioritize video conferencing traffic.",
+  "key": "Set up Router4 to prioritize video conferencing traffic.",
+  "type": "Packet Forwarding"
+ },
+ {
+  "idx": 115,
+  "full": "3\tConfigure IP addresses on Router3 interfaces\tConfiguration Properties",
+  "clean": "Configure IP addresses on Router3 interfaces",
+  "key": "Configure IP addresses on Router3 interfaces",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 116,
+  "full": "22\tAllow FTP traffic from LAN to WAN on Router2\tAccess-lists",
+  "clean": "Allow FTP traffic from LAN to WAN on Router2",
+  "key": "Allow FTP traffic from LAN to WAN on Router2",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 117,
+  "full": "29\tImplement VRF (Virtual Routing and Forwarding) on Router3 for network isolation\tConfiguration Properties",
+  "clean": "Implement VRF (Virtual Routing and Forwarding) on Router3 for network isolation",
+  "key": "Implement VRF (Virtual Routing and Forwarding) on Router3 for network isolation",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 118,
+  "full": "24\tDeny DNS traffic from Router1 LAN to Router2 LAN\tAccess-lists",
+  "clean": "Deny DNS traffic from Router1 LAN to Router2 LAN",
+  "key": "Deny DNS traffic from Router1 LAN to Router2 LAN",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 119,
+  "full": "15\tDisable IPv6 routing on Router4\tConfiguration Properties",
+  "clean": "Disable IPv6 routing on Router4",
+  "key": "Disable IPv6 routing on Router4",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 120,
+  "full": "10\tAllow NTP traffic from Router4 to external time servers\tAccess-lists",
+  "clean": "Allow NTP traffic from Router4 to external time servers",
+  "key": "Allow NTP traffic from Router4 to external time servers",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 121,
+  "full": "5\tDecrease the bandwidth of Router2's LAN interface to limit traffic\tConfiguration Properties",
+  "clean": "Decrease the bandwidth of Router2's LAN interface to limit traffic",
+  "key": "Decrease the bandwidth of Router2's LAN interface to limit traffic",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 122,
+  "full": "16\tAllow ICMP traffic from Router1 to Router4\tAccess-lists",
+  "clean": "Allow ICMP traffic from Router1 to Router4",
+  "key": "Allow ICMP traffic from Router1 to Router4",
+  "type": "Access-lists"
+ },
+ {
+  "idx": 123,
+  "full": "10\tIncrease the MTU size on Router3's WAN interface to support jumbo frames\tConfiguration Properties",
+  "clean": "Increase the MTU size on Router3's WAN interface to support jumbo frames",
+  "key": "Increase the MTU size on Router3's WAN interface to support jumbo frames",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 124,
+  "full": "14\tConfigure Router2 to act as a DHCP server for its LAN network\tConfiguration Properties",
+  "clean": "Configure Router2 to act as a DHCP server for its LAN network",
+  "key": "Configure Router2 to act as a DHCP server for its LAN network",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 125,
+  "full": "27\tEnable interface giga0/1 on Router1\tConfiguration Properties",
+  "clean": "Enable interface giga0/1 on Router1",
+  "key": "Enable interface giga0/1 on Router1",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 126,
+  "full": "2\tConfigure IP addresses on Router2 interfaces\tConfiguration Properties",
+  "clean": "Configure IP addresses on Router2 interfaces",
+  "key": "Configure IP addresses on Router2 interfaces",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 127,
+  "full": "16\tEnable interfaces giga0/2 on Router4 and Router1\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/2 on Router4 and Router1",
+  "key": "Enable interfaces giga0/2 on Router4 and Router1",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 128,
+  "full": "26\tConfigure Router4 interface giga0/0 with IP address 50.0.0.2/24\tConfiguration Properties",
+  "clean": "Configure Router4 interface giga0/0 with IP address 50.0.0.2/24",
+  "key": "Configure Router4 interface giga0/0 with IP address 50.0.0.2/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 129,
+  "full": "7\tRemove VLAN from Router4's LAN interface for simplification\tConfiguration Properties",
+  "clean": "Remove VLAN from Router4's LAN interface for simplification",
+  "key": "Remove VLAN from Router4's LAN interface for simplification",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 130,
+  "full": "7\tEnable interfaces giga0/2 on Router1 and Router4\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/2 on Router1 and Router4",
+  "key": "Enable interfaces giga0/2 on Router1 and Router4",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 131,
+  "full": "12\tEnable interface giga0/0 on Router2\tConfiguration Properties",
+  "clean": "Enable interface giga0/0 on Router2",
+  "key": "Enable interface giga0/0 on Router2",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 132,
+  "full": "25\tConfigure Router3 interface giga0/0 with IP address 172.16.1.1/24\tConfiguration Properties",
+  "clean": "Configure Router3 interface giga0/0 with IP address 172.16.1.1/24",
+  "key": "Configure Router3 interface giga0/0 with IP address 172.16.1.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 133,
+  "full": "22\tEnable interface giga0/0 on h2\tConfiguration Properties",
+  "clean": "Enable interface giga0/0 on h2",
+  "key": "Enable interface giga0/0 on h2",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 134,
+  "full": "4\tIncrease the bandwidth of Router1's WAN interface to accommodate more traffic\tConfiguration Properties",
+  "clean": "Increase the bandwidth of Router1's WAN interface to accommodate more traffic",
+  "key": "Increase the bandwidth of Router1's WAN interface to accommodate more traffic",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 135,
+  "full": "10\tConfigure Router1 interface giga0/1 with IP address 10.0.0.1/24\tConfiguration Properties",
+  "clean": "Configure Router1 interface giga0/1 with IP address 10.0.0.1/24",
+  "key": "Configure Router1 interface giga0/1 with IP address 10.0.0.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 136,
+  "full": "15\tEnable interfaces giga0/1 on Router4 and Router3\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/1 on Router4 and Router3",
+  "key": "Enable interfaces giga0/1 on Router4 and Router3",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 137,
+  "full": "29\tEnable interface giga0/2 on Router1\tConfiguration Properties",
+  "clean": "Enable interface giga0/2 on Router1",
+  "key": "Enable interface giga0/2 on Router1",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 138,
+  "full": "6\tConfigure Router3 WAN interface with PPPoE\tConfiguration Properties",
+  "clean": "Configure Router3 WAN interface with PPPoE",
+  "key": "Configure Router3 WAN interface with PPPoE",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 139,
+  "full": "19\tConfigure Router4 interface giga0/1 with IP address 30.0.0.2/24\tConfiguration Properties",
+  "clean": "Configure Router4 interface giga0/1 with IP address 30.0.0.2/24",
+  "key": "Configure Router4 interface giga0/1 with IP address 30.0.0.2/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 140,
+  "full": "7\tSet Router4 LAN interface IP address to 192.168.2.1/24\tConfiguration Properties",
+  "clean": "Set Router4 LAN interface IP address to 192.168.2.1/24",
+  "key": "Set Router4 LAN interface IP address to 192.168.2.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 141,
+  "full": "2\tConfigure Router1 WAN interface with DHCP\tConfiguration Properties",
+  "clean": "Configure Router1 WAN interface with DHCP",
+  "key": "Configure Router1 WAN interface with DHCP",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 142,
+  "full": "11\tConfigure Router1 interface giga0/2 with IP address 40.0.0.1/24\tConfiguration Properties",
+  "clean": "Configure Router1 interface giga0/2 with IP address 40.0.0.1/24",
+  "key": "Configure Router1 interface giga0/2 with IP address 40.0.0.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 143,
+  "full": "11\tEnable interfaces giga0/0 on Router3 and Router4\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/0 on Router3 and Router4",
+  "key": "Enable interfaces giga0/0 on Router3 and Router4",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 144,
+  "full": "9\tImplement Quality of Service (QoS) policies on Router2 for VoIP traffic\tConfiguration Properties",
+  "clean": "Implement Quality of Service (QoS) policies on Router2 for VoIP traffic",
+  "key": "Implement Quality of Service (QoS) policies on Router2 for VoIP traffic",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 145,
+  "full": "5\tEnable Router3 LAN interface with IP address 172.16.1.1/24\tConfiguration Properties",
+  "clean": "Enable Router3 LAN interface with IP address 172.16.1.1/24",
+  "key": "Enable Router3 LAN interface with IP address 172.16.1.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 146,
+  "full": "14\tEnable interfaces giga0/0 on Router4 and Router2\tConfiguration Properties",
+  "clean": "Enable interfaces giga0/0 on Router4 and Router2",
+  "key": "Enable interfaces giga0/0 on Router4 and Router2",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 147,
+  "full": "13\tConfigure Router2 interface giga0/1 with IP address 10.0.0.2/24\tConfiguration Properties",
+  "clean": "Configure Router2 interface giga0/1 with IP address 10.0.0.2/24",
+  "key": "Configure Router2 interface giga0/1 with IP address 10.0.0.2/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 148,
+  "full": "16\tConfigure Router3 interface giga0/1 with IP address 30.0.0.1/24\tConfiguration Properties",
+  "clean": "Configure Router3 interface giga0/1 with IP address 30.0.0.1/24",
+  "key": "Configure Router3 interface giga0/1 with IP address 30.0.0.1/24",
+  "type": "Configuration Properties"
+ },
+ {
+  "idx": 149,
+  "full": "18\tEnable interface giga0/0 on Router4\tConfiguration Properties",
+  "clean": "Enable interface giga0/0 on Router4",
+  "key": "Enable interface giga0/0 on Router4",
+  "type": "Configuration Properties"
+ }
+]

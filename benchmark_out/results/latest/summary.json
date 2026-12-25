@@ -1,0 +1,21 @@
+{
+ "milestone": 150,
+ "n_common": 150,
+ "reference": "vanguard_ft",
+ "variants": [
+  "zeroshot_base",
+  "rag_base",
+  "vanguard_base",
+  "vanguard_ft"
+ ],
+ "completed_per_variant": {
+  "zeroshot_base": 150,
+  "rag_base": 150,
+  "vanguard_base": 150,
+  "vanguard_ft": 150
+ },
+ "generated": "2026-12-25 06:34:50",
+ "batfish_mode": "enabled",
+ "batfish_server_status": "healthy",
+ "note": "Automatic validator metrics; 'reused_rows' are VANGUARD(ft) rows taken from ultimate_results.csv."
+}

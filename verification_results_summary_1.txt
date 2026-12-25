@@ -1,0 +1,24 @@
+================================================================================
+VERIFICATION-FIRST RAG RESULTS
+Model: zephyr-finetuned
+================================================================================
+
+Total Requirements: 150
+LLM Success: 147 (98.0%)
+Timeouts: 0 (0.0%)
+Valid (>= 0.95): 20 (13.3%)
+Coverage OK: 31 (20.7%)
+Syntax OK: 70 (46.7%)
+Format OK: 150 (100.0%)
+
+Mean Scores:
+  Overall:  0.840
+  Syntax:   0.849
+  Format:   1.000
+  Semantic: 0.958
+  Coverage: 0.580
+
+Mean Time: 312.63s
+Mean Attempts: 2.9
+
+================================================================================

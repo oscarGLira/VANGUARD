@@ -1,0 +1,2494 @@
+requirement,original_requirement,goal_intent,goal_category,goal_complexity,goal_confidence,parameters,required_commands,verification_commands,configuration,device_type,is_valid,validation_errors,syntax_fixes_applied
+Static route to 10.1.0.0/16 via 192.168.1.254 on firewall.,Steps to implement static route to 10.1.0.0/16 via 192.168.1.254 on firewall,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""10.1.0.0"", ""192.168.1.254""], ""masks"": [["""", ""10.1.0.0""], [""16"", """"], ["""", ""192.168.1.254""]], ""numbers"": [10, 1, 0, 0, 16]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"Firewall
+~~~
+ip route 10.1.0.0 255.255.0.0 192.168.1.254
+~~~",Firewall,True,None,0
+Static route to 192.168.10.0/24 via 192.168.1.254 on coreswitch.,Steps to implement static route to 192.168.10.0/24 via 192.168.1.254 on coreswitch,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""192.168.10.0"", ""192.168.1.254""], ""masks"": [["""", ""192.168.10.0""], [""24"", """"], ["""", ""192.168.1.254""]], ""numbers"": [192, 168, 10, 0, 24]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"CoreSwitch
+~~~
+ip route 192.168.10.0 255.255.255.0 192.168.1.254
+~~~",CoreSwitch,True,None,0
+Implement dhcp snooping on coreswitch.,Implement Implement DHCP snooping on CoreSwitch,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"CoreSwitch
+~~~
+ip dhcp snooping trust
+~~~",CoreSwitch,True,None,0
+Configure bgp with neighbor 198.51.100.1 on wanrouter?.,How to configure bgp with neighbor 198.51.100.1 on wanrouter?,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""198.51.100.1""], ""masks"": [["""", ""198.51.100.1""]], ""numbers"": [198, 51, 100, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"WanRouter
+~~~
+router bgp 65001
+neighbor 198.51.100.1 remote-as 65002
+network 0.0.0.0 mask 0.0.0.0
+~~~",WanRouter,True,None,1
+Configure aaa authentication on coreswitch.,Implement Configure AAA authentication on CoreSwitch,aaa,general,unknown,0.6666666666666666,{},,,"Router
+~~~
+CoreSwitch
+~~~
+username admin password 12345
+enable secret 12345
+line console 0
+interface FastEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+ip routing
+ip tcp adjust-mss
+ip tcp advanced-options
+ip tcp syn-cookies
+ip tcp rst-detection
+ip tcp fast-open
+ip tcp window-scale
+~~~",Router,True,None,64
+Implement syslog to 172.16.0.100 from wanrouter.,Set up Implement syslog to 172.16.0.100 from WANRouter,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""172.16.0.100""], ""masks"": [["""", ""172.16.0.100""]], ""numbers"": [172, 16, 0, 100]}",,,"Router1
+~~~
+router syslog
+hostname Router1
+ip address 172.16.0.1 255.255.255.0
+no logging console
+logging host 172.16.0.100
+~~~",Router1,True,None,0
+Syslog to 172.16.0.100 from switch.,Steps to implement syslog to 172.16.0.100 from switch,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""172.16.0.100""], ""masks"": [["""", ""172.16.0.100""]], ""numbers"": [172, 16, 0, 100]}",,,"Switch1
+~~~
+logging host 172.16.0.100
+no logging console
+~~~",Switch1,True,None,0
+Configure vlan 30 with name dmz on switch?.,How to configure vlan 30 with name dmz on switch?,vlan,switching,low,0.3333333333333333,"{""numbers"": [30]}",vlan {id}; name {name},show vlan; show vlan id {id},"Switch1
+~~~
+vlan 30
+name dmz
+~~~",Switch1,True,None,0
+Configure snmp on wanrouter.,Configuration for Configure SNMP on WANRouter,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"WANRouter
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+snmp-server host <WANRouterIP> version 2c community public
+~~~",WANRouter,True,None,0
+Static route to 172.16.20.0/22 via 192.168.1.254 on coreswitch.,Steps to implement static route to 172.16.20.0/22 via 192.168.1.254 on coreswitch,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""172.16.20.0"", ""192.168.1.254""], ""masks"": [["""", ""172.16.20.0""], [""22"", """"], ["""", ""192.168.1.254""]], ""numbers"": [172, 16, 20, 0, 22]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"CoreSwitch
+~~~
+ip route 172.16.20.0 255.255.24.0 192.168.1.254
+no shutdown
+~~~",CoreSwitch,True,None,0
+Eigrp with asn 100 on borderrouter.,Steps to set up eigrp with asn 100 on borderrouter,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [100]}",,,"BorderRouter
+~~~
+router eigrp 100
+network 0.0.0.0 0.0.0.0
+router-id 1.1.1.1
+passive-interface GigabitEthernet0/0
+interface GigabitEthernet0/0
+no shutdown
+~~~",BorderRouter,True,None,1
+Etherchannel on fastethernet0/1-24 of accessswitch?.,How to implement etherchannel on fastethernet0/1-24 of accessswitch?,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""1"", """"]], ""numbers"": [1, 24]}",,,"AccessSwitch
+~~~
+interface range FastEthernet0/1-24
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast
+spanning-tree bpduguard enable
+~~~",AccessSwitch,False,Missing 'no shutdown' on interface,0
+Ipsec vpn between switch1 and switch2.,Implement Set up IPSec VPN between Switch1 and Switch2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Switch1
+~~~
+interface FastEthernet0/1
+no shutdown
+ip address 192.168.1.1 255.255.255.0
+crypto key generate rsa 2048
+crypto key change password secret
+ip policy route-map inside
+router bgp 65001
+neighbor 192.168.2.1 remote-as 65002
+address-family ipv4
+Switch2
+~~~",Switch1,True,None,2
+Traffic shaping for gigabitethernet0/0 of lanswitch.,Steps to set up traffic shaping for gigabitethernet0/0 of lanswitch,qos,quality_of_service,high,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""gigabitethernet0/0""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Lanswitch
+~~~
+service-policy name
+policy-map name
+interface GigabitEthernet0/0
+class-map class default
+class-map match-any any
+class default
+bandwidth percent 80
+class LAN_CLASS
+bandwidth percent 20
+queue-limit interface GigabitEthernet0/0
+priority-queue LAN_CLASS
+~~~",Lanswitch,False,Missing 'no shutdown' on interface,9
+Configure ospf on firewall with area 20.,Set up Configure OSPF on Firewall with area 20,ospf,routing,medium,0.3333333333333333,"{""numbers"": [20]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"Firewall
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 20
+interface GigabitEthernet0/1
+ip ospf network point-to-point
+no shutdown
+~~~",Firewall,True,None,0
+Configure qos for voice traffic on coreswitch.,Implement Configure QoS for voice traffic on CoreSwitch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"CoreSwitch
+~~~
+interface FastEthernet0/1
+class-map voice
+voice-class-default priority 1
+voice-class-mapped priority 2
+interface FastEthernet0/2
+class-map match-any Voice
+voice-class Voice
+policy-map name VoiceMap
+class Voice
+priority 1
+weighted-bandwidth 80
+service-policy VoiceMap interface FastEthernet0/1
+service-policy VoiceMap interface FastEthernet0/2
+~~~",CoreSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,4
+Dhcp snooping on wanrouter.,Configuration for Implement DHCP snooping on WANRouter,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"WANRouter
+~~~
+ip dhcp snooping trust
+ip dhcp snooping vlan 1
+no ip dhcp snooping vlan 2
+~~~",WANRouter,True,None,0
+Configure bgp with neighbor 172.16.0.1 on switch.,Configuration for Configure BGP with neighbor 172.16.0.1 on Switch,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""172.16.0.1""], ""masks"": [["""", ""172.16.0.1""]], ""numbers"": [172, 16, 0, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Switch1
+~~~
+router bgp 65001
+neighbor 172.16.0.1 remote-as 65001
+network 172.16.0.0 mask 255.255.255.0
+~~~",Switch1,True,None,0
+Etherchannel on gigabitethernet0/0-3 of coreswitch.,Steps to implement etherchannel on gigabitethernet0/0-3 of coreswitch,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0, 3], ""interfaces"": [""gigabitethernet0/0""]}",,,"CoreSwitch
+~~~
+interface GigabitEthernet0/0
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+interface GigabitEthernet0/1
+interface GigabitEthernet0/2
+interface GigabitEthernet0/3
+~~~",CoreSwitch,True,None,0
+Configure vtp with domain branch on distributionswitch.,Configuration for Configure VTP with domain BRANCH on DistributionSwitch,vtp,general,unknown,0.3333333333333333,{},,,"DistributionSwitch
+~~~
+version 16.0
+hostname DistributionSwitch
+enable password cisco
+username cisco password cisco
+no logging console
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree mode rapid-detect
+vtp mode version 3
+vtp domain BRANCH
+~~~",DistributionSwitch,False,Missing 'no shutdown' on interface,0
+Configure snmp on accessswitch.,Configuration for Configure SNMP on AccessSwitch,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"AccessSwitch
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+snmp-server host <Router1> version 2c community public
+snmp-server host <CoreSwitch> version 2c community public
+~~~",AccessSwitch,True,None,0
+Configure bgp with neighbor 172.16.0.1 on edgerouter.,Configuration for Configure BGP with neighbor 172.16.0.1 on EdgeRouter,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""172.16.0.1""], ""masks"": [["""", ""172.16.0.1""]], ""numbers"": [172, 16, 0, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"EdgeRouter
+~~~
+router bgp 65001
+neighbor 172.16.0.1 remote-as 65002
+neighbor 172.16.0.1 update-source loopback 0
+neighbor 172.16.0.1 password secret 12345
+network 0.0.0.0 0.0.0.0
+~~~",EdgeRouter,True,None,0
+Implement dhcp snooping on borderrouter.,Set up Implement DHCP snooping on BorderRouter,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"BorderRouter
+~~~
+ip dhcp snooping trust
+~~~",BorderRouter,True,None,0
+Implement policing for https traffic on coreswitch.,Set up Implement policing for HTTPS traffic on CoreSwitch,qos,quality_of_service,high,0.3333333333333333,"{""protocols"": [""https""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"CoreSwitch
+~~~
+service-policy name
+policy-map name
+interface FastEthernet0/1
+class-map class cos
+no policing burst
+~~~",CoreSwitch,False,Missing 'no shutdown' on interface,16
+Implement static route to 10.1.0.0/16 via 172.16.0.254 on coreswitch.,Set up Implement static route to 10.1.0.0/16 via 172.16.0.254 on CoreSwitch,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""10.1.0.0"", ""172.16.0.254""], ""masks"": [["""", ""10.1.0.0""], [""16"", """"], ["""", ""172.16.0.254""]], ""numbers"": [10, 1, 0, 0, 16]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"CoreSwitch
+~~~
+ip route 10.1.0.0 255.255.255.0 172.16.0.254
+~~~",CoreSwitch,True,None,0
+Set up priority queuing for management on accessswitch.,Set up Set up priority queuing for management on AccessSwitch,general_config,general,unknown,0.0,{},,,"AccessSwitch
+~~~
+interface FastEthernet0/1
+priority-queue management
+queue-limit 10
+shape-queue bandwidth 1000
+no policing
+~~~",AccessSwitch,False,Missing 'no shutdown' on interface,1
+Set up ntp server on distributionswitch.,Set up Set up NTP server on DistributionSwitch,ntp,general,unknown,0.3333333333333333,{},,,"DistributionSwitch
+~~~
+ntp server 192.168.1.1
+~~~",DistributionSwitch,True,None,0
+Configure dhcp pool on edgerouter.,Implement Configure DHCP pool on EdgeRouter,general_config,general,unknown,0.0,{},,,"EdgeRouter
+~~~
+ip dhcp pool EdgeRouterPool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+~~~",EdgeRouter,True,None,0
+Implement policing for tcp traffic on distributionswitch.,Set up Implement policing for TCP traffic on DistributionSwitch,qos,quality_of_service,high,0.3333333333333333,"{""protocols"": [""tcp""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Router
+~~~
+service-policy name
+policy-map name
+DistributionSwitch
+~~~
+interface FastEthernet0/1
+name DSWFa0/1
+class-map cos
+class-default
+class TCPLOW
+match ip protocol tcp and (port-range 1-1024 or port-range 80 or port-range 443)
+police 1000000
+class TCPHIGH
+match ip protocol tcp and (port-range 1025-65535)
+police 2000000
+class-map type inspect TCPLOW
+class-map type inspect TCPHIGH
+interface FastEthernet0/2
+name DSWFa0/2
+interface FastEthernet0/3
+name DSWFa0/3
+interface FastEthernet0/4
+name DSWFa0/4
+apply-policy TCPPOLICE
+~~~",Router,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,368
+Configure dhcp pool on wanrouter?.,How to configure dhcp pool on wanrouter?,general_config,general,unknown,0.0,{},,,"WanRouter
+~~~
+ip dhcp pool wanpool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+~~~",WanRouter,True,None,0
+Configure ospf on firewall with area 0.,Steps to configure ospf on firewall with area 0,ospf,routing,medium,0.3333333333333333,"{""numbers"": [0]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"Firewall
+~~~
+router ospf 1
+network 0.0.0.0 255.255.255.255 area 0
+~~~",Firewall,True,None,0
+Configure vtp with domain office on accessswitch.,Configuration for Configure VTP with domain OFFICE on AccessSwitch,vtp,general,unknown,0.3333333333333333,{},,,"AccessSwitch
+~~~
+version 15.2
+hostname AccessSwitch
+enable password cisco
+username cisco password cisco
+no logging console
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+spanning-tree bpduguard enable
+ip address 192.168.1.10 255.255.255.0
+no shutdown
+vtp domain OFFICE
+vtp mode client
+~~~",AccessSwitch,True,None,0
+Configure qos for voice traffic on firewall?.,How to configure qos for voice traffic on firewall?,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Firewall
+~~~
+policy-map name
+interface FastEthernet0/1
+class-map voice
+service-policy qos-voice in
+service-policy qos-voice out
+~~~",Firewall,False,Missing 'no shutdown' on interface,0
+Configure snmp on edgerouter.,Implement Configure SNMP on EdgeRouter,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"EdgeRouter
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps snmp v1 v2c
+snmp-server host 192.168.1.1 public
+snmp-server host 192.168.1.2 private
+~~~",EdgeRouter,True,None,0
+Configure qos for voice traffic on wanrouter.,Implement Configure QoS for voice traffic on WANRouter,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"WANRouter
+~~~
+interface FastEthernet0/1
+class-map voice
+policy-map type inspect name VoiceMap
+class VoiceClass
+match protocol ip address any any
+set precedence 2
+set dscp 46
+service-policy VoiceMap interface FastEthernet0/1
+interface FastEthernet0/2
+service-policy VoiceMap interface FastEthernet0/2
+~~~",WANRouter,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,13
+Configure cbwfq on coreswitch.,Configuration for Configure CBWFQ on CoreSwitch,general_config,general,unknown,0.0,{},,,"CoreSwitch
+~~~
+interface FastEthernet0/1
+switchport qos trust
+class-map cos
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+~~~",CoreSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,4
+Ipsec vpn between hq_router and switch2.,Implement Set up IPSec VPN between HQ_Router and Switch2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"HQRouter
+~~~
+crypto isakmp policy 1
+encapsulate ipsec
+authentication by pre-shared key
+encryption aes 256
+hash sha
+group 2
+interface GigabitEthernet0/0
+crypto isakmp key 1 key ""secretpassword""
+crypto ipsec transform-set my-transform-set esp-aes 256-sha1-md5
+crypto ipsec profile HQVPN
+transform-set my-transform-set
+interface GigabitEthernet0/1
+ip address 192.168.1.1 255.255.255.0
+crypto map 1
+match address VPNADDRESSRANGE
+then
+set ipsec profile HQVPN
+ip route 0.0.0.0 0.0.0.0 192.168.1.2
+~~~",HQRouter,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,1
+Configure bgp with neighbor 198.51.100.1 on edgerouter.,Configuration for Configure BGP with neighbor 198.51.100.1 on EdgeRouter,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""198.51.100.1""], ""masks"": [["""", ""198.51.100.1""]], ""numbers"": [198, 51, 100, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"EdgeRouter
+~~~
+router bgp 65001
+neighbor 198.51.100.1 remote-as 65002
+update-source loopback 0
+network 0.0.0.0 0.0.0.0
+~~~",EdgeRouter,True,None,1
+Create acl to permit https traffic from 10.0.0.0/8 to any on coreswitch.,Set up Create ACL to permit HTTPS traffic from 10.0.0.0/8 to any on CoreSwitch,acl,security,medium,0.6666666666666666,"{""ip_addresses"": [""10.0.0.0""], ""masks"": [["""", ""10.0.0.0""], [""8"", """"]], ""numbers"": [10, 0, 0, 0, 8], ""protocols"": [""https""], ""action"": ""permit""}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"CoreSwitch
+~~~
+ip access-list extended permit tcp any host 10.0.0.0 mask 255.0.0.0
+access-list extended permit tcp any any
+no ip default deny
+ip routing
+~~~",CoreSwitch,True,None,0
+Priority queuing for management on wanrouter.,Implement Set up priority queuing for management on WANRouter,general_config,general,unknown,0.0,{},,,"WANRouter
+~~~
+interface FastEthernet0/1
+class-map class management
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+class management
+policy-map type qos default
+bandwidth percent 80
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+class-map policy management
+ip address 192.168.2.1 255.255.255.0
+ip address 192.168.3.1 255.255.255.0
+ip address 192.168.4.1 255.255.255.0
+~~~",WANRouter,True,None,12
+Implement policing for ip traffic on lanswitch.,Implement Implement policing for IP traffic on LANSwitch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"LANSwitch
+~~~
+service-policy name
+interface FastEthernet0/1
+class-map class default
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+interface FastEthernet0/5
+interface FastEthernet0/6
+interface FastEthernet0/7
+interface GigabitEthernet0/1
+interface GigabitEthernet0/2
+interface GigabitEthernet0/3
+interface GigabitEthernet0/4
+interface GigabitEthernet0/5
+interface GigabitEthernet0/6
+interface GigabitEthernet0/7
+class default
+priority 0
+weighted-fair-queue 10
+policy-map type inspect default
+police 100000000
+conform action drop
+exceed action drop
+~~~",LANSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,31
+Policing for icmp traffic on distributionswitch.,Steps to implement policing for icmp traffic on distributionswitch,qos,quality_of_service,high,0.3333333333333333,"{""protocols"": [""icmp""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Router
+~~~
+service-policy name
+Switch1
+~~~
+interface FastEthernet0/1
+class-map cos 5
+police 1000000
+interface FastEthernet0/2
+class QOSCLASS
+policy-map type inspect default
+policy-map name QOSPOLICY
+ip routing
+~~~",Router,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,451
+Configure snmp on wanrouter.,Configuration for Configure SNMP on WANRouter,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"WANRouter
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps snmp
+snmp-server host <WANRouter IP> version 2c community public
+~~~",WANRouter,True,None,0
+Configure qos for voice traffic on switch.,Set up Configure QoS for voice traffic on Switch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Switch1
+~~~
+service-policy name
+policy-map name
+interface FastEthernet0/1
+class-map voice
+match access-list voice-acl
+then priority 5
+access-list voice-acl
+permit ip any any
+~~~",Switch1,False,Missing 'no shutdown' on interface,5
+Create acl to deny ip traffic from 192.168.1.0/24 to any on wanrouter.,Configuration for Create ACL to deny IP traffic from 192.168.1.0/24 to any on WANRouter,acl,security,medium,0.6666666666666666,"{""ip_addresses"": [""192.168.1.0""], ""masks"": [["""", ""192.168.1.0""], [""24"", """"]], ""numbers"": [192, 168, 1, 0, 24], ""action"": ""deny""}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"WANRouter
+~~~
+access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ip access-group 10 in
+~~~",WANRouter,False,Missing 'no shutdown' on interface,0
+Configure dhcp pool on accessswitch.,Implement Configure DHCP pool on AccessSwitch,general_config,general,unknown,0.0,{},,,"AccessSwitch
+~~~
+interface FastEthernet0/1
+no switchport
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+ip dhcp pool AccessPool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8 8.8.4.4
+~~~",AccessSwitch,True,None,0
+Configure nat overload on serial0/0/0 of coreswitch.,Configuration for Configure NAT overload on Serial0/0/0 of CoreSwitch,nat,security,medium,0.6666666666666666,"{""masks"": [[""0"", """"], [""0"", """"]], ""numbers"": [0, 0], ""interfaces"": [""Serial0/0/0""]}",ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"CoreSwitch
+~~~
+interface Serial0/0/0
+nat overload
+no shutdown
+~~~",CoreSwitch,True,None,0
+Eigrp with asn 65100 on accessswitch?.,How to set up eigrp with asn 65100 on accessswitch?,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [65100]}",,,"Switch1
+~~~
+router eigrp 1
+network 0.0.0.0 0.0.0.0
+router-id 10.1.1.1
+eigrp router-id 10.1.1.1
+network 10.1.1.0 255.255.255.0
+interface FastEthernet0/1
+network 10.1.2.0 255.255.255.0
+~~~",Switch1,False,Missing 'no shutdown' on interface,1
+Implement policing for tcp traffic on edgerouter.,Set up Implement policing for TCP traffic on EdgeRouter,qos,quality_of_service,high,0.3333333333333333,"{""protocols"": [""tcp""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Router
+~~~
+service-policy name
+EdgeRouter
+~~~
+interface FastEthernet0/1
+class-map class 1
+police 1000000
+~
+class-map type inspect 1
+match protocol tcp
+match ip address any any
+policy-map type qos default
+class 1
+priority 1
+interface FastEthernet0/2
+class-map class 2
+police 500000
+class-map type inspect 2
+class 2
+priority 2
+~~~",Router,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,0
+Configure bgp with neighbor 192.168.1.1 on borderrouter?.,How to configure bgp with neighbor 192.168.1.1 on borderrouter?,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""192.168.1.1""], ""masks"": [["""", ""192.168.1.1""]], ""numbers"": [192, 168, 1, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"BorderRouter
+~~~
+router bgp 65001
+neighbor 192.168.1.1 remote-as 65002
+network 0.0.0.0 mask 0.0.0.0
+~~~",BorderRouter,True,None,1
+Policing for tcp traffic on edgerouter?.,How to implement policing for tcp traffic on edgerouter?,qos,quality_of_service,high,0.3333333333333333,"{""protocols"": [""tcp""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"EdgeRouter
+~~~
+service-policy name
+class-map match-any name
+interface FastEthernet0/1
+policy-map type inspect name qos-policy
+class default
+police 1000000
+bandwidth percent 80
+class tcp
+police 500000
+bandwidth percent 20
+no qos
+qos
+~~~",EdgeRouter,False,Missing 'no shutdown' on interface,1
+Configure ospf on accessswitch with area 20.,Steps to configure ospf on accessswitch with area 20,ospf,routing,medium,0.3333333333333333,"{""numbers"": [20]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"AccessSwitch
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 20
+~~~",AccessSwitch,True,None,0
+Configure bgp with neighbor 192.168.1.1 on firewall.,Steps to configure bgp with neighbor 192.168.1.1 on firewall,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""192.168.1.1""], ""masks"": [["""", ""192.168.1.1""]], ""numbers"": [192, 168, 1, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Firewall
+~~~
+router bgp 65001
+neighbor 192.168.1.1 remote-as 65002
+network 192.168.1.0 255.255.255.0
+~~~",Firewall,True,None,0
+Configure cbwfq on borderrouter.,Configuration for Configure CBWFQ on BorderRouter,general_config,general,unknown,0.0,{},,,"BorderRouter
+~~~
+interface GigabitEthernet0/0
+queue-limit 1000
+shape-queue 1000
+traffic-class 1
+no policing
+~~~",BorderRouter,False,Missing 'no shutdown' on interface,0
+Configure dhcp pool on firewall.,Implement Configure DHCP pool on Firewall,general_config,general,unknown,0.0,{},,,"Firewall
+~~~
+ip dhcp pool FirewallPool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+~~~",Firewall,True,None,0
+Ntp server on edgerouter.,Implement Set up NTP server on EdgeRouter,ntp,general,unknown,0.3333333333333333,{},,,"EdgeRouter
+~~~
+ntp server 1.pool.ntp.org
+ntp server 2.pool.ntp.org
+~~~",EdgeRouter,True,None,0
+Configure nat overload on serial0/0/0 of firewall.,Set up Configure NAT overload on Serial0/0/0 of Firewall,nat,security,medium,0.6666666666666666,"{""masks"": [[""0"", """"], [""0"", """"]], ""numbers"": [0, 0], ""interfaces"": [""Serial0/0/0""]}",ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"Firewall
+~~~
+interface Serial0/0/0
+no shutdown
+ip nat outside
+nat overload
+~~~",Firewall,True,None,0
+Configure ospf on lanswitch with area 1.,Steps to configure ospf on lanswitch with area 1,ospf,routing,medium,0.3333333333333333,"{""numbers"": [1]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"Lanswitch
+~~~
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 1
+interface GigabitEthernet0/1
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+router-ospf neighbor 192.168.1.2 area 1
+~~~",Lanswitch,True,None,0
+Configure vlan 20 with name data on router?.,How to configure vlan 20 with name data on router?,vlan,switching,low,0.3333333333333333,"{""numbers"": [20]}",vlan {id}; name {name},show vlan; show vlan id {id},"Router1
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 20
+no shutdown
+~~~",Router1,True,None,0
+Configure snmp on coreswitch.,Implement Configure SNMP on CoreSwitch,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"CoreSwitch
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+snmp-server host <IPaddress> version 2c community public
+~~~",CoreSwitch,True,None,0
+Ntp server on lanswitch.,Steps to set up ntp server on lanswitch,ntp,general,unknown,0.3333333333333333,{},,,"Lanswitch
+~~~
+ntp server 1.pool.ntp.org
+no ntp authenticate
+~~~",Lanswitch,True,None,0
+Configure nat overload on vlan20 of lanswitch.,Implement Configure NAT overload on Vlan20 of LANSwitch,nat,security,medium,0.6666666666666666,"{""interfaces"": [""Vlan20""]}",ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"LANSwitch
+~~~
+interface Vlan20
+nat outside
+no shutdown
+~~~",LANSwitch,True,None,0
+Configure bgp with neighbor 192.168.1.1 on switch.,Implement Configure BGP with neighbor 192.168.1.1 on Switch,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""192.168.1.1""], ""masks"": [["""", ""192.168.1.1""]], ""numbers"": [192, 168, 1, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Switch1
+~~~
+router bgp 1
+neighbor 192.168.1.1 remote-as 1
+neighbor 192.168.1.1 update-source loopback 0
+neighbor 192.168.1.1 password secret 123
+neighbor 192.168.1.1 timers 30 30
+network 192.168.1.0 mask 255.255.255.0
+~~~",Switch1,True,None,1
+Configure port security on gigabitethernet0/1 of firewall.,Configuration for Configure port security on GigabitEthernet0/1 of Firewall,port_security,security,low,0.3333333333333333,"{""masks"": [[""1"", """"]], ""numbers"": [1], ""interfaces"": [""GigabitEthernet0/1""]}",switchport port-security; switchport port-security maximum {max},show port-security; show port-security interface {interface},"Firewall
+~~~
+interface GigabitEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast
+port-security maximum 2
+port-security violation shutdown
+port-security mac-address-table maximum 100
+port-security aging time 300
+~~~",Firewall,False,Missing 'no shutdown' on interface,0
+Configure cbwfq on firewall.,Implement Configure CBWFQ on Firewall,general_config,general,unknown,0.0,{},,,"Firewall
+~~~
+interface FastEthernet0/0
+no switchport
+ip address 192.168.1.1 255.255.255.0
+nameif Firewall
+ip qos policy-map type inspect cbwfq name FirewallQos
+class default
+priority 1
+weighted-fair-queue
+quality-of-service cos 0
+ip qos map interface type interface-name interface FastEthernet0/0
+ip qos trust cos
+~~~",Firewall,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,3
+Static route to 10.1.0.0/16 via 10.0.0.254 on router?.,How to implement static route to 10.1.0.0/16 via 10.0.0.254 on router?,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""10.1.0.0"", ""10.0.0.254""], ""masks"": [["""", ""10.1.0.0""], [""16"", """"], ["""", ""10.0.0.254""]], ""numbers"": [10, 1, 0, 0, 16]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"Router1
+~~~
+router bgp 1
+network 10.1.0.0 255.255.0.0
+neighbor 10.0.0.254 remote-as 1
+route-map RM1 permit 10
+match ip address 10.1.0.0 255.255.0.0
+ip route 10.1.0.0 255.255.0.0 10.0.0.254
+~~~",Router1,True,None,1
+Configure qos for voice traffic on lanswitch.,Set up Configure QoS for voice traffic on LANSwitch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"LANSwitch
+~~~
+service-policy name
+interface FastEthernet0/1
+class-map voice
+interface FastEthernet0/2
+class-map video
+interface FastEthernet0/3
+class-map data
+class voice
+class video
+class data
+policy-map type inspect default
+priority 1
+priority 2
+priority 3
+class-map policy name voice
+class-map policy name video
+class-map policy name data
+~~~",LANSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,13
+Configure cbwfq on borderrouter.,Implement Configure CBWFQ on BorderRouter,general_config,general,unknown,0.0,{},,,"BorderRouter
+~~~
+interface FastEthernet0/0
+class-map class cbw
+interface FastEthernet0/1
+interface GigabitEthernet0/0
+interface GigabitEthernet0/1
+ip qos map cbw default
+ip qos trust dscp
+ip qos remark-traffic-class cbw remark
+~~~",BorderRouter,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,4
+Configure port security on gigabitethernet0/1 of coreswitch.,Set up Configure port security on GigabitEthernet0/1 of CoreSwitch,port_security,security,low,0.3333333333333333,"{""masks"": [[""1"", """"]], ""numbers"": [1], ""interfaces"": [""GigabitEthernet0/1""]}",switchport port-security; switchport port-security maximum {max},show port-security; show port-security interface {interface},"CoreSwitch
+~~~
+interface GigabitEthernet0/1
+switchport mode access
+switchport access vlan 1
+switchport security
+spanning-tree portfast
+spanning-tree bpduguard enable
+~~~",CoreSwitch,False,Missing 'no shutdown' on interface,0
+Create acl to deny ip traffic from any to 10.1.0.0/16 on borderrouter.,Set up Create ACL to deny IP traffic from any to 10.1.0.0/16 on BorderRouter,acl,security,medium,0.6666666666666666,"{""ip_addresses"": [""10.1.0.0""], ""masks"": [["""", ""10.1.0.0""], [""16"", """"]], ""numbers"": [10, 1, 0, 0, 16], ""action"": ""deny""}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"BorderRouter
+~~~
+ip access-list extended DenyFromAny
+permit any any
+deny any 10.1.0.0 0.0.15.255
+no logging denied
+access-list extended PermitFromAny any permit any
+interface FastEthernet0/0
+ip access-list extended DenyFromAny in
+ip access-list extended PermitFromAny out
+~~~",BorderRouter,False,Missing 'no shutdown' on interface,0
+Implement etherchannel on fastethernet0/1-24 of edgerouter.,Set up Implement EtherChannel on FastEthernet0/1-24 of EdgeRouter,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""1"", """"]], ""numbers"": [1, 24], ""interfaces"": [""FastEthernet0/1""]}",,,"EdgeRouter
+~~~
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast
+spanning-tree bpduguard enable
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+interface FastEthernet0/5
+interface FastEthernet0/6
+interface FastEthernet0/7
+interface FastEthernet0/8
+interface FastEthernet0/9
+interface FastEthernet0/10
+interface FastEthernet0/11
+interface FastEthernet0/12
+interface FastEthernet0/13
+interface FastEthernet0/14
+interface FastEthernet0/15
+interface FastEthernet0/16
+interface FastEthernet0/17
+interface FastEthernet0/18
+interface FastEthernet0/19
+interface FastEthernet0/20
+interface FastEthernet0/21
+interface FastEthernet0/22
+interface FastEthernet0/23
+interface FastEthernet0/24
+~~~",EdgeRouter,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,0
+Implement dhcp snooping on firewall.,Implement Implement DHCP snooping on Firewall,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"Firewall
+~~~
+ip dhcp snooping trust
+spanning-tree disable
+~~~",Firewall,True,None,0
+Ipsec vpn between router1 and switch2.,Implement Set up IPSec VPN between Router1 and Switch2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Router1
+~~~
+crypto ipsec transform-mode aes 256
+crypto ipsec profile VPN
+set transform-mode aes 256
+set peer Switch2
+set pfs yes
+crypto ipsec interface Tunnel0
+interface Tunnel0
+ip address 192.168.1.1 255.255.255.252
+security-level 5
+ip tunnel source GigabitEthernet0/0
+ip tunnel destination 192.168.2.1
+no shutdown
+~~~",Router1,True,None,0
+Trunk between router1 and branch_router.,Implement Set up trunk between Router1 and Branch_Router,trunk,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+interface FastEthernet0/1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 1 2 3 4 5 6 7
+spanning-tree portfast
+spanning-tree bpduguard enable
+~~~",Router1,False,Missing 'no shutdown' on interface,0
+Configure dhcp pool on distributionswitch?.,How to configure dhcp pool on distributionswitch?,general_config,general,unknown,0.0,{},,,"DistributionSwitch1
+~~~
+interface FastEthernet0/1
+no switchport
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+ip dhcp pool MyPool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+ip routing
+~~~",DistributionSwitch1,True,None,4
+Configure rip version 2 on firewall?.,How to configure rip version 2 on firewall?,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"Firewall
+~~~
+router rip
+version 2
+network 0.0.0.0 0.0.0.0
+no auto-summary
+distribute-lists
+~~~",Firewall,True,None,0
+Configure ospf on firewall with area 0.,Set up Configure OSPF on Firewall with area 0,ospf,routing,medium,0.3333333333333333,"{""numbers"": [0]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"Firewall
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 0
+interface GigabitEthernet0/1
+ip ospf network point-to-point
+interface GigabitEthernet0/2
+~~~",Firewall,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,0
+Configure vtp with domain branch on firewall.,Implement Configure VTP with domain BRANCH on Firewall,vtp,general,unknown,0.3333333333333333,{},,,"Firewall
+~~~
+version 15.2
+hostname Firewall
+enable password cisco
+username cisco password cisco
+interface FastEthernet0/0
+no switchport
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+interface FastEthernet0/1
+ip address 192.168.2.1 255.255.255.0
+interface Vlan1
+ip address 192.168.1.254 255.255.255.0
+interface Vlan2
+ip address 192.168.2.254 255.255.255.0
+ip routing
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+security level 2
+username cisco privilege 15 password cisco
+login authentication local
+transport input ssh
+vtp domain BRANCH
+vtp mode client
+vtp password cisco
+~~~",Firewall,True,None,2
+Policing for https traffic on distributionswitch?.,How to implement policing for https traffic on distributionswitch?,qos,quality_of_service,high,0.3333333333333333,"{""protocols"": [""https""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Switch1
+~~~
+service-policy name
+interface FastEthernet0/1
+class-map class 1
+police 1000000
+interface FastEthernet0/2
+class-map class 2
+police 500000
+class-map type inspect 1
+match protocol tcp destination-port 443
+class-map type inspect 2
+policy-map type qos default
+class 1
+police
+class 2
+class-map policy qos-default
+~~~",Switch1,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,6
+Configure snmp on distributionswitch.,Implement Configure SNMP on DistributionSwitch,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"DistributionSwitch
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps link auth
+snmp-server enable traps link status
+snmp-server enable traps coldStart
+snmp-server enable traps warmStart
+snmp-server enable traps linkDown
+snmp-server enable traps linkUp
+~~~",DistributionSwitch,True,None,0
+Dhcp snooping on edgerouter?.,How to implement dhcp snooping on edgerouter?,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"Router1
+~~~
+ip dhcp snooping trust
+ip dhcp snooping database
+~~~",Router1,True,None,0
+Ntp server on distributionswitch.,Steps to set up ntp server on distributionswitch,ntp,general,unknown,0.3333333333333333,{},,,"DistributionSwitch
+~~~
+ntp server 192.168.1.1
+~~~",DistributionSwitch,True,None,0
+Set up ntp server on router.,Set up Set up NTP server on Router,ntp,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+ntp server 1.pool.ntp.org
+~~~",Router1,True,None,0
+Dhcp snooping on distributionswitch.,Configuration for Implement DHCP snooping on DistributionSwitch,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"DistributionSwitch
+~~~
+ip dhcp snooping trust
+spanning-tree portfast default
+spanning-tree bpduguard enable
+~~~",DistributionSwitch,True,None,0
+Configure rip version 2 on accessswitch?.,How to configure rip version 2 on accessswitch?,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"AccessSwitch1
+~~~
+router rip
+version 2
+network 0.0.0.0 0.0.0.0
+no auto-summary
+~~~",AccessSwitch1,True,None,0
+Configure cbwfq on coreswitch.,Steps to configure cbwfq on coreswitch,general_config,general,unknown,0.0,{},,,"CoreSwitch
+~~~
+interface FastEthernet0/1
+class-map class cbwfq
+no qos trust
+~~~",CoreSwitch,False,Missing 'no shutdown' on interface,0
+Configure bgp with neighbor 192.168.1.1 on firewall.,Implement Configure BGP with neighbor 192.168.1.1 on Firewall,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""192.168.1.1""], ""masks"": [["""", ""192.168.1.1""]], ""numbers"": [192, 168, 1, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Firewall
+~~~
+router bgp 65001
+neighbor 192.168.1.1 remote-as 65002
+address-family ipv4
+network 192.168.1.0 255.255.255.0
+~~~",Firewall,True,None,0
+Ipsec vpn between router1 and router2?.,How to set up ipsec vpn between router1 and router2?,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Router1
+~~~
+crypto isakmp policy 1
+encaps pfs
+authentication pre-shared
+group 2
+crypto ipsec transform-set ESP-AES-SHA-256
+encryption aes
+hash sha-256
+mode tunnel
+crypto map 1
+match address vpn-traffic
+interface GigabitEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+ipsec transform-set ESP-AES-SHA-256
+crypto isakmp key 1 key ""secretkey""
+crypto isakmp peer 192.168.2.1
+crypto isakmp interface GigabitEthernet0/0
+~~~",Router1,False,Missing 'no shutdown' on interface,0
+Configure nat overload on fastethernet0/0 of edgerouter?.,How to configure nat overload on fastethernet0/0 of edgerouter?,nat,security,medium,0.6666666666666666,"{""masks"": [[""0"", """"]], ""numbers"": [0]}",ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"EdgeRouter
+~~~
+interface fastethernet0/0
+no shutdown
+ip nat outside
+ip address 192.168.1.1 255.255.255.0
+~~~",EdgeRouter,True,None,0
+Eigrp with asn 100 on wanrouter.,Steps to set up eigrp with asn 100 on wanrouter,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [100]}",,,"WanRouter
+~~~
+router eigrp 100
+network 0.0.0.0 0.0.0.0
+router-id 1.1.1.1
+passive-interface GigabitEthernet0/0
+~~~",WanRouter,True,None,0
+Trunk between hq_router and branch_router.,Steps to set up trunk between hq_router and branch_router,trunk,general,unknown,0.3333333333333333,{},,,"hqrouter
+~~~
+interface FastEthernet0/1
+switchport trunk encapsulation dot1q
+switchport trunk allowed vlan all
+no shutdown
+~~~",hqrouter,True,None,0
+Implement dhcp snooping on wanrouter.,Implement Implement DHCP snooping on WANRouter,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"WANRouter
+~~~
+ip dhcp snooping trust
+no ip dhcp snooping vlan 1
+~~~",WANRouter,True,None,0
+Configure cbwfq on lanswitch?.,How to configure cbwfq on lanswitch?,general_config,general,unknown,0.0,{},,,"Router
+~~~
+~~~
+interface FastEthernet0/1
+class-map cos 5
+no qos trust
+~
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+interface FastEthernet0/5
+interface FastEthernet0/6
+interface FastEthernet0/7
+interface GigabitEthernet0/1
+interface GigabitEthernet0/2
+interface GigabitEthernet0/3
+interface GigabitEthernet0/4
+interface GigabitEthernet0/5
+interface GigabitEthernet0/6
+interface GigabitEthernet0/7
+interface GigabitEthernet1/1
+interface GigabitEthernet1/2
+interface GigabitEthernet1/3
+interface GigabitEthernet1/4
+interface GigabitEthernet1/5
+interface GigabitEthernet1/6
+interface GigabitEthernet1/7
+~~~",Router,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,1
+Configure snmp on wanrouter.,Configuration for Configure SNMP on WANRouter,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"WANRouter
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable authentication md5
+snmp-server enable encryption aes
+snmp-server host <WANRouterIP> version 3 community public auth md5 encryption aes
+~~~",WANRouter,True,None,0
+Ntp server on edgerouter.,Implement Set up NTP server on EdgeRouter,ntp,general,unknown,0.3333333333333333,{},,,"EdgeRouter
+~~~
+ntp server 1.pool.ntp.org
+~~~",EdgeRouter,True,None,0
+Implement syslog to 192.168.1.100 from lanswitch.,Set up Implement syslog to 192.168.1.100 from LANSwitch,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""192.168.1.100""], ""masks"": [["""", ""192.168.1.100""]], ""numbers"": [192, 168, 1, 100]}",,,"LANSwitch
+~~~
+logging buffered 10240
+logging trap 1
+ip syslog server 192.168.1.100
+~~~",LANSwitch,True,None,0
+Configure rip version 2 on lanswitch.,Set up Configure RIP version 2 on LANSwitch,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"LANSwitch
+~~~
+router rip
+version 2
+network 192.168.1.0 0.0.0.255
+network 192.168.2.0 0.0.0.255
+no auto-summary
+~~~",LANSwitch,True,None,0
+Configure qos for voice traffic on borderrouter.,Steps to configure qos for voice traffic on borderrouter,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Router
+~~~
+service-policy name
+BorderRouter
+~~~
+interface FastEthernet0/1
+class-map voice
+interface FastEthernet0/2
+class-map video
+interface FastEthernet0/3
+class-map data
+class voice
+priority 1
+class video
+priority 2
+class data
+priority 3
+policy-map type inspect default
+set precedence voice
+set qos-group voice
+set precedence video
+set qos-group video
+set precedence background
+set qos-group data
+queue-limit type strict
+~~~",Router,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,452
+Configure qos for voice traffic on accessswitch.,Implement Configure QoS for voice traffic on AccessSwitch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"AccessSwitch
+~~~
+service-policy name
+interface FastEthernet0/1
+class-map voice
+interface FastEthernet0/2
+class-map video
+interface FastEthernet0/3
+class-map data
+class voice
+class video
+class data
+policy-map type inspect default
+~~~",AccessSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,21
+Configure rip version 2 on distributionswitch.,Implement Configure RIP version 2 on DistributionSwitch,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"DistributionSwitch
+~~~
+router rip
+version 2
+network 0.0.0.0 0.0.0.0
+network 192.168.1.0 255.255.255.0
+network 192.168.2.0 255.255.255.0
+~~~",DistributionSwitch,True,None,0
+Dhcp snooping on edgerouter.,Configuration for Implement DHCP snooping on EdgeRouter,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"EdgeRouter
+~~~
+ip dhcp snooping trust
+no ip dhcp snooping vlan 1
+~~~",EdgeRouter,True,None,0
+Traffic shaping for gigabitethernet0/0 of firewall.,Implement Set up traffic shaping for GigabitEthernet0/0 of Firewall,qos,quality_of_service,high,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""GigabitEthernet0/0""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Firewall
+~~~
+service-policy name
+policy-map name
+interface GigabitEthernet0/0
+class-map class qos-policy
+ip qos trust
+~~~",Firewall,False,Missing 'no shutdown' on interface,0
+Ntp server on coreswitch.,Configuration for Set up NTP server on CoreSwitch,ntp,general,unknown,0.3333333333333333,{},,,"CoreSwitch
+~~~
+ntp server 1.1.1.1
+~~~",CoreSwitch,True,None,0
+Configure nat overload on vlan10 of accessswitch.,Implement Configure NAT overload on Vlan10 of AccessSwitch,nat,security,medium,0.6666666666666666,"{""interfaces"": [""Vlan10""]}",ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"AccessSwitch
+~~~
+ip nat inside source list ACLIN interface Vlan10
+no ip nat inside source list ACLOUT interface Vlan10
+~~~",AccessSwitch,True,None,0
+Ntp server on firewall?.,How to set up ntp server on firewall?,ntp,general,unknown,0.3333333333333333,{},,,"Firewall
+~~~
+ntp server 1.pool.ntp.org
+ntp server 2.pool.ntp.org
+~~~",Firewall,True,None,0
+Configure cbwfq on edgerouter?.,How to configure cbwfq on edgerouter?,general_config,general,unknown,0.0,{},,,"EdgeRouter1
+~~~
+interface FastEthernet0/1
+no switchport
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+interface FastEthernet0/2
+ip address 192.168.2.1 255.255.255.0
+match default
+class default
+queue 1
+priority 1
+rate-limit 10000
+queue 2
+priority 2
+rate-limit 5000
+service policy cbwfq
+~~~",EdgeRouter1,True,None,7
+Configure nat overload on gigabitethernet0/0 of coreswitch?.,How to configure nat overload on gigabitethernet0/0 of coreswitch?,nat,security,medium,0.6666666666666666,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""gigabitethernet0/0""]}",ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"CoreSwitch
+~~~
+interface GigabitEthernet0/0
+no shutdown
+ip nat outside
+ip nat overload
+~~~",CoreSwitch,True,None,0
+Configure vlan 20 with name management on lanswitch.,Implement Configure VLAN 20 with name MANAGEMENT on LANSwitch,vlan,switching,low,0.3333333333333333,"{""numbers"": [20]}",vlan {id}; name {name},show vlan; show vlan id {id},"LANSwitch
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 20
+no shutdown
+~~~",LANSwitch,True,None,0
+Configure vlan 20 with name data on distributionswitch.,Set up Configure VLAN 20 with name DATA on DistributionSwitch,vlan,switching,low,0.3333333333333333,"{""numbers"": [20]}",vlan {id}; name {name},show vlan; show vlan id {id},"DistributionSwitch
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 20
+no shutdown
+~~~",DistributionSwitch,True,None,0
+Configure bgp with neighbor 198.51.100.1 on firewall?.,How to configure bgp with neighbor 198.51.100.1 on firewall?,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""198.51.100.1""], ""masks"": [["""", ""198.51.100.1""]], ""numbers"": [198, 51, 100, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Firewall
+~~~
+router bgp 65001
+neighbor 198.51.100.1 remote-as 65002
+network 198.51.100.0 255.255.255.0
+~~~",Firewall,True,None,0
+Implement dhcp snooping on switch.,Set up Implement DHCP snooping on Switch,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"Switch1
+~~~
+ip dhcp snooping trust
+ip dhcp snooping database
+no ip dhcp snooping auto-login
+~~~",Switch1,True,None,0
+Configure rip version 2 on accessswitch?.,How to configure rip version 2 on accessswitch?,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"Switch1
+~~~
+router rip
+version 2
+network 0.0.0.0 0.0.0.0
+~~~",Switch1,True,None,0
+Configure ospf on coreswitch with area 1.,Steps to configure ospf on coreswitch with area 1,ospf,routing,medium,0.3333333333333333,"{""numbers"": [1]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"CoreSwitch
+~~~
+router ospf
+network 0.0.0.0 0.0.0.0 area 1
+~~~",CoreSwitch,True,None,0
+Ntp server on edgerouter.,Steps to set up ntp server on edgerouter,ntp,general,unknown,0.3333333333333333,{},,,"Edgerouter
+~~~
+ntp server 1.pool.ntp.org
+ntp server 2.pool.ntp.org
+time source 1.pool.ntp.org
+~~~",Edgerouter,True,None,0
+Etherchannel on gigabitethernet0/0-3 of wanrouter?.,How to implement etherchannel on gigabitethernet0/0-3 of wanrouter?,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0, 3], ""interfaces"": [""gigabitethernet0/0""]}",,,"WanRouter
+~~~
+interface GigabitEthernet0/0
+switchport mode trunk
+switchport trunk encapsulation dot1q
+switchport trunk allowed vlan all
+spanning-tree portfast
+spanning-tree bpduguard enable
+~~~",WanRouter,False,Missing 'no shutdown' on interface,0
+Syslog to 172.16.0.100 from router?.,How to implement syslog to 172.16.0.100 from router?,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""172.16.0.100""], ""masks"": [["""", ""172.16.0.100""]], ""numbers"": [172, 16, 0, 100]}",,,"Router1
+~~~
+logging host 172.16.0.100
+no logging console
+~~~",Router1,True,None,0
+Eigrp with asn 65001 on lanswitch?.,How to set up eigrp with asn 65001 on lanswitch?,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [65001]}",,,"Lanswitch
+~~~
+router eigrp 65001
+network 0.0.0.0 0.0.0.0
+router-id 10.1.1.1
+passive-interface default
+~
+interface FastEthernet0/1
+no shutdown
+ip address 10.1.1.1 255.255.255.0
+no switchport
+interface FastEthernet0/2
+ip address 10.1.2.1 255.255.255.0
+ip routing
+show ip routing-table
+~~~",Lanswitch,True,None,1
+Configure vtp with domain company on distributionswitch.,Implement Configure VTP with domain COMPANY on DistributionSwitch,vtp,general,unknown,0.3333333333333333,{},,,"DistributionSwitch
+~~~
+version 17.0
+no logging console
+hostname DistributionSwitch
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+interface FastEthernet0/2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+interface FastEthernet0/3
+interface FastEthernet0/4
+interface Vlan10
+name COMPANY
+interface Vlan20
+name Voice
+interface Vlan30
+name Management
+ip routing
+ip vrf forwarding
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+vtp mode version 3
+vtp password COMPANY
+vtp domain COMPANY
+copy running-config startup-config
+~~~",DistributionSwitch,True,None,0
+Configure aaa authentication on switch.,Set up Configure AAA authentication on Switch,aaa,general,unknown,0.6666666666666666,{},,,"Switch1
+~~~
+username admin password 12345
+aaa new-model
+aaa authentication login default group tacacs+
+aaa authorization exec default group network
+no logging console
+line console 0
+~~~",Switch1,True,None,2
+Dhcp snooping on firewall.,Configuration for Implement DHCP snooping on Firewall,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"Firewall
+~~~
+ip dhcp snooping trust
+ip dhcp snooping vlan 1
+~~~",Firewall,True,None,0
+Trunk between router1 and branch_router.,Steps to set up trunk between router1 and branch_router,trunk,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+interface GigabitEthernet0/0
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 1 100
+spanning-tree mode rapid-pvst
+no shutdown
+~~~",Router1,True,None,0
+Set up ipsec vpn between hq_router and switch2.,Set up Set up IPSec VPN between HQ_Router and Switch2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"HQRouter
+~~~
+crypto ipsec transform-set ESP-AES-SHA-256 AES 256 SHA-256
+crypto ipsec profile VPN-Profile
+set transform-set ESP-AES-SHA-256
+set encryption aes 256
+set integrity sha-256
+crypto ipsec interface Tunnel0
+set peer Switch2
+set pfs yes
+set lifetime 86400
+set authentication pre-shared
+set pre-shared-key secret
+~~~",HQRouter,True,None,0
+Ipsec vpn between switch1 and switch2.,Steps to set up ipsec vpn between switch1 and switch2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Switch1
+~~~
+crypto ipsec transform-set my-transform-set encryption aes 256 integrity sha256
+crypto ipsec profile my-profile transform-set my-transform-set
+interface GigabitEthernet0/1
+ip address 192.168.1.1 255.255.255.0
+crypto map quick-mode match address 192.168.1.2 192.168.2.1
+crypto map quick-mode then ipsec profile my-profile
+~~~",Switch1,False,Missing 'no shutdown' on interface,0
+Trunk between switch1 and router2.,Implement Set up trunk between Switch1 and Router2,trunk,general,unknown,0.3333333333333333,{},,,"Router2
+~~~
+interface GigabitEthernet0/0
+no shutdown
+ip address 192.168.1.2 255.255.255.0
+no switchport
+spanning-tree portfast default
+~~~",Router2,True,None,0
+Configure bgp with neighbor 172.16.0.1 on switch?.,How to configure bgp with neighbor 172.16.0.1 on switch?,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""172.16.0.1""], ""masks"": [["""", ""172.16.0.1""]], ""numbers"": [172, 16, 0, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Switch1
+~~~
+router bgp 1
+neighbor 172.16.0.1 remote-as 1
+network 172.16.0.0 mask 255.255.255.0
+~~~",Switch1,True,None,0
+Eigrp with asn 65100 on wanrouter.,Implement Set up EIGRP with ASN 65100 on WANRouter,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [65100]}",,,"WANRouter
+~~~
+router eigrp 1
+network 0.0.0.0 0.0.0.0
+router-id 65100
+passive-interface default
+~~~",WANRouter,True,None,0
+Configure cbwfq on router.,Implement Configure CBWFQ on Router,general_config,general,unknown,0.0,{},,,"Router1
+~~~
+interface FastEthernet0/0
+class-map class 1
+interface FastEthernet0/1
+class-map class 2
+interface FastEthernet0/2
+class-map class 3
+interface FastEthernet0/3
+class-map class 4
+class-based wrr
+class default
+priority 1
+class FastEthernet0/0
+priority 2
+class FastEthernet0/1
+priority 3
+class FastEthernet0/2
+priority 4
+class FastEthernet0/3
+priority 5
+ip qos map type wrr
+ip qos monitor interface FastEthernet0/0
+ip qos monitor interface FastEthernet0/1
+ip qos monitor interface FastEthernet0/2
+ip qos monitor interface FastEthernet0/3
+~~~",Router1,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,6
+Implement etherchannel on gigabitethernet0/0-3 of accessswitch.,Implement Implement EtherChannel on GigabitEthernet0/0-3 of AccessSwitch,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0, 3], ""interfaces"": [""GigabitEthernet0/0""]}",,,"AccessSwitch
+~~~
+interface GigabitEthernet0/0
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+interface GigabitEthernet0/1
+interface GigabitEthernet0/2
+interface GigabitEthernet0/3
+~~~",AccessSwitch,True,None,0
+Create acl to log ssh traffic from any to 192.168.2.0/24 on edgerouter?.,How to create acl to log ssh traffic from any to 192.168.2.0/24 on edgerouter?,acl,security,medium,0.3333333333333333,"{""ip_addresses"": [""192.168.2.0""], ""masks"": [["""", ""192.168.2.0""], [""24"", """"]], ""numbers"": [192, 168, 2, 0, 24], ""protocols"": [""ssh""]}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"EdgeRouter
+~~~
+ip access-list extended SSHTraffic
+permit ip any 192.168.2.0 0.0.0.255
+logging trap ssh any
+~~~",EdgeRouter,True,None,0
+Configure vlan 20 with name guest on firewall.,Implement Configure VLAN 20 with name GUEST on Firewall,vlan,switching,low,0.3333333333333333,"{""numbers"": [20]}",vlan {id}; name {name},show vlan; show vlan id {id},"Firewall
+~~~
+interface VLAN20
+name VLANGUEST
+no shutdown
+~~~",Firewall,True,None,0
+Configure aaa authentication on router.,Set up Configure AAA authentication on Router,aaa,general,unknown,0.6666666666666666,{},,,"Router1
+~~~
+username admin password 12345
+aaa new-model
+aaa authentication login default group console
+aaa authentication login default group tacacs+
+aaa authorization exec default group tacacs+
+no logging console
+ip domain name example.com
+ip name-server 8.8.8.8
+ip name-server 8.8.4.4
+ip routing
+interface FastEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+ip tcp adjust-mss 1450
+ip tcp quick-startup
+ip tcp window-scaling
+login authentication local
+login authentication tacacs+
+~~~",Router1,True,None,3
+Implement static route to 172.16.20.0/22 via 192.168.1.254 on accessswitch.,Implement Implement static route to 172.16.20.0/22 via 192.168.1.254 on AccessSwitch,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""172.16.20.0"", ""192.168.1.254""], ""masks"": [["""", ""172.16.20.0""], [""22"", """"], ["""", ""192.168.1.254""]], ""numbers"": [172, 16, 20, 0, 22]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"AccessSwitch
+~~~
+ip route 172.16.20.0 255.255.240.0 192.168.1.254
+~~~",AccessSwitch,True,None,0
+Ipsec vpn between switch1 and router2.,Configuration for Set up IPSec VPN between Switch1 and Router2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Router2
+~~~
+crypto isakmp policy 1
+authentication pre-shared
+encryption aes 256
+hash sha
+group 2
+lifetime 86400
+crypto ipsec transform-mode esp
+integrity sha
+interface GigabitEthernet0/0
+ip address 192.168.1.2 255.255.255.0
+no shutdown
+interface GigabitEthernet0/1
+ip address 192.168.2.2 255.255.255.0
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+crypto map 1
+transform-mode esp
+ipsec transform-mode quick-mode
+crypto ipsec profile quick-mode
+ipsec interface ipsec0
+ipsec profile quick-mode
+egress-interface GigabitEthernet0/1
+ipsec peer Switch1
+ipsec-address 192.168.2.1
+auth-transform-mode isakmp
+auth-key-exchange psk
+auth-password secret
+encryption-algorithm aes
+integrity-algorithm sha
+pre-shared-key secret
+~
+Switch1
+~~~",Router2,True,None,0
+Ipsec vpn between hq_router and router2.,Configuration for Set up IPSec VPN between HQ_Router and Router2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Router1
+~~~
+crypto ipsec transform-set ESP-AES-SHA-1 AES 256 SHA-1 1024
+crypto ipsec profile VPN-Profile
+set transform-set ESP-AES-SHA-1
+set authentication by-crypto-management
+set encryption aes
+set integrity sha-1
+set lifetime 3600
+crypto ipsec interface Tunnel0
+set peer Router2
+set ipsec-profile VPN-Profile
+no ip address
+ip address 192.168.1.1 255.255.255.0
+security-level 5
+ip tcp adjust-mss
+ip nat outside
+no shutdown
+~~~",Router1,True,None,0
+Configure vlan 100 with name data on distributionswitch.,Set up Configure VLAN 100 with name DATA on DistributionSwitch,vlan,switching,low,0.3333333333333333,"{""numbers"": [100]}",vlan {id}; name {name},show vlan; show vlan id {id},"DistributionSwitch
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 100
+no shutdown
+~~~",DistributionSwitch,True,None,0
+Eigrp with asn 65002 on distributionswitch.,Configuration for Set up EIGRP with ASN 65002 on DistributionSwitch,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [65002]}",,,"DistributionSwitch
+~~~
+router eigrp 65002
+network 0.0.0.0 255.255.255.255
+no auto-summary
+passive-interface default
+~~~",DistributionSwitch,True,None,0
+Configure stp on edgerouter.,Configuration for Configure STP on EdgeRouter,stp,general,unknown,0.3333333333333333,{},,,"EdgeRouter
+~~~
+spanning-tree mode rapid-pvst
+spanning-tree priority 10
+spanning-tree enable
+~~~",EdgeRouter,True,None,0
+Configure dhcp pool on switch.,Set up Configure DHCP pool on Switch,general_config,general,unknown,0.0,{},,,"Switch1
+~~~
+ip dhcp pool SwitchPool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+~~~",Switch1,True,None,0
+Configure bgp with neighbor 192.168.1.1 on borderrouter?.,How to configure bgp with neighbor 192.168.1.1 on borderrouter?,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""192.168.1.1""], ""masks"": [["""", ""192.168.1.1""]], ""numbers"": [192, 168, 1, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"BorderRouter
+~~~
+router bgp 6501
+neighbor 192.168.1.1 remote-as 6502
+network 192.168.1.0 255.255.255.0
+~~~",BorderRouter,True,None,0
+Configure bgp with neighbor 203.0.113.1 on borderrouter?.,How to configure bgp with neighbor 203.0.113.1 on borderrouter?,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""203.0.113.1""], ""masks"": [["""", ""203.0.113.1""]], ""numbers"": [203, 0, 113, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"BorderRouter
+~~~
+router bgp 65001
+neighbor 203.0.113.1 remote-as 65002
+network 0.0.0.0 0.0.0.0
+~~~",BorderRouter,True,None,1
+Configure cbwfq on accessswitch.,Implement Configure CBWFQ on AccessSwitch,general_config,general,unknown,0.0,{},,,"AccessSwitch
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+qos map type wrr
+service policy qos-policy-1
+~~~",AccessSwitch,False,Missing 'no shutdown' on interface,0
+Configure ospf on distributionswitch with area 1.,Configuration for Configure OSPF on DistributionSwitch with area 1,ospf,routing,medium,0.3333333333333333,"{""numbers"": [1]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"DistributionSwitch
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 1
+~~~",DistributionSwitch,True,None,0
+Configure vlan 40 with name server on router.,Steps to configure vlan 40 with name server on router,vlan,switching,low,0.3333333333333333,"{""numbers"": [40]}",vlan {id}; name {name},show vlan; show vlan id {id},"Router1
+~~~
+interface FastEthernet0/0
+no switchport
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+name Router1
+interface FastEthernet0/1
+ip address 192.168.40.1 255.255.255.0
+name Router1-VLAN40
+ip routing
+ip name-server 8.8.8.8
+ip name-server 8.8.4.4
+vlan 40
+name VLAN40
+interface FastEthernet0/1.40
+switchport mode access
+switchport access vlan 40
+name VLAN40-Port
+~~~",Router1,True,None,0
+Configure snmp on wanrouter.,Set up Configure SNMP on WANRouter,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"WANRouter
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps snmp v1 v2c
+snmp-server host <WANRouter IP> version 2c community public
+~~~",WANRouter,True,None,0
+Configure aaa authentication on distributionswitch?.,How to configure aaa authentication on distributionswitch?,aaa,general,unknown,0.6666666666666666,{},,,"Distributionswitch
+~~~
+username <username> password <password>
+aaa new-model
+aaa authentication login default group <group>
+aaa authorization exec default group <group>
+no logging console
+ip name-server <ipaddress>
+ip domain name <domainname>
+line console 0
+~~~",Distributionswitch,True,None,2
+Implement dhcp snooping on edgerouter.,Set up Implement DHCP snooping on EdgeRouter,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"EdgeRouter
+~~~
+ip dhcp snooping trust
+no ip dhcp snooping authentication
+~~~",EdgeRouter,True,None,0
+Policing for ip traffic on router.,Configuration for Implement policing for IP traffic on Router,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Router1
+~~~
+service-policy name
+interface FastEthernet0/1
+class-map class default
+ip police police-map ip1
+policy-map type inspect ip1
+class default
+police 1000000
+bandwidth percent 80
+~~~",Router1,False,Missing 'no shutdown' on interface,2
+Configure dhcp pool on wanrouter.,Implement Configure DHCP pool on WANRouter,general_config,general,unknown,0.0,{},,,"WANRouter
+~~~
+ip dhcp pool WANPool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+~~~",WANRouter,True,None,0
+Configure qos for voice traffic on coreswitch.,Steps to configure qos for voice traffic on coreswitch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"CoreSwitch
+~~~
+service-policy name
+policy-map name
+interface FastEthernet0/1
+class-map voice
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+~~~",CoreSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,0
+Configure bgp with neighbor 172.16.0.1 on distributionswitch.,Implement Configure BGP with neighbor 172.16.0.1 on DistributionSwitch,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""172.16.0.1""], ""masks"": [["""", ""172.16.0.1""]], ""numbers"": [172, 16, 0, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"DistributionSwitch
+~~~
+router bgp 65001
+neighbor 172.16.0.1 remote-as 65002
+neighbor 172.16.0.1 update-source loopback 0
+neighbor 172.16.0.1 password <password>
+network 0.0.0.0 0.0.0.0
+~~~",DistributionSwitch,True,None,1
+Traffic shaping for fastethernet0/0 of switch.,Implement Set up traffic shaping for FastEthernet0/0 of Switch,qos,quality_of_service,high,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""FastEthernet0/0""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Switch1
+~~~
+service-policy name
+policy-map name
+interface FastEthernet0/0
+class-map
+class-map type inspect bandwidth 1000
+match default-traffic
+class-map type inspect bandwidth 500
+match ip address 192.168.1.0 0.0.0.255
+class-map type inspect bandwidth 250
+match ip address 192.168.1.254 0.0.0.0
+class-map type inspect default
+match any
+~~~",Switch1,False,Missing 'no shutdown' on interface,9
+Configure snmp on firewall.,Implement Configure SNMP on Firewall,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"Firewall
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable authentication md5
+snmp-server enable privacy aes
+snmp-server host <firewallip> version 3 community private auth md5 privacy aes
+~~~",Firewall,True,None,0
+Priority queuing for voice on wanrouter.,Implement Set up priority queuing for voice on WANRouter,general_config,general,unknown,0.0,{},,,"WANRouter
+~~~
+interface FastEthernet0/1
+queue qos-policy voice
+class default
+priority 1
+bandwidth 200
+class voice
+priority 5
+bandwidth 100
+service policy voice interface FastEthernet0/1
+~~~",WANRouter,False,Missing 'no shutdown' on interface,7
+Traffic shaping for vlan10 of switch.,Configuration for Set up traffic shaping for Vlan10 of Switch,vlan,switching,low,0.3333333333333333,"{""interfaces"": [""Vlan10""]}",vlan {id}; name {name},show vlan; show vlan id {id},"Switch1
+~~~
+name name
+interface Vlan10
+qos class-map type inspect match-any
+shape-policy bandwidth 1000000
+queue-limit type strict
+~~~",Switch1,False,Missing 'no shutdown' on interface,3
+Configure vlan 100 with name voice on accessswitch.,Implement Configure VLAN 100 with name VOICE on AccessSwitch,vlan,switching,low,0.3333333333333333,"{""numbers"": [100]}",vlan {id}; name {name},show vlan; show vlan id {id},"AccessSwitch
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 100
+no shutdown
+~~~",AccessSwitch,True,None,0
+Configure aaa authentication on switch?.,How to configure aaa authentication on switch?,aaa,general,unknown,0.6666666666666666,{},,,"Switch1
+~~~
+username admin password 12345
+aaa new-model
+aaa authentication login default group tacacs+
+aaa authorization exec default group tacacs+
+no logging console
+login local
+transport input telnet ssh
+~~~",Switch1,True,None,2
+Syslog to 10.0.0.100 from wanrouter?.,How to implement syslog to 10.0.0.100 from wanrouter?,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""10.0.0.100""], ""masks"": [["""", ""10.0.0.100""]], ""numbers"": [10, 0, 0, 100]}",,,"Router1
+~~~
+logging host 10.0.0.100
+no logging console
+~~~",Router1,True,None,0
+Implement dhcp snooping on accessswitch.,Set up Implement DHCP snooping on AccessSwitch,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"AccessSwitch
+~~~
+ip dhcp snooping trust
+~~~",AccessSwitch,True,None,0
+Configure vlan 20 with name dmz on wanrouter.,Steps to configure vlan 20 with name dmz on wanrouter,vlan,switching,low,0.3333333333333333,"{""numbers"": [20]}",vlan {id}; name {name},show vlan; show vlan id {id},"WanRouter
+~~~
+interface FastEthernet0/0
+switchport mode trunk
+switchport trunk allowed vlan 20
+no shutdown
+~~~",WanRouter,True,None,0
+Configure cbwfq on router.,Implement Configure CBWFQ on Router,general_config,general,unknown,0.0,{},,,"Router1
+~~~
+interface FastEthernet0/1
+queue-limit type cbw 1000
+~~~",Router1,False,Missing 'no shutdown' on interface,0
+Configure snmp on distributionswitch.,Steps to configure snmp on distributionswitch,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"Distributionswitch
+~~~
+snmp-server community public RO
+snmp-server enable authentication md5
+snmp-server enable privacy aes
+snmp-server host <IPaddress> version 3 auth md5 <authkey> priv aes <privkey>
+~~~",Distributionswitch,True,None,0
+Configure nat overload on vlan10 of coreswitch.,Steps to configure nat overload on vlan10 of coreswitch,nat,security,medium,0.6666666666666666,{},ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"CoreSwitch
+~~~
+interface Vlan10
+nat overload
+no shutdown
+~~~",CoreSwitch,True,None,0
+Etherchannel on gigabitethernet0/0-3 of switch.,Steps to implement etherchannel on gigabitethernet0/0-3 of switch,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0, 3], ""interfaces"": [""gigabitethernet0/0""]}",,,"Switch1
+~~~
+interface range GigabitEthernet0/0-3
+switchport mode trunk
+switchport trunk encapsulation dot1q
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+~~~",Switch1,True,None,0
+Set up traffic shaping for vlan10 of borderrouter.,Set up Set up traffic shaping for Vlan10 of BorderRouter,vlan,switching,low,0.3333333333333333,"{""interfaces"": [""Vlan10""]}",vlan {id}; name {name},show vlan; show vlan id {id},"BorderRouter
+~~~
+name name
+interface Vlan10
+class-map class qos-voip
+bandwidth 100
+delay 10
+jitter 10
+packet-loss 2
+shape-policy qos-voip
+~~~",BorderRouter,False,Missing 'no shutdown' on interface,0
+Ipsec vpn between router1 and router2.,Steps to set up ipsec vpn between router1 and router2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Router1
+~~~
+crypto isakmp policy 1
+enforces
+authentication by pre-shared key
+encryption aes 256
+integrity sha 256
+group 5
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+interface GigabitEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+interface GigabitEthernet0/1
+ip address 192.168.2.1 255.255.255.0
+ip route 0.0.0.0 0.0.0.0 192.168.2.2
+crypto key generate rsa 2048
+crypto key identify router1
+crypto isakmp key 1 router1
+ipsec site-to-site tunnel 1
+ipsec-isakmp version 2
+ipsec-isakmp authentication pre-shared key
+ipsec-isakmp encryption aes 256
+ipsec-isakmp integrity sha 256
+ipsec-isakmp group 5
+peer 192.168.2.2
+remote-identifier 192.168.2.2
+pre-shared-key secret
+security-association lifetime 3600
+~~~",Router1,True,None,0
+Configure snmp on accessswitch.,Implement Configure SNMP on AccessSwitch,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"AccessSwitch
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+snmp-server host <IPaddress> version 2c community public
+~~~",AccessSwitch,True,None,0
+Configure vtp with domain company on accessswitch?.,How to configure vtp with domain company on accessswitch?,vtp,general,unknown,0.3333333333333333,{},,,"AccessSwitch
+~~~
+version 15.2
+no logging console
+hostname AccessSwitch
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+interface FastEthernet0/2
+switchport access vlan 20
+interface FastEthernet0/3
+switchport access vlan 30
+interface FastEthernet0/4
+switchport access vlan 40
+ip routing
+vlan 10
+name CompanyA
+vlan 20
+name CompanyB
+vlan 30
+name CompanyC
+vlan 40
+name CompanyD
+vtp domain company
+vtp password company
+vtp mode client
+~~~",AccessSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,15
+Configure nat overload on gigabitethernet0/0 of accessswitch.,Set up Configure NAT overload on GigabitEthernet0/0 of AccessSwitch,nat,security,medium,0.6666666666666666,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""GigabitEthernet0/0""]}",ip nat inside source list {acl} interface {interface} overload,show ip nat translations; show ip nat statistics,"AccessSwitch
+~~~
+interface GigabitEthernet0/0
+no shutdown
+ip nat outside
+ip nat inside source list NAT-ACL interface GigabitEthernet0/0
+access-list NAT-ACL extended permit tcp any any
+access-list NAT-ACL extended permit udp any any
+~~~",AccessSwitch,True,None,0
+Implement syslog to 192.168.1.100 from distributionswitch.,Implement Implement syslog to 192.168.1.100 from DistributionSwitch,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""192.168.1.100""], ""masks"": [["""", ""192.168.1.100""]], ""numbers"": [192, 168, 1, 100]}",,,"DistributionSwitch
+~~~
+logging 192.168.1.100
+no logging console
+~~~",DistributionSwitch,True,None,0
+Implement policing for ip traffic on accessswitch.,Implement Implement policing for IP traffic on AccessSwitch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"AccessSwitch
+~~~
+service-policy name
+class-map match-any name
+interface FastEthernet0/1
+policy-map type inspect default
+class default
+police 1000000
+~~~",AccessSwitch,False,Missing 'no shutdown' on interface,2
+Configure snmp on edgerouter.,Set up Configure SNMP on EdgeRouter,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"EdgeRouter
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable authentication md5
+snmp-server enable privacy aes 256
+snmp-server host <ipaddress> <community> <authprotocol> <authkey> <privacyprotocol> <privacykey>
+~~~",EdgeRouter,True,None,0
+Create acl to log telnet traffic from any to 192.168.2.0/24 on switch.,Set up Create ACL to log Telnet traffic from any to 192.168.2.0/24 on Switch,acl,security,medium,0.3333333333333333,"{""ip_addresses"": [""192.168.2.0""], ""masks"": [["""", ""192.168.2.0""], [""24"", """"]], ""numbers"": [192, 168, 2, 0, 24], ""protocols"": [""telnet""]}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"Switch1
+~~~
+ip access-list standard TelnetAccess
+permit any 192.168.2.0 0.0.0.255
+line console 0
+logging trap telnet
+no logging console
+~~~",Switch1,True,None,1
+Configure stp on accessswitch.,Steps to configure stp on accessswitch,stp,general,unknown,0.3333333333333333,{},,,"AccessSwitch1
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+spanning-tree disable
+~~~",AccessSwitch1,False,Missing 'no shutdown' on interface,0
+Configure aaa authentication on router.,Set up Configure AAA authentication on Router,aaa,general,unknown,0.6666666666666666,{},,,"Router1
+~~~
+username admin secret 12345
+aaa new-model
+aaa authentication login default group tacacs+
+aaa authentication password default group tacacs+
+aaa accounting start-stop default group tacacs+
+ip tacacs+ source-interface GigabitEthernet0/0
+ip tacacs+ server <tacacsserverip>
+no ip domain lookup
+login authentication tacacs+
+line console 0
+~~~",Router1,True,None,2
+Policing for ssh traffic on router.,Configuration for Implement policing for SSH traffic on Router,qos,quality_of_service,high,0.3333333333333333,"{""protocols"": [""ssh""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Router1
+~~~
+service-policy name
+policy-map name
+interface FastEthernet0/1
+class-map cos 2
+class-default
+class ssh-qos
+exit-policy
+service policy ssh-qos
+~~~",Router1,False,Missing 'no shutdown' on interface,4
+Implement syslog to 192.168.1.100 from coreswitch.,Set up Implement syslog to 192.168.1.100 from CoreSwitch,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""192.168.1.100""], ""masks"": [["""", ""192.168.1.100""]], ""numbers"": [192, 168, 1, 100]}",,,"CoreSwitch
+~~~
+logging host 192.168.1.100
+no logging console
+~~~",CoreSwitch,True,None,0
+Configure vlan 20 with name data on borderrouter?.,How to configure vlan 20 with name data on borderrouter?,vlan,switching,low,0.3333333333333333,"{""numbers"": [20]}",vlan {id}; name {name},show vlan; show vlan id {id},"BorderRouter
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 20
+no shutdown
+~~~",BorderRouter,True,None,0
+Ntp server on firewall.,Configuration for Set up NTP server on Firewall,ntp,general,unknown,0.3333333333333333,{},,,"Firewall
+~~~
+ntp server 1.pool.ntp.org
+ntp server 2.pool.ntp.org
+~~~",Firewall,True,None,0
+Dhcp snooping on wanrouter.,Steps to implement dhcp snooping on wanrouter,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"WanRouter
+~~~
+interface FastEthernet0/0
+switchport mode trunk
+switchport trunk allowed vlan all
+no shutdown
+interface GigabitEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+ip routing
+ip dhcp snooping trust
+ip dhcp snooping database register
+ip dhcp snooping bpdufilter enable
+ip dhcp snooping vlan 1-4094
+~~~",WanRouter,True,None,0
+Traffic shaping for vlan20 of firewall?.,How to set up traffic shaping for vlan20 of firewall?,vlan,switching,low,0.3333333333333333,{},vlan {id}; name {name},show vlan; show vlan id {id},"Firewall
+~~~
+interface FastEthernet0/1
+no switchport
+ip address 192.168.20.1 255.255.255.0
+nameif vlan20
+match default-policy
+then shape-policy 800k
+policy-map type qospolicy
+class default
+policy qos_policy
+class-map qos
+~~~",Firewall,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,6
+Create acl to log ssh traffic from 192.168.1.0/24 to 192.168.2.0/24 on firewall.,Steps to create acl to log ssh traffic from 192.168.1.0/24 to 192.168.2.0/24 on firewall,acl,security,medium,0.3333333333333333,"{""ip_addresses"": [""192.168.1.0"", ""192.168.2.0""], ""masks"": [["""", ""192.168.1.0""], [""24"", """"], ["""", ""192.168.2.0""], [""24"", """"]], ""numbers"": [192, 168, 1, 0, 24], ""protocols"": [""ssh""]}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"Firewall
+~~~
+ip access-list extended ACLSSH
+permit tcp any 192.168.1.0 255.255.255.0 192.168.2.0 255.255.255.0
+no logging tcp any 192.168.1.0 255.255.255.0 192.168.2.0 255.255.255.0
+~~~",Firewall,True,None,0
+Ipsec vpn between router1 and router2.,Steps to set up ipsec vpn between router1 and router2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Router1
+~~~
+crypto ipsec transform-mode esp
+crypto ipsec profile VPN
+set transform-mode esp
+set peer router2
+set encryption aes
+set integrity sha
+set authentication pre-shared
+set pre-shared-key secret
+crypto map VPN
+match address any
+use policy VPN
+ip route 0.0.0.0 0.0.0.0 192.168.1.2
+ip address 192.168.1.1 255.255.255.0
+~~~",Router1,True,None,0
+Set up ntp server on switch.,Set up Set up NTP server on Switch,ntp,general,unknown,0.3333333333333333,{},,,"Switch1
+~~~
+ntp server 10.1.1.1
+~~~",Switch1,True,None,0
+Implement static route to 10.1.0.0/16 via 192.168.1.254 on coreswitch.,Implement Implement static route to 10.1.0.0/16 via 192.168.1.254 on CoreSwitch,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""10.1.0.0"", ""192.168.1.254""], ""masks"": [["""", ""10.1.0.0""], [""16"", """"], ["""", ""192.168.1.254""]], ""numbers"": [10, 1, 0, 0, 16]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"CoreSwitch
+~~~
+ip route 10.1.0.0 255.255.255.0 192.168.1.254
+~~~",CoreSwitch,True,None,0
+Dhcp snooping on coreswitch?.,How to implement dhcp snooping on coreswitch?,dhcp_snooping,security,low,0.3333333333333333,{},ip dhcp snooping; interface {interface};  ip dhcp snooping trust,show ip dhcp snooping; show ip dhcp snooping binding,"CoreSwitch
+~~~
+interface range GigabitEthernet0/1 - 0/10
+switchport mode trunk
+switchport trunk allowed vlan 1 - 100
+no shutdown
+ip dhcp snooping trust
+ip dhcp snooping database store
+~~~",CoreSwitch,True,None,2
+Configure vtp with domain corp on edgerouter.,Implement Configure VTP with domain CORP on EdgeRouter,vtp,general,unknown,0.3333333333333333,{},,,"EdgeRouter
+~~~
+version 17.4
+hostname EdgeRouter
+interface FastEthernet0/1
+no shutdown
+switchport mode access
+switchport access vlan 10
+interface FastEthernet0/2
+switchport access vlan 20
+interface FastEthernet0/3
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+interface Vlan10
+name CORP-VLAN
+interface Vlan20
+name MGMT-VLAN
+interface Vlan30
+name VOICE-VLAN
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10
+spanning-tree vlan 20
+spanning-tree vlan 30
+vtp mode client
+vtp domain CORP
+vtp password secret 12345
+~~~",EdgeRouter,True,None,0
+Configure vtp with domain office on lanswitch?.,How to configure vtp with domain office on lanswitch?,vtp,general,unknown,0.3333333333333333,{},,,"Lanswitch
+~~~
+version 15.2
+no logging console
+hostname Lanswitch
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast default
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+interface Vlan1
+name Office
+interface Vlan4094
+name Broadcast
+ip routing
+vtp mode transparent
+vtp password Cisco
+vtp domain office
+~~~",Lanswitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,11
+Configure bgp with neighbor 198.51.100.1 on edgerouter.,Implement Configure BGP with neighbor 198.51.100.1 on EdgeRouter,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""198.51.100.1""], ""masks"": [["""", ""198.51.100.1""]], ""numbers"": [198, 51, 100, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"EdgeRouter
+~~~
+router bgp 65001
+neighbor 198.51.100.1 remote-as 65002
+network 0.0.0.0 mask 0.0.0.0
+~~~",EdgeRouter,True,None,1
+Configure vtp with domain company on borderrouter.,Set up Configure VTP with domain COMPANY on BorderRouter,vtp,general,unknown,0.3333333333333333,{},,,"BorderRouter
+~~~
+version 15.4
+no logging console
+hostname BorderRouter
+interface FastEthernet0/0
+switchport mode trunk
+switchport trunk allowed vlan all
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+interface FastEthernet0/2
+switchport access vlan 20
+interface FastEthernet0/3
+switchport access vlan 30
+interface FastEthernet0/4
+switchport access vlan 40
+interface GigabitEthernet0/0
+interface GigabitEthernet0/1
+interface GigabitEthernet0/2
+interface GigabitEthernet0/3
+interface GigabitEthernet0/4
+interface GigabitEthernet0/5
+interface GigabitEthernet0/6
+interface GigabitEthernet0/7
+interface GigabitEthernet0/8
+interface GigabitEthernet0/9
+interface GigabitEthernet0/10
+interface GigabitEthernet0/11
+interface GigabitEthernet0/12
+interface GigabitEthernet0/13
+interface GigabitEthernet0/14
+interface GigabitEthernet0/15
+interface GigabitEthernet0/16
+interface GigabitEthernet0/17
+interface GigabitEthernet0/18
+interface GigabitEthernet0/19
+interface GigabitEthernet0/20
+interface GigabitEthernet0/21
+interface GigabitEthernet0/22
+interface GigabitEthernet0/23
+interface GigabitEthernet0/24
+interface GigabitEthernet0/25
+interface GigabitEthernet0/26
+interface GigabitEthernet0/27
+interface GigabitEthernet0/28
+interface GigabitEthernet0/29
+interface GigabitEthernet0/30
+interface GigabitEthernet0/31
+configure terminal
+vlan 1
+name Company
+vtp mode transparent
+vtp password COMPANY
+vtp domain COMPANY
+copy running-config startup-config
+~~~",BorderRouter,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,0
+Trunk between router1 and router2?.,How to set up trunk between router1 and router2?,trunk,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+interface GigabitEthernet0/0
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast
+spanning-tree bpduguard enable
+~~~",Router1,False,Missing 'no shutdown' on interface,0
+Traffic shaping for gigabitethernet0/0 of wanrouter.,Configuration for Set up traffic shaping for GigabitEthernet0/0 of WANRouter,qos,quality_of_service,high,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""GigabitEthernet0/0""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"WANRouter
+~~~
+service-policy name
+policy-map name
+interface GigabitEthernet0/0
+class-map
+class-map match-any any
+shape average 1000
+bandwidth 1000
+class-map any
+inherit
+~~~",WANRouter,False,Missing 'no shutdown' on interface,5
+Create acl to permit tcp traffic from any to server_pool on accessswitch.,Steps to create acl to permit tcp traffic from any to server_pool on accessswitch,acl,security,medium,0.6666666666666666,"{""protocols"": [""tcp""], ""action"": ""permit""}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"AccessSwitch
+~~~
+ip access-list extended permit tcp any serverpool
+access-list extended permit tcp serverpool any
+~~~",AccessSwitch,True,None,0
+Traffic shaping for vlan10 of router?.,How to set up traffic shaping for vlan10 of router?,vlan,switching,low,0.3333333333333333,{},vlan {id}; name {name},show vlan; show vlan id {id},"Router1
+~~~
+interface FastEthernet0/1
+switchport access vlan 10
+no shutdown
+~~~",Router1,True,None,0
+Configure rip version 2 on lanswitch.,Steps to configure rip version 2 on lanswitch,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"lanswitch
+~~~
+router rip
+version 2
+network 192.168.1.0 0.0.0.255
+network 192.168.2.0 0.0.0.255
+network 192.168.3.0 0.0.0.255
+~~~",lanswitch,True,None,0
+Configure vtp with domain branch on switch.,Configuration for Configure VTP with domain BRANCH on Switch,vtp,general,unknown,0.3333333333333333,{},,,"Switch1
+~~~
+version 15.2
+no logging console
+hostname Switch1
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+interface FastEthernet0/2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+interface Vlan10
+name Branch
+interface Vlan20
+name Management
+interface Vlan30
+name Voice
+spanning-tree mode rapid-pvst
+vtp mode client
+vtp domain BRANCH
+~~~",Switch1,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,0
+Configure vlan 10 with name data on firewall.,Implement Configure VLAN 10 with name DATA on Firewall,vlan,switching,low,0.3333333333333333,"{""numbers"": [10]}",vlan {id}; name {name},show vlan; show vlan id {id},"Firewall
+~~~
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan 10
+no shutdown
+~~~",Firewall,True,None,0
+Trunk between hq_router and router2.,Steps to set up trunk between hq_router and router2,trunk,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+interface GigabitEthernet0/1
+switchport trunk encapsulation dot1q
+switchport trunk allowed vlan all
+no shutdown
+~~~",Router1,True,None,0
+Priority queuing for video on router.,Configuration for Set up priority queuing for video on Router,general_config,general,unknown,0.0,{},,,"Router1
+~~~
+interface FastEthernet0/1
+class-map video
+queue-limit 100
+priority 1
+shape-rate 1000
+~~~",Router1,False,Missing 'no shutdown' on interface,0
+Configure vlan 10 with name server on lanswitch.,Set up Configure VLAN 10 with name SERVER on LANSwitch,vlan,switching,low,0.3333333333333333,"{""numbers"": [10]}",vlan {id}; name {name},show vlan; show vlan id {id},"LANSwitch
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+no shutdown
+~~~",LANSwitch,True,None,0
+Configure bgp with neighbor 10.0.0.1 on switch?.,How to configure bgp with neighbor 10.0.0.1 on switch?,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""10.0.0.1""], ""masks"": [["""", ""10.0.0.1""]], ""numbers"": [10, 0, 0, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Switch1
+~~~
+router bgp 1
+neighbor 10.0.0.1 remote-as 1
+neighbor 10.0.0.1 update-source loopback 0
+neighbor 10.0.0.1 password secret 123
+network 0.0.0.0 0.0.0.0
+~~~",Switch1,True,None,1
+Set up ntp server on router.,Set up Set up NTP server on Router,ntp,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+ntp server 1.pool.ntp.org
+~~~",Router1,True,None,0
+Eigrp with asn 65001 on coreswitch.,Steps to set up eigrp with asn 65001 on coreswitch,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [65001]}",,,"CoreSwitch
+~~~
+router eigrp 65001
+network 0.0.0.0 0.0.0.0
+passive-interface GigabitEthernet0/1
+passive-interface GigabitEthernet0/2
+passive-interface GigabitEthernet0/3
+passive-interface GigabitEthernet0/4
+~~~",CoreSwitch,True,None,0
+Configure snmp on switch.,Steps to configure snmp on switch,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"Switch1
+~~~
+snmp-server community public RO
+snmp-server enable traps
+snmp-server community private RW
+~~~",Switch1,True,None,0
+Implement syslog to 172.16.0.100 from firewall.,Set up Implement syslog to 172.16.0.100 from Firewall,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""172.16.0.100""], ""masks"": [["""", ""172.16.0.100""]], ""numbers"": [172, 16, 0, 100]}",,,"Router1
+~~~
+ip syslog server 172.16.0.100
+no logging console
+~~~",Router1,True,None,0
+Configure port security on vlan20 of borderrouter.,Set up Configure port security on Vlan20 of BorderRouter,vlan,switching,low,0.3333333333333333,"{""interfaces"": [""Vlan20""]}",vlan {id}; name {name},show vlan; show vlan id {id},"BorderRouter
+~~~
+name name
+interface Vlan20
+port security
+port security violation restrict
+port security aging time 300
+port security maximum violations 3
+port security mac address sticky
+~~~",BorderRouter,False,Missing 'no shutdown' on interface,0
+Configure rip version 2 on lanswitch.,Set up Configure RIP version 2 on LANSwitch,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"LANSwitch
+~~~
+router rip
+network 192.168.1.0 0.0.0.255
+network 192.168.2.0 0.0.0.255
+network 192.168.3.0 0.0.0.255
+~~~",LANSwitch,True,None,0
+Create acl to deny https traffic from any to server_pool on wanrouter.,Set up Create ACL to deny HTTPS traffic from any to server_pool on WANRouter,acl,security,medium,0.6666666666666666,"{""protocols"": [""https""], ""action"": ""deny""}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"WANRouter
+~~~
+ip access-list extended DENYHTTPS
+permit any any
+deny tcp any serverpool any eq 443
+~~~",WANRouter,True,None,1
+Etherchannel on fastethernet0/1-24 of borderrouter?.,How to implement etherchannel on fastethernet0/1-24 of borderrouter?,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""1"", """"]], ""numbers"": [1, 24]}",,,"BorderRouter
+~~~
+interface range FastEthernet0/1-24
+switchport mode trunk
+switchport trunk native vlan 1
+switchport mode trunk allowed vlan 2-4094
+no shutdown
+~~~",BorderRouter,True,None,1
+Configure snmp on wanrouter.,Steps to configure snmp on wanrouter,snmp,general,unknown,0.3333333333333333,"{""protocols"": [""snmp""]}",,,"WanRouter
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+snmp-server host <wanipaddress> version 2c community public
+~~~",WanRouter,True,None,0
+Create acl to log udp traffic from 10.0.0.0/8 to 192.168.2.0/24 on borderrouter?.,How to create acl to log udp traffic from 10.0.0.0/8 to 192.168.2.0/24 on borderrouter?,acl,security,medium,0.3333333333333333,"{""ip_addresses"": [""10.0.0.0"", ""192.168.2.0""], ""masks"": [["""", ""10.0.0.0""], [""8"", """"], ["""", ""192.168.2.0""], [""24"", """"]], ""numbers"": [10, 0, 0, 0, 8], ""protocols"": [""udp""]}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"BorderRouter
+~~~
+ip access-list extended ACLUDPLOG
+permit udp any 10.0.0.0 0.0.0.255 any 192.168.2.0 0.0.0.255
+logging trap any line 1
+no logging console
+filter 1 use ACLUDPLOG
+~~~",BorderRouter,True,None,0
+Configure stp on edgerouter.,Steps to configure stp on edgerouter,stp,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+interface FastEthernet0/1
+switchport mode trunk
+spanning-tree portfast bpduguard enable
+spanning-tree bpdufilter enable
+~~~",Router1,False,Missing 'no shutdown' on interface,0
+Static route to 172.16.20.0/22 via 192.168.1.254 on accessswitch.,Configuration for Implement static route to 172.16.20.0/22 via 192.168.1.254 on AccessSwitch,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""172.16.20.0"", ""192.168.1.254""], ""masks"": [["""", ""172.16.20.0""], [""22"", """"], ["""", ""192.168.1.254""]], ""numbers"": [172, 16, 20, 0, 22]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"AccessSwitch
+~~~
+ip route 172.16.20.0 255.255.240.0 192.168.1.254
+no shutdown
+~~~",AccessSwitch,True,None,0
+Configure vtp with domain corp on distributionswitch.,Steps to configure vtp with domain corp on distributionswitch,vtp,general,unknown,0.3333333333333333,{},,,"DistributionSwitch
+~~~
+version 15.2
+hostname DistributionSwitch
+enable password cisco
+username cisco password cisco
+no logging console
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+vtp mode client
+vtp domain corp
+~~~",DistributionSwitch,False,Missing 'no shutdown' on interface,0
+Configure bgp with neighbor 172.16.0.1 on switch.,Steps to configure bgp with neighbor 172.16.0.1 on switch,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""172.16.0.1""], ""masks"": [["""", ""172.16.0.1""]], ""numbers"": [172, 16, 0, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"Switch1
+~~~
+router bgp 1
+neighbor 172.16.0.1 remote-as 1
+neighbor 172.16.0.1 update-source loopback 0
+neighbor 172.16.0.1 password password
+neighbor 172.16.0.1 activate
+network 0.0.0.0 mask 0.0.0.0
+~~~",Switch1,True,None,1
+Set up priority queuing for management on switch.,Set up Set up priority queuing for management on Switch,general_config,general,unknown,0.0,{},,,"Switch1
+~~~
+interface FastEthernet0/1
+priority-queue management
+queue management
+~~~",Switch1,False,Missing 'no shutdown' on interface,2
+Static route to 10.1.0.0/16 via 192.168.1.254 on borderrouter.,Steps to implement static route to 10.1.0.0/16 via 192.168.1.254 on borderrouter,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""10.1.0.0"", ""192.168.1.254""], ""masks"": [["""", ""10.1.0.0""], [""16"", """"], ["""", ""192.168.1.254""]], ""numbers"": [10, 1, 0, 0, 16]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"BorderRouter
+~~~
+router bgp 65001
+neighbor 192.168.1.254 remote-as 65002
+network 10.1.0.0 mask 255.255.0.0
+ip route 10.1.0.0 255.255.0.0 192.168.1.254
+~~~",BorderRouter,True,None,0
+Configure qos for voice traffic on coreswitch.,Implement Configure QoS for voice traffic on CoreSwitch,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"CoreSwitch
+~~~
+service-policy name
+policy-map name
+interface FastEthernet0/1
+class-map voice
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+~~~",CoreSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,4
+Configure aaa authentication on router.,Set up Configure AAA authentication on Router,aaa,general,unknown,0.6666666666666666,{},,,"Router1
+~~~
+username admin password 12345
+enable password 12345
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+no logging console
+login local
+~~~",Router1,True,None,3
+Configure port security on vlan10 of borderrouter.,Implement Configure port security on Vlan10 of BorderRouter,vlan,switching,low,0.3333333333333333,"{""interfaces"": [""Vlan10""]}",vlan {id}; name {name},show vlan; show vlan id {id},"BorderRouter
+~~~
+name name
+interface Vlan10
+port security
+port security violation mode trap
+port security aging time 300
+port security maximum violations 3
+port security mac-address-table aging time 300
+port security mac-address-table maximum entries 100
+~~~",BorderRouter,False,Missing 'no shutdown' on interface,0
+Set up traffic shaping for fastethernet0/0 of switch.,Set up Set up traffic shaping for FastEthernet0/0 of Switch,qos,quality_of_service,high,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""FastEthernet0/0""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"Switch1
+~~~
+policy-map name
+interface FastEthernet0/0
+class-map class cos
+service-policy type inspect cos
+class cos 0
+bandwidth percent 20
+class cos 1
+class cos 2
+class cos 3
+~~~",Switch1,False,Missing 'no shutdown' on interface,7
+Static route to 0.0.0.0/0 via 192.168.1.254 on wanrouter?.,How to implement static route to 0.0.0.0/0 via 192.168.1.254 on wanrouter?,static_route,routing,low,0.3333333333333333,"{""ip_addresses"": [""0.0.0.0"", ""192.168.1.254""], ""masks"": [["""", ""0.0.0.0""], [""0"", """"], ["""", ""192.168.1.254""]], ""numbers"": [0, 0, 0, 0, 0]}",ip route {network} {mask} {next-hop},show ip route {network}; ping {next-hop},"wanrouter
+~~~
+ip route 0.0.0.0 0.0.0.0 192.168.1.254
+no auto-ping
+~~~",wanrouter,True,None,0
+Implement syslog to 10.0.0.100 from edgerouter.,Set up Implement syslog to 10.0.0.100 from EdgeRouter,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""10.0.0.100""], ""masks"": [["""", ""10.0.0.100""]], ""numbers"": [10, 0, 0, 100]}",,,"EdgeRouter
+~~~
+logging host 10.0.0.100
+no logging console
+~~~",EdgeRouter,True,None,0
+Configure stp on accessswitch?.,How to configure stp on accessswitch?,stp,general,unknown,0.3333333333333333,{},,,"Switch1
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+spanning-tree bpduguard enable
+~~~",Switch1,False,Missing 'no shutdown' on interface,0
+Priority queuing for critical_data on distributionswitch?.,How to set up priority queuing for critical_data on distributionswitch?,general_config,general,unknown,0.0,{},,,"Distributionswitch
+~~~
+interface FastEthernet0/1
+priority-queue criticaldata
+queue-limit 100
+queue-threshold 80
+no policing
+~~~",Distributionswitch,False,Missing 'no shutdown' on interface,0
+Configure aaa authentication on accessswitch?.,How to configure aaa authentication on accessswitch?,aaa,general,unknown,0.6666666666666666,{},,,"Router
+~~~
+AccessSwitch
+~~~
+aaa new model
+username admin password 12345
+enable secret 12345
+no logging console
+login authentication local
+line console 0
+aaa authentication ssh default group tacacs+
+aaa accounting copp start-stop
+~
+~~~",Router,True,None,1
+Create acl to deny icmp traffic from any to any on coreswitch.,Steps to create acl to deny icmp traffic from any to any on coreswitch,acl,security,medium,0.6666666666666666,"{""protocols"": [""icmp""], ""action"": ""deny""}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"CoreSwitch
+~~~
+ip access-list extended deny-icmp
+permit ip any any
+deny icmp any any
+no logging console
+~~~",CoreSwitch,True,None,0
+Ipsec vpn between switch1 and router2.,Configuration for Set up IPSec VPN between Switch1 and Router2,vpn,security,high,0.6666666666666666,{},crypto isakmp policy {priority}; crypto ipsec transform-set {name},show crypto isakmp sa; show crypto ipsec sa,"Router2
+~~~
+interface GigabitEthernet0/0
+ip address 192.168.1.2 255.255.255.0
+no shutdown
+interface GigabitEthernet0/1
+ip address 192.168.2.2 255.255.255.0
+crypto ipsec security-association lifetime 3600
+crypto ipsec transform-set ESP-AES-SHA-3DES
+AES 256
+SHA-256
+3DES
+crypto ipsec profile IPSecProfile
+authentication by ipsec
+encryption by ipsec
+transform-set ESP-AES-SHA-3DES
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+ip policy route-map VPN
+route-map VPN permit 10
+match ip address 192.168.2.0 255.255.255.0
+set ip next-hop 192.168.1.2
+ipsec transform-mode tunnel
+ipsec profile IPSecProfile
+ipsec peer Switch1 192.168.2.1 192.168.2.2
+ipsec peer-config Switch1
+authby ipsec
+encrypt by ipsec
+~~~",Router2,True,None,0
+Configure stp on coreswitch.,Implement Configure STP on CoreSwitch,stp,general,unknown,0.3333333333333333,{},,,"CoreSwitch
+~~~
+spanning-tree mode mst
+spanning-tree priority 30
+spanning-tree loopguard
+spanning-tree bPDU guard
+~~~",CoreSwitch,True,None,0
+Syslog to 192.168.1.100 from router.,Configuration for Implement syslog to 192.168.1.100 from Router,syslog,general,unknown,0.3333333333333333,"{""ip_addresses"": [""192.168.1.100""], ""masks"": [["""", ""192.168.1.100""]], ""numbers"": [192, 168, 1, 100]}",,,"Router1
+~~~
+logging 192.168.1.100
+no logging console
+~~~",Router1,True,None,0
+Configure rip version 2 on distributionswitch.,Steps to configure rip version 2 on distributionswitch,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"DistributionSwitch
+~~~
+router rip
+version 2
+network 0.0.0.0 0.0.0.0
+no auto-summary
+passive-interface default
+~~~",DistributionSwitch,True,None,0
+Eigrp with asn 65001 on distributionswitch.,Steps to set up eigrp with asn 65001 on distributionswitch,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [65001]}",,,"DistributionSwitch
+~~~
+router eigrp 65001
+network 0.0.0.0 0.0.0.0
+passive-interface default
+no auto-summary
+~~~",DistributionSwitch,True,None,0
+Configure ospf on accessswitch with area 1.,Configuration for Configure OSPF on AccessSwitch with area 1,ospf,routing,medium,0.3333333333333333,"{""numbers"": [1]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"AccessSwitch
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 1
+~~~",AccessSwitch,True,None,0
+Configure aaa authentication on borderrouter.,Configuration for Configure AAA authentication on BorderRouter,aaa,general,unknown,0.6666666666666666,{},,,"BorderRouter
+~~~
+username admin password 123
+service password 123
+enable secret 123
+no logging console
+line console 0
+transport input telnet ssh
+ip domain name example.com
+no ip routing
+no ip tcp adjust-mss
+ip tcp maximum-segment-size 1492
+ip tcp window-scaling
+aaa new-model
+username admin secret 123
+group radius-server group 1
+username radius-server group 1 secret 123
+radius-server host 192.168.1.1 port 1812 key 123
+radius-server host 192.168.1.2 port 1812 key 123
+authentication login default group radius-server
+~~~",BorderRouter,True,None,6
+Configure port security on gigabitethernet0/0 of distributionswitch.,Configuration for Configure port security on GigabitEthernet0/0 of DistributionSwitch,port_security,security,low,0.3333333333333333,"{""masks"": [[""0"", """"]], ""numbers"": [0], ""interfaces"": [""GigabitEthernet0/0""]}",switchport port-security; switchport port-security maximum {max},show port-security; show port-security interface {interface},"DistributionSwitch
+~~~
+interface GigabitEthernet0/0
+switchport mode security
+switchport security level 3
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+~~~",DistributionSwitch,True,None,0
+Traffic shaping for serial0/0/0 of lanswitch.,Implement Set up traffic shaping for Serial0/0/0 of LANSwitch,qos,quality_of_service,high,0.3333333333333333,"{""masks"": [[""0"", """"], [""0"", """"]], ""numbers"": [0, 0], ""interfaces"": [""Serial0/0/0""]}",class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"LANSwitch
+~~~
+service-policy name
+policy-map name
+interface Serial0/0/0
+class-map cos 1
+~~~",LANSwitch,False,Missing 'no shutdown' on interface,1
+Configure rip version 2 on distributionswitch.,Implement Configure RIP version 2 on DistributionSwitch,rip,general,unknown,0.3333333333333333,"{""numbers"": [2]}",,,"DistributionSwitch
+~~~
+router rip
+version 2
+network 0.0.0.0 0.0.0.0
+no auto-summary
+~~~",DistributionSwitch,True,None,0
+Create acl to permit http traffic from 192.168.1.0/24 to any on wanrouter.,Set up Create ACL to permit HTTP traffic from 192.168.1.0/24 to any on WANRouter,acl,security,medium,0.6666666666666666,"{""ip_addresses"": [""192.168.1.0""], ""masks"": [["""", ""192.168.1.0""], [""24"", """"]], ""numbers"": [192, 168, 1, 0, 24], ""protocols"": [""http""], ""action"": ""permit""}",access-list {number} {action} {protocol} {source} {dest},show access-lists; show ip access-list {number},"WANRouter
+~~~
+access-list 1 permit tcp any any eq 80
+ip access-list 1 in
+route 0.0.0.0 0.0.0.0 192.168.1.1
+~~~",WANRouter,True,None,0
+Eigrp with asn 200 on edgerouter.,Steps to set up eigrp with asn 200 on edgerouter,eigrp,general,unknown,0.3333333333333333,"{""numbers"": [200]}",,,"Router1
+~~~
+router eigrp 200
+network 0.0.0.0 0.0.0.0
+router-id 1.1.1.1
+no auto-summary
+distribute-lists
+~~~",Router1,True,None,0
+Configure stp on lanswitch.,Set up Configure STP on LANSwitch,stp,general,unknown,0.3333333333333333,{},,,"LANSwitch
+~~~
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree mode rapid-pvst
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+~~~",LANSwitch,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,0
+Configure vlan 200 with name guest on router.,Steps to configure vlan 200 with name guest on router,vlan,switching,low,0.3333333333333333,"{""numbers"": [200]}",vlan {id}; name {name},show vlan; show vlan id {id},"Router1
+~~~
+interface FastEthernet0/1
+switchport mode access
+switchport access vlan 200
+no shutdown
+~~~",Router1,True,None,0
+Configure bgp with neighbor 198.51.100.1 on accessswitch.,Set up Configure BGP with neighbor 198.51.100.1 on AccessSwitch,bgp,routing,high,0.3333333333333333,"{""ip_addresses"": [""198.51.100.1""], ""masks"": [["""", ""198.51.100.1""]], ""numbers"": [198, 51, 100, 1]}",router bgp {asn}; neighbor {ip} remote-as {asn},show ip bgp summary; show ip bgp neighbors,"AccessSwitch
+~~~
+router bgp 1
+neighbor 198.51.100.1 remote-as 1
+network 198.51.100.0 mask 255.255.255.0
+~~~",AccessSwitch,True,None,0
+Configure aaa authentication on wanrouter.,Set up Configure AAA authentication on WANRouter,aaa,general,unknown,0.6666666666666666,{},,,"WANRouter
+~~~
+username admin secret 123
+no password
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+ip name-server 8.8.8.8
+ip domain-name wanrouter.com
+login local
+transport input ssh
+~~~",WANRouter,True,None,2
+Priority queuing for critical_data on distributionswitch.,Configuration for Set up priority queuing for critical_data on DistributionSwitch,general_config,general,unknown,0.0,{},,,"DistributionSwitch
+~~~
+interface FastEthernet0/1
+queue priority 1
+~~~",DistributionSwitch,False,Missing 'no shutdown' on interface,1
+Ntp server on coreswitch.,Steps to set up ntp server on coreswitch,ntp,general,unknown,0.3333333333333333,{},,,"CoreSwitch
+~~~
+ntp server 1.2.3.4
+~~~",CoreSwitch,True,None,0
+Implement etherchannel on fastethernet0/1-24 of borderrouter.,Set up Implement EtherChannel on FastEthernet0/1-24 of BorderRouter,etherchannel,general,unknown,0.3333333333333333,"{""masks"": [[""1"", """"]], ""numbers"": [1, 24], ""interfaces"": [""FastEthernet0/1""]}",,,"Router
+~~~
+BorderRouter
+~~~
+interface FastEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan all
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+interface FastEthernet0/5
+interface FastEthernet0/6
+interface FastEthernet0/7
+interface FastEthernet0/8
+interface FastEthernet0/9
+interface FastEthernet0/10
+interface FastEthernet0/11
+interface FastEthernet0/12
+interface FastEthernet0/13
+interface FastEthernet0/14
+interface FastEthernet0/15
+interface FastEthernet0/16
+interface FastEthernet0/17
+interface FastEthernet0/18
+interface FastEthernet0/19
+interface FastEthernet0/20
+interface FastEthernet0/21
+interface FastEthernet0/22
+interface FastEthernet0/23
+interface FastEthernet0/24
+~~~",Router,True,None,0
+Configure stp on distributionswitch.,Steps to configure stp on distributionswitch,stp,general,unknown,0.3333333333333333,{},,,"DistributionSwitch
+~~~
+interface range GigabitEthernet0/1 - 0/48
+switchport mode trunk
+switchport trunk allowed vlan 1 - 4094
+spanning-tree mode rapid-pvst
+spanning-tree bpduguard enable
+spanning-tree priority 30
+~~~",DistributionSwitch,False,Missing 'no shutdown' on interface,0
+Configure ospf on distributionswitch with area 1.,Configuration for Configure OSPF on DistributionSwitch with area 1,ospf,routing,medium,0.3333333333333333,"{""numbers"": [1]}",router ospf {process}; network {network} {wildcard} area {area},show ip ospf neighbor; show ip route ospf,"DistributionSwitch
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 1
+interface FastEthernet0/1
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+interface FastEthernet0/2
+ip address 192.168.2.1 255.255.255.0
+interface FastEthernet0/3
+ip address 192.168.3.1 255.255.255.0
+ip routing
+~~~",DistributionSwitch,True,None,7
+Configure dhcp pool on borderrouter.,Set up Configure DHCP pool on BorderRouter,general_config,general,unknown,0.0,{},,,"BorderRouter
+~~~
+ip dhcp pool DHCPPool
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+~~~",BorderRouter,True,None,0
+Configure vtp with domain company on router.,Steps to configure vtp with domain company on router,vtp,general,unknown,0.3333333333333333,{},,,"Router1
+~~~
+version 15.4
+hostname Router1
+enable secret 12345
+username admin password 12345
+no logging console
+interface FastEthernet0/1
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+interface FastEthernet0/2
+ip address 192.168.2.1 255.255.255.0
+ip routing
+router vtp
+version 3
+domain-name company
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree priority 10
+spanning-tree port-priority 10
+~~~",Router1,True,None,0
+Configure qos for voice traffic on edgerouter?.,How to configure qos for voice traffic on edgerouter?,qos,quality_of_service,high,0.3333333333333333,{},class-map match-any {name}; policy-map {name}; service-policy {name},show policy-map; show policy-map interface {interface},"EdgeRouter
+~~~
+service-policy name
+policy-map name
+interface FastEthernet0/1
+class-map voice
+voice-class-default priority 5
+voice-class-default bandwidth 100
+voice-class-default delay 10
+interface FastEthernet0/2
+class-map video
+video-class-default priority 3
+video-class-default bandwidth 250
+video-class-default delay 20
+interface FastEthernet0/3
+class-map data
+data-class-default priority 1
+data-class-default bandwidth 500
+data-class-default delay 30
+~~~",EdgeRouter,False,Missing 'no shutdown' on interface; Missing 'no shutdown' on interface; Missing 'no shutdown' on interface,3

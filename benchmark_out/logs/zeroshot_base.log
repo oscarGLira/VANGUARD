@@ -1,0 +1,1975 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4085.46it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2979.28it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2737.62it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+>> [WORKER] variant=zeroshot_base model=zephyr:latest target=25 done=0 pending=25
+>> [PREFLIGHT] model 'zephyr:latest' selected; Ollama/model check passed or skipped
+>> [PREFLIGHT] connecting to Batfish API 192.168.56.110:5000 (real UltimateValidator.initialize()) ...
+   ✓ Batfish API is accessible at http://192.168.56.110:5000
+   ✓ Connected to Batfish API at http://192.168.56.110:5000
+>> [PREFLIGHT] Batfish API: CONNECTED (192.168.56.110:5000)
+>> [REQ 1/25] #0 (Configuration Properties): Enable interface giga0/0 on Router1
+>> [LLM] -> zephyr:latest: sending prompt (227 chars), attempt 1 ...
+   ⚠ Model call failed: model requires more system memory (4.0 GiB) than is available (3.7 GiB) (status code: 500)
+>> [LLM] ERROR: Error: model requires more system memory (4.0 GiB) than is available (3.7 GiB) (status code: 500) -> retry 1/6 in 30s
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3247.73it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+>> [WORKER] variant=zeroshot_base model=zephyr:latest target=25 done=0 pending=25
+>> [PREFLIGHT] model 'zephyr:latest' selected; Ollama/model check passed or skipped
+>> [PREFLIGHT] connecting to Batfish API 192.168.56.110:5000 (real UltimateValidator.initialize()) ...
+   ✓ Batfish API is accessible at http://192.168.56.110:5000
+   ✓ Connected to Batfish API at http://192.168.56.110:5000
+>> [PREFLIGHT] Batfish API: CONNECTED (192.168.56.110:5000)
+>> [REQ 1/25] #0 (Configuration Properties): Enable interface giga0/0 on Router1
+>> [LLM] -> zephyr:latest: sending prompt (227 chars), attempt 1 ...
+>> [LLM] <- response received in 15s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.9s | batfish_valid=False | batfish issues=1 | totals ok/fail=1/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #0 VALID overall=0.94 repairs=0 time=0m17s  (saved to checkpoint)
+>> zeroshot_base [#---------------------------] 1/25 (4%) | valid 1/1 | avg 0m17s/req | ETA 7m08s | Batfish ok/fail 1/0
+>> [REQ 2/25] #1 (Access-lists): Set up Router1 to apply QoS policies based on MAC addresses.
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 90s (1073 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 30 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=9 | totals ok/fail=2/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Unknown protocol 'mac'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/2 has no "no shutdown"
+>> [DONE] #1 NOT VALID overall=0.84 repairs=0 time=1m31s  (saved to checkpoint)
+>> zeroshot_base [##--------------------------] 2/25 (8%) | valid 1/2 | avg 0m54s/req | ETA 20m58s | Batfish ok/fail 2/0
+>> [REQ 3/25] #2 (Packet Forwarding): Configure Router4 to prioritize video streaming traffic using IP precedence.
+>> [LLM] -> zephyr:latest: sending prompt (262 chars), attempt 1 ...
+>> [LLM] <- response received in 19s (227 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=3/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #2 VALID overall=0.94 repairs=0 time=0m20s  (saved to checkpoint)
+>> zeroshot_base [###-------------------------] 3/25 (12%) | valid 2/3 | avg 0m43s/req | ETA 15m52s | Batfish ok/fail 3/0
+>> [REQ 4/25] #3 (Topology Routing Protocol): Change the administrative distance of OSPF on Router2 to prioritize routes
+>> [LLM] -> zephyr:latest: sending prompt (268 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 44s (986 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=4/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #3 VALID overall=0.94 repairs=0 time=0m46s  (saved to checkpoint)
+>> zeroshot_base [####------------------------] 4/25 (16%) | valid 3/4 | avg 0m44s/req | ETA 15m24s | Batfish ok/fail 4/0
+>> [REQ 5/25] #4 (Routing): Configure Router4 to use a different default gateway for specific traffic
+>> [LLM] -> zephyr:latest: sending prompt (249 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 39s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 86s (1343 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 13 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=5 | totals ok/fail=5/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #4 NOT VALID overall=0.85 repairs=0 time=1m27s  (saved to checkpoint)
+>> zeroshot_base [#####-----------------------] 5/25 (20%) | valid 3/5 | avg 0m52s/req | ETA 17m34s | Batfish ok/fail 5/0
+>> [REQ 6/25] #5 (Tunnel): Configure GRE tunnel between Router2 and Router4
+>> [LLM] -> zephyr:latest: sending prompt (223 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 35s (545 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=6/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface Tunnel1 has no "no shutdown"
+>> [DONE] #5 VALID overall=0.92 repairs=0 time=0m36s  (saved to checkpoint)
+>> zeroshot_base [######----------------------] 6/25 (24%) | valid 4/6 | avg 0m50s/req | ETA 15m50s | Batfish ok/fail 6/0
+>> [REQ 7/25] #6 (Configuration Properties): Enable interfaces giga0/2 on Router3 and Router1
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] <- response received in 24s (274 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.0s | batfish_valid=False | batfish issues=1 | totals ok/fail=7/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: interface
+>> [DONE] #6 NOT VALID overall=0.81 repairs=0 time=0m24s  (saved to checkpoint)
+>> zeroshot_base [#######---------------------] 7/25 (28%) | valid 4/7 | avg 0m46s/req | ETA 13m55s | Batfish ok/fail 7/0
+>> [REQ 8/25] #7 (Access-lists): Permit ICMP echo requests from Router3 LAN to Router2 LAN
+>> [LLM] -> zephyr:latest: sending prompt (237 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 94s (901 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 15 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=5 | totals ok/fail=8/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #7 NOT VALID overall=0.85 repairs=0 time=1m35s  (saved to checkpoint)
+>> zeroshot_base [########--------------------] 8/25 (32%) | valid 4/8 | avg 0m52s/req | ETA 14m53s | Batfish ok/fail 8/0
+>> [REQ 9/25] #8 (Packet Forwarding): Implement Class-Based Traffic Management on Router3 for traffic shaping.
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 21s (225 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=9/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet1/0 has no "no shutdown"
+>> [DONE] #8 VALID overall=0.92 repairs=0 time=0m21s  (saved to checkpoint)
+>> zeroshot_base [##########------------------] 9/25 (36%) | valid 5/9 | avg 0m49s/req | ETA 13m06s | Batfish ok/fail 9/0
+>> [REQ 10/25] #9 (Topology Routing Protocol): Change the priority of Router3 in the OSPF network
+>> [LLM] -> zephyr:latest: sending prompt (244 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 91s (808 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 25 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=8 | totals ok/fail=10/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/2 has no "no shutdown"
+>> [DONE] #9 NOT VALID overall=0.85 repairs=0 time=1m31s  (saved to checkpoint)
+>> zeroshot_base [###########-----------------] 10/25 (40%) | valid 5/10 | avg 0m53s/req | ETA 13m21s | Batfish ok/fail 10/0
+>> [REQ 11/25] #10 (Routing): Configure static route on Router2 for network 30.0.0.0/24
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] <- response received in 12s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=2 | totals ok/fail=11/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] CIDR notation not supported in ip route
+>> [DONE] #10 NOT VALID overall=0.85 repairs=0 time=0m12s  (saved to checkpoint)
+>> zeroshot_base [############----------------] 11/25 (44%) | valid 5/11 | avg 0m49s/req | ETA 11m36s | Batfish ok/fail 11/0
+>> [REQ 12/25] #11 (Tunnel): Implement IPsec VPN between Router1 and Router4 for secure communication
+>> [LLM] -> zephyr:latest: sending prompt (247 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 92s (1207 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 17 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=3 | totals ok/fail=12/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0.100 has no "no shutdown"
+>>    error detected [batfish] Interface crypto map VPNMAP1  FastEthernet0/0.100 has no "no shutdown"
+>> [DONE] #11 VALID overall=0.93 repairs=0 time=1m33s  (saved to checkpoint)
+>> zeroshot_base [#############---------------] 12/25 (48%) | valid 6/12 | avg 0m53s/req | ETA 11m34s | Batfish ok/fail 12/0
+>> [REQ 13/25] #12 (Configuration Properties): Set Router2 LAN interface IP address to 10.0.0.1/24
+>> [LLM] -> zephyr:latest: sending prompt (243 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 95s (634 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=2 | totals ok/fail=13/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #12 VALID overall=0.94 repairs=0 time=1m36s  (saved to checkpoint)
+>> zeroshot_base [##############--------------] 13/25 (52%) | valid 7/13 | avg 0m56s/req | ETA 11m20s | Batfish ok/fail 13/0
+>> [REQ 14/25] #13 (Access-lists): Permit HTTPS traffic from LAN to WAN on Router1
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 40s (560 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.2s | batfish_valid=False | batfish issues=4 | totals ok/fail=14/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0.100 has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>> [DONE] #13 NOT VALID overall=0.84 repairs=0 time=0m41s  (saved to checkpoint)
+>> zeroshot_base [###############-------------] 14/25 (56%) | valid 7/14 | avg 0m55s/req | ETA 10m12s | Batfish ok/fail 14/0
+>> [REQ 15/25] #14 (Packet Forwarding): Configure Router4 to implement traffic shaping based on ACLs.
+>> [LLM] -> zephyr:latest: sending prompt (247 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 31s (382 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 9 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.2s | batfish_valid=False | batfish issues=2 | totals ok/fail=15/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #14 NOT VALID overall=0.84 repairs=0 time=0m32s  (saved to checkpoint)
+>> zeroshot_base [################------------] 15/25 (60%) | valid 7/15 | avg 0m54s/req | ETA 9m00s | Batfish ok/fail 15/0
+>> [REQ 16/25] #15 (Topology Routing Protocol): Disable OSPF on Router1
+>> [LLM] -> zephyr:latest: sending prompt (216 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] <- response received in 25s (387 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=1 | totals ok/fail=16/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid OSPF syntax
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #15 NOT VALID overall=0.85 repairs=0 time=0m26s  (saved to checkpoint)
+>> zeroshot_base [#################-----------] 16/25 (64%) | valid 7/16 | avg 0m52s/req | ETA 7m51s | Batfish ok/fail 16/0
+>> [REQ 17/25] #16 (Routing): Configure static route on Router4 for network 20.0.0.0/24
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] <- response received in 13s (59 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=1 | totals ok/fail=17/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #16 VALID overall=0.94 repairs=0 time=0m14s  (saved to checkpoint)
+>> zeroshot_base [###################---------] 17/25 (68%) | valid 8/17 | avg 0m50s/req | ETA 6m41s | Batfish ok/fail 17/0
+>> [REQ 18/25] #17 (Tunnel): Configure IPSec tunnel between Router1 and Router3
+>> [LLM] -> zephyr:latest: sending prompt (225 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 64s (1071 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=1 | totals ok/fail=18/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: ip_address
+>> [DONE] #17 NOT VALID overall=0.81 repairs=0 time=1m05s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 18/25 (72%) | valid 8/18 | avg 0m51s/req | ETA 5m57s | Batfish ok/fail 18/0
+>> [REQ 19/25] #18 (Configuration Properties): Configure Router1 LAN interface with IP address 192.168.1.1/24
+>> [LLM] -> zephyr:latest: sending prompt (254 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 33s (430 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=19/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #18 VALID overall=0.94 repairs=0 time=0m34s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 19/25 (76%) | valid 9/19 | avg 0m50s/req | ETA 5m00s | Batfish ok/fail 19/0
+>> [REQ 20/25] #19 (Access-lists): Permit SSH traffic from Management Network to all routers
+>> [LLM] -> zephyr:latest: sending prompt (238 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 57s (773 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=20/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #19 NOT VALID overall=0.84 repairs=0 time=0m58s  (saved to checkpoint)
+>> zeroshot_base [######################------] 20/25 (80%) | valid 9/20 | avg 0m50s/req | ETA 4m12s | Batfish ok/fail 20/0
+>> [REQ 21/25] #20 (Packet Forwarding): Implement Dynamic NAT on Router3 for LAN to WAN communication
+>> [LLM] -> zephyr:latest: sending prompt (247 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 45s (563 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.5s | batfish_valid=False | batfish issues=6 | totals ok/fail=21/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Unknown protocol '192.168.1.0'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface description LAN has no "no shutdown"
+>> [DONE] #20 NOT VALID overall=0.84 repairs=0 time=0m46s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 21/25 (84%) | valid 9/21 | avg 0m50s/req | ETA 3m21s | Batfish ok/fail 21/0
+>> [REQ 22/25] #21 (Topology Routing Protocol): Implement BGP routing protocol on Router1 for external connectivity
+>> [LLM] -> zephyr:latest: sending prompt (261 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 59s (826 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 9 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=22/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #21 VALID overall=0.94 repairs=0 time=1m00s  (saved to checkpoint)
+>> zeroshot_base [########################----] 22/25 (88%) | valid 10/22 | avg 0m50s/req | ETA 2m32s | Batfish ok/fail 22/0
+>> [REQ 23/25] #22 (Routing): Configure static route on Router3 for network 40.0.0.0/24
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 23s (282 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=1 | totals ok/fail=23/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #22 VALID overall=0.94 repairs=0 time=0m24s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 23/25 (92%) | valid 11/23 | avg 0m49s/req | ETA 1m39s | Batfish ok/fail 23/0
+>> [REQ 24/25] #23 (Configuration Properties): Configure IP addresses on Router1 interfaces
+>> [LLM] -> zephyr:latest: sending prompt (236 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 47s (409 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.9s | batfish_valid=False | batfish issues=4 | totals ok/fail=24/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/1 has no "no shutdown"
+>> [DONE] #23 VALID overall=0.94 repairs=0 time=0m49s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 24/25 (96%) | valid 12/24 | avg 0m49s/req | ETA 0m49s | Batfish ok/fail 24/0
+>> [REQ 25/25] #24 (Access-lists): Deny FTP traffic from Router1 to external networks
+>> [LLM] -> zephyr:latest: sending prompt (230 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 57s (562 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 16 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=7 | totals ok/fail=25/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/2 has no "no shutdown"
+>>    error detected [batfish] Interface ip access-group 101 out  GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #24 VALID overall=0.94 repairs=0 time=0m58s  (saved to checkpoint)
+>> zeroshot_base [############################] 25/25 (100%) | valid 13/25 | avg 0m49s/req | ETA 0m00s | Batfish ok/fail 25/0
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3756.31it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+>> [WORKER] variant=zeroshot_base model=zephyr:latest target=50 done=25 pending=25
+>> [PREFLIGHT] model 'zephyr:latest' selected; Ollama/model check passed or skipped
+>> [PREFLIGHT] connecting to Batfish API 192.168.56.110:5000 (real UltimateValidator.initialize()) ...
+   ✓ Batfish API is accessible at http://192.168.56.110:5000
+   ✓ Connected to Batfish API at http://192.168.56.110:5000
+>> [PREFLIGHT] Batfish API: CONNECTED (192.168.56.110:5000)
+>> [REQ 26/50] #25 (Packet Forwarding): Configure Router4 to classify and mark packets for expedited forwarding (EF).
+>> [LLM] -> zephyr:latest: sending prompt (262 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 35s (612 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.5s | batfish_valid=False | batfish issues=2 | totals ok/fail=1/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.85 coverage=1.00 overall=0.91 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #25 VALID overall=0.91 repairs=0 time=0m36s  (saved to checkpoint)
+>> zeroshot_base [##############--------------] 26/50 (52%) | valid 14/26 | avg 0m36s/req | ETA 14m32s | Batfish ok/fail 1/0
+>> [REQ 27/50] #26 (Topology Routing Protocol): Configure Router2 to use a different routing metric for OSPF
+>> [LLM] -> zephyr:latest: sending prompt (254 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 62s (942 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=2/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #26 VALID overall=0.94 repairs=0 time=1m03s  (saved to checkpoint)
+>> zeroshot_base [###############-------------] 27/50 (54%) | valid 15/27 | avg 0m49s/req | ETA 19m06s | Batfish ok/fail 2/0
+>> [REQ 28/50] #27 (Routing): Configure static route on Router1 for network 50.0.0.0/24
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 29s (436 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.5s | batfish_valid=False | batfish issues=1 | totals ok/fail=3/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #27 VALID overall=0.94 repairs=0 time=0m30s  (saved to checkpoint)
+>> zeroshot_base [###############-------------] 28/50 (56%) | valid 16/28 | avg 0m43s/req | ETA 15m55s | Batfish ok/fail 3/0
+>> [REQ 29/50] #28 (Configuration Properties): Enable interfaces giga0/0 on Router2 and Router4
+>> [LLM] -> zephyr:latest: sending prompt (240 chars), attempt 1 ...
+>> [LLM] <- response received in 12s (114 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=1 | totals ok/fail=4/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #28 VALID overall=0.94 repairs=0 time=0m13s  (saved to checkpoint)
+>> zeroshot_base [################------------] 29/50 (58%) | valid 17/29 | avg 0m36s/req | ETA 12m36s | Batfish ok/fail 4/0
+>> [REQ 30/50] #29 (Access-lists): Deny SNMP traffic from Router2 to Router4
+>> [LLM] -> zephyr:latest: sending prompt (222 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 43s (535 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=5/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Unknown protocol 'snmp'
+>>    error detected [local] Unknown protocol 'snmp'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #29 NOT VALID overall=0.85 repairs=0 time=0m44s  (saved to checkpoint)
+>> zeroshot_base [################------------] 30/50 (60%) | valid 17/30 | avg 0m37s/req | ETA 12m33s | Batfish ok/fail 5/0
+>> [REQ 31/50] #30 (Packet Forwarding): Implement Per-Hop Behavior (PHB) scheduling on Router2 for critical applications.
+>> [LLM] -> zephyr:latest: sending prompt (267 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 40s (517 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=6/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.85 coverage=1.00 overall=0.91 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #30 VALID overall=0.91 repairs=0 time=0m42s  (saved to checkpoint)
+>> zeroshot_base [#################-----------] 31/50 (62%) | valid 18/31 | avg 0m38s/req | ETA 12m10s | Batfish ok/fail 6/0
+>> [REQ 32/50] #31 (Topology Routing Protocol): Enable OSPF on Router2
+>> [LLM] -> zephyr:latest: sending prompt (215 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 35s (542 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='exit', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=1 | totals ok/fail=7/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #31 VALID overall=0.94 repairs=0 time=0m35s  (saved to checkpoint)
+>> zeroshot_base [#################-----------] 32/50 (64%) | valid 19/32 | avg 0m38s/req | ETA 11m25s | Batfish ok/fail 7/0
+>> [REQ 33/50] #32 (Configuration Properties): Enable interface giga0/0 on Router3
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] <- response received in 9s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.6s | batfish_valid=False | batfish issues=1 | totals ok/fail=8/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #32 VALID overall=0.94 repairs=0 time=0m10s  (saved to checkpoint)
+>> zeroshot_base [##################----------] 33/50 (66%) | valid 20/33 | avg 0m34s/req | ETA 9m49s | Batfish ok/fail 8/0
+>> [REQ 34/50] #33 (Access-lists): Implement policy-based QoS on Router1 to prioritize traffic from specific VLANs.
+>> [LLM] -> zephyr:latest: sending prompt (260 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 92s (1456 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='fair-queue', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=6 | totals ok/fail=9/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.90 coverage=0.33 overall=0.66 -> NOT VALID (local_valid=False, coverage_valid=False)
+>>    error detected [local] Invalid interface type 'FastE'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/2 has no "no shutdown"
+>> [DONE] #33 NOT VALID overall=0.66 repairs=0 time=1m34s  (saved to checkpoint)
+>> zeroshot_base [###################---------] 34/50 (68%) | valid 20/34 | avg 0m41s/req | ETA 11m00s | Batfish ok/fail 9/0
+>> [REQ 35/50] #34 (Packet Forwarding): Implement Port Address Translation (PAT) on Router1 for outbound internet access
+>> [LLM] -> zephyr:latest: sending prompt (266 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 25s (229 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 9 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=3 | totals ok/fail=10/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface ip nat source list 1  FastEthernet0/1 overload has no "no shutdown"
+>> [DONE] #34 VALID overall=0.93 repairs=0 time=0m25s  (saved to checkpoint)
+>> zeroshot_base [###################---------] 35/50 (70%) | valid 21/35 | avg 0m39s/req | ETA 9m56s | Batfish ok/fail 10/0
+>> [REQ 36/50] #35 (Topology Routing Protocol): Configure routing protocol between Router2 and Router4
+>> [LLM] -> zephyr:latest: sending prompt (248 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 34s (282 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 11 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=11/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #35 VALID overall=0.94 repairs=0 time=0m35s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 36/50 (72%) | valid 22/36 | avg 0m39s/req | ETA 9m11s | Batfish ok/fail 11/0
+>> [REQ 37/50] #36 (Configuration Properties): Enable SNMP on all routers for network monitoring
+>> [LLM] -> zephyr:latest: sending prompt (242 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 92s (1295 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=1 | totals ok/fail=12/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: ip_address
+>> [DONE] #36 NOT VALID overall=0.81 repairs=0 time=1m33s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 37/50 (74%) | valid 22/37 | avg 0m43s/req | ETA 9m31s | Batfish ok/fail 12/0
+>> [REQ 38/50] #37 (Access-lists): Permit ICMP traffic from WAN to LAN on Router1
+>> [LLM] -> zephyr:latest: sending prompt (227 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 29s (528 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=3 | totals ok/fail=13/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.85 coverage=1.00 overall=0.82 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'LAN'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface access-list 100 permit icmp any  WAN has no "no shutdown"
+>>    error detected [batfish] Interface LAN has no "no shutdown"
+>> [DONE] #37 NOT VALID overall=0.82 repairs=0 time=0m30s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 38/50 (76%) | valid 22/38 | avg 0m42s/req | ETA 8m35s | Batfish ok/fail 13/0
+>> [REQ 39/50] #38 (Packet Forwarding): Configure Router2 to prioritize traffic based on MPLS EXP markings.
+>> [LLM] -> zephyr:latest: sending prompt (253 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 95s (1133 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 20 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=7 | totals ok/fail=14/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/0.100 point-to-point has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/0.200 point-to-point has no "no shutdown"
+>> [DONE] #38 VALID overall=0.94 repairs=0 time=1m37s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 39/50 (78%) | valid 23/39 | avg 0m46s/req | ETA 8m35s | Batfish ok/fail 14/0
+>> [REQ 40/50] #39 (Topology Routing Protocol): Configure routing protocol between Router3 and Router4
+>> [LLM] -> zephyr:latest: sending prompt (248 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 38s (312 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 13 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=15/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #39 VALID overall=0.94 repairs=0 time=0m39s  (saved to checkpoint)
+>> zeroshot_base [######################------] 40/50 (80%) | valid 24/40 | avg 0m46s/req | ETA 7m43s | Batfish ok/fail 15/0
+>> [REQ 41/50] #40 (Configuration Properties): Change the IP address of Router3 LAN interface to a new subnet
+>> [LLM] -> zephyr:latest: sending prompt (254 chars), attempt 1 ...
+>> [LLM] <- response received in 13s (77 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=2 | totals ok/fail=16/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'Ethernet'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface Ethernet 0/0 has no "no shutdown"
+>> [DONE] #40 NOT VALID overall=0.85 repairs=0 time=0m14s  (saved to checkpoint)
+>> zeroshot_base [######################------] 41/50 (82%) | valid 24/41 | avg 0m44s/req | ETA 6m38s | Batfish ok/fail 16/0
+>> [REQ 42/50] #41 (Access-lists): Deny Telnet traffic from Router4 to any destination
+>> [LLM] -> zephyr:latest: sending prompt (231 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 36s (375 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=17/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #41 NOT VALID overall=0.85 repairs=0 time=0m37s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 42/50 (84%) | valid 24/42 | avg 0m43s/req | ETA 5m51s | Batfish ok/fail 17/0
+>> [REQ 43/50] #42 (Packet Forwarding): Implement Priority Queuing on Router1 for critical application traffic.
+>> [LLM] -> zephyr:latest: sending prompt (257 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 25s (308 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.6s | batfish_valid=False | batfish issues=2 | totals ok/fail=18/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.85 coverage=1.00 overall=0.91 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #42 VALID overall=0.91 repairs=0 time=0m27s  (saved to checkpoint)
+>> zeroshot_base [########################----] 43/50 (86%) | valid 25/43 | avg 0m42s/req | ETA 5m00s | Batfish ok/fail 18/0
+>> [REQ 44/50] #43 (Topology Routing Protocol): Configure routing protocol between Router1 and Router3
+>> [LLM] -> zephyr:latest: sending prompt (248 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 57s (794 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='exit', 14 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 5.5s | batfish_valid=False | batfish issues=1 | totals ok/fail=19/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #43 VALID overall=0.94 repairs=0 time=1m02s  (saved to checkpoint)
+>> zeroshot_base [########################----] 44/50 (88%) | valid 26/44 | avg 0m44s/req | ETA 4m24s | Batfish ok/fail 19/0
+>> [REQ 45/50] #44 (Configuration Properties): Configure Router4 to use a different DNS server for name resolution
+>> [LLM] -> zephyr:latest: sending prompt (260 chars), attempt 1 ...
+>> [LLM] <- response received in 19s (278 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=1 | totals ok/fail=20/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #44 VALID overall=0.94 repairs=0 time=0m20s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 45/50 (90%) | valid 27/45 | avg 0m42s/req | ETA 3m34s | Batfish ok/fail 20/0
+>> [REQ 46/50] #45 (Access-lists): Allow traffic from h2 to h1 through Router3
+>> [LLM] -> zephyr:latest: sending prompt (224 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 52s (545 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 11 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=3 | totals ok/fail=21/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #45 VALID overall=0.93 repairs=0 time=0m54s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 46/50 (92%) | valid 28/46 | avg 0m43s/req | ETA 2m53s | Batfish ok/fail 21/0
+>> [REQ 47/50] #46 (Packet Forwarding): Implement Link Fragmentation and Interleaving (LFI) on Router2 for VoIP traffic.
+>> [LLM] -> zephyr:latest: sending prompt (266 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 49s (668 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 13 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=7 | totals ok/fail=22/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface description VoIP Interface has no "no shutdown"
+>>    error detected [batfish] Interface Serial1/0 has no "no shutdown"
+>>    error detected [batfish] Interface description WAN Interface has no "no shutdown"
+>> [DONE] #46 VALID overall=0.94 repairs=0 time=0m50s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 47/50 (94%) | valid 29/47 | avg 0m43s/req | ETA 2m11s | Batfish ok/fail 22/0
+>> [REQ 48/50] #47 (Topology Routing Protocol): Configure routing protocol between Router2 and Router3
+>> [LLM] -> zephyr:latest: sending prompt (248 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 51s (731 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='exit', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 3.6s | batfish_valid=False | batfish issues=1 | totals ok/fail=23/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #47 VALID overall=0.94 repairs=0 time=0m54s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 48/50 (96%) | valid 30/48 | avg 0m44s/req | ETA 1m28s | Batfish ok/fail 23/0
+>> [REQ 49/50] #48 (Configuration Properties): Configure Router2 WAN interface with static IP address 203.0.113.1/24
+>> [LLM] -> zephyr:latest: sending prompt (261 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 26s (235 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=3 | totals ok/fail=24/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface description WAN has no "no shutdown"
+>> [DONE] #48 VALID overall=0.94 repairs=0 time=0m27s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 49/50 (98%) | valid 31/49 | avg 0m43s/req | ETA 0m43s | Batfish ok/fail 24/0
+>> [REQ 50/50] #49 (Access-lists): Deny ICMP traffic from Router4 to Router2
+>> [LLM] -> zephyr:latest: sending prompt (222 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 36s (359 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=25/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #49 VALID overall=0.94 repairs=0 time=0m37s  (saved to checkpoint)
+>> zeroshot_base [############################] 50/50 (100%) | valid 32/50 | avg 0m43s/req | ETA 0m00s | Batfish ok/fail 25/0
+Could not reach the Hub ([Errno 11001] getaddrinfo failed). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6671.61it/s]
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 1s [Retry 1/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 2s [Retry 2/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 4s [Retry 3/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 8s [Retry 4/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+Retrying in 8s [Retry 5/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 1s [Retry 1/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 2s [Retry 2/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 4s [Retry 3/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 8s [Retry 4/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+Retrying in 8s [Retry 5/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main
+'[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 1s [Retry 1/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 2s [Retry 2/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 4s [Retry 3/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 8s [Retry 4/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+Retrying in 8s [Retry 5/5].
+'[Errno 11001] getaddrinfo failed' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json
+>> [WORKER] variant=zeroshot_base model=zephyr:latest target=100 done=50 pending=50
+>> [PREFLIGHT] model 'zephyr:latest' selected; Ollama/model check passed or skipped
+>> [PREFLIGHT] connecting to Batfish API 192.168.56.110:5000 (real UltimateValidator.initialize()) ...
+   ✓ Batfish API is accessible at http://192.168.56.110:5000
+   ✓ Connected to Batfish API at http://192.168.56.110:5000
+>> [PREFLIGHT] Batfish API: CONNECTED (192.168.56.110:5000)
+>> [REQ 51/100] #50 (Packet Forwarding): Configure Router3 to apply rate limiting on specific subnets.
+>> [LLM] -> zephyr:latest: sending prompt (247 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 54s (571 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=2 | totals ok/fail=1/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #50 VALID overall=0.94 repairs=0 time=0m55s  (saved to checkpoint)
+>> zeroshot_base [##############--------------] 51/100 (51%) | valid 33/51 | avg 0m55s/req | ETA 45m15s | Batfish ok/fail 1/0
+>> [REQ 52/100] #51 (Topology Routing Protocol): Configure routing protocol between Router1 and Router2
+>> [LLM] -> zephyr:latest: sending prompt (248 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 30s (264 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=1 | totals ok/fail=2/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #51 VALID overall=0.94 repairs=0 time=0m31s  (saved to checkpoint)
+>> zeroshot_base [##############--------------] 52/100 (52%) | valid 34/52 | avg 0m43s/req | ETA 34m41s | Batfish ok/fail 2/0
+>> [REQ 53/100] #52 (Configuration Properties): Configure Router4 WAN interface with DHCP
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 32s (553 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=2 | totals ok/fail=3/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0.1 has no "no shutdown"
+>> [DONE] #52 NOT VALID overall=0.85 repairs=0 time=0m34s  (saved to checkpoint)
+>> zeroshot_base [##############--------------] 53/100 (53%) | valid 34/53 | avg 0m40s/req | ETA 31m31s | Batfish ok/fail 3/0
+>> [REQ 54/100] #53 (Access-lists): Deny Telnet traffic from WAN to LAN on Router4
+>> [LLM] -> zephyr:latest: sending prompt (227 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 62s (751 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=7 | totals ok/fail=4/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface access-list 101 deny tcp any  WAN host 0.0.0.0 0.0.0.0 eq 23 has no "no shutdown"
+>>    error detected [batfish] Interface access-list 101 permit ip any  LAN has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface description LAN Interface has no "no shutdown"
+>> [DONE] #53 VALID overall=0.93 repairs=0 time=1m03s  (saved to checkpoint)
+>> zeroshot_base [###############-------------] 54/100 (54%) | valid 35/54 | avg 0m45s/req | ETA 35m14s | Batfish ok/fail 4/0
+>> [REQ 55/100] #54 (Packet Forwarding): Configure Router1 to apply shaping to outbound traffic based on IP addresses.
+>> [LLM] -> zephyr:latest: sending prompt (263 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 48s (767 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=3 | totals ok/fail=5/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0 has no "no shutdown"
+>> [DONE] #54 VALID overall=0.94 repairs=0 time=0m49s  (saved to checkpoint)
+>> zeroshot_base [###############-------------] 55/100 (55%) | valid 36/55 | avg 0m46s/req | ETA 35m02s | Batfish ok/fail 5/0
+>> [REQ 56/100] #55 (Topology Routing Protocol): Configure Router4 to use a different routing protocol for WAN connectivity
+>> [LLM] -> zephyr:latest: sending prompt (268 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 68s (984 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 14 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=6 | totals ok/fail=6/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'Ethernet'
+>>    error detected [local] Invalid interface type 'Ethernet'
+>>    error detected [local] Invalid interface type 'Management'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface Serial0/0/0 has no "no shutdown"
+>> [DONE] #55 NOT VALID overall=0.85 repairs=0 time=1m09s  (saved to checkpoint)
+>> zeroshot_base [###############-------------] 56/100 (56%) | valid 36/56 | avg 0m50s/req | ETA 37m06s | Batfish ok/fail 6/0
+>> [REQ 57/100] #56 (Configuration Properties): Enable interface giga0/0 on h1
+>> [LLM] -> zephyr:latest: sending prompt (223 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 48s (961 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=7/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #56 VALID overall=0.92 repairs=0 time=0m50s  (saved to checkpoint)
+>> zeroshot_base [###############-------------] 57/100 (57%) | valid 37/57 | avg 0m50s/req | ETA 36m13s | Batfish ok/fail 7/0
+>> [REQ 58/100] #57 (Access-lists): Allow SSH traffic from WAN to Router3
+>> [LLM] -> zephyr:latest: sending prompt (218 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 99s (1006 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 17 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=4 | totals ok/fail=8/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0.100 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Tunnel0 has no "no shutdown"
+>> [DONE] #57 VALID overall=0.92 repairs=0 time=1m40s  (saved to checkpoint)
+>> zeroshot_base [################------------] 58/100 (58%) | valid 38/58 | avg 0m56s/req | ETA 39m45s | Batfish ok/fail 8/0
+>> [REQ 59/100] #58 (Packet Forwarding): Implement traffic shaping on Router1 to limit bandwidth for HTTP traffic.
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] <- response received in 18s (193 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=9/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #58 VALID overall=0.92 repairs=0 time=0m19s  (saved to checkpoint)
+>> zeroshot_base [################------------] 59/100 (59%) | valid 39/59 | avg 0m52s/req | ETA 35m58s | Batfish ok/fail 9/0
+>> [REQ 60/100] #59 (Topology Routing Protocol): Configure Router3 to advertise specific routes via OSPF
+>> [LLM] -> zephyr:latest: sending prompt (249 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 61s (762 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=10/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #59 VALID overall=0.94 repairs=0 time=1m03s  (saved to checkpoint)
+>> zeroshot_base [################------------] 60/100 (60%) | valid 40/60 | avg 0m53s/req | ETA 35m51s | Batfish ok/fail 10/0
+>> [REQ 61/100] #60 (Configuration Properties): Implement IPv6 addressing on Router1's WAN interface
+>> [LLM] -> zephyr:latest: sending prompt (245 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 33s (456 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='exit', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=2 | totals ok/fail=11/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0.16 has no "no shutdown"
+>> [DONE] #60 VALID overall=0.92 repairs=0 time=0m34s  (saved to checkpoint)
+>> zeroshot_base [#################-----------] 61/100 (61%) | valid 41/61 | avg 0m52s/req | ETA 33m49s | Batfish ok/fail 11/0
+>> [REQ 62/100] #61 (Access-lists): Deny HTTP traffic from WAN to LAN on Router3
+>> [LLM] -> zephyr:latest: sending prompt (225 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 45s (455 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=5 | totals ok/fail=12/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'WAN'
+>>    error detected [local] Invalid interface type 'LAN'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface access-list 101 deny tcp any  WAN eq www  LAN has no "no shutdown"
+>>    error detected [batfish] Interface WAN has no "no shutdown"
+>> [DONE] #61 NOT VALID overall=0.85 repairs=0 time=0m46s  (saved to checkpoint)
+>> zeroshot_base [#################-----------] 62/100 (62%) | valid 41/62 | avg 0m51s/req | ETA 32m39s | Batfish ok/fail 12/0
+>> [REQ 63/100] #62 (Packet Forwarding): Configure Router4 to perform NAT overload for LAN to WAN traffic
+>> [LLM] -> zephyr:latest: sending prompt (250 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 25s (246 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=4 | totals ok/fail=13/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface description LAN has no "no shutdown"
+>>    error detected [batfish] Interface ip nat inside source list 1  FastEthernet0/0 overload has no "no shutdown"
+>> [DONE] #62 VALID overall=0.93 repairs=0 time=0m27s  (saved to checkpoint)
+>> zeroshot_base [#################-----------] 63/100 (63%) | valid 42/63 | avg 0m49s/req | ETA 30m38s | Batfish ok/fail 13/0
+>> [REQ 64/100] #63 (Topology Routing Protocol): Configure routing protocol between Router1 and Router4
+>> [LLM] -> zephyr:latest: sending prompt (248 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 31s (235 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='exit', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=1 | totals ok/fail=14/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #63 VALID overall=0.94 repairs=0 time=0m32s  (saved to checkpoint)
+>> zeroshot_base [#################-----------] 64/100 (64%) | valid 43/64 | avg 0m48s/req | ETA 29m04s | Batfish ok/fail 14/0
+>> [REQ 65/100] #64 (Configuration Properties): Enable interfaces giga0/1 on Router2 and Router1
+>> [LLM] -> zephyr:latest: sending prompt (240 chars), attempt 1 ...
+>> [LLM] <- response received in 17s (152 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=15/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #64 VALID overall=0.94 repairs=0 time=0m18s  (saved to checkpoint)
+>> zeroshot_base [##################----------] 65/100 (65%) | valid 44/65 | avg 0m46s/req | ETA 27m05s | Batfish ok/fail 15/0
+>> [REQ 66/100] #65 (Access-lists): Permit SNMP traps from Router3 to Management Network
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 45s (793 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=16/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Unknown protocol 'snmp'
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0.100 has no "no shutdown"
+>> [DONE] #65 NOT VALID overall=0.84 repairs=0 time=0m46s  (saved to checkpoint)
+>> zeroshot_base [##################----------] 66/100 (66%) | valid 44/66 | avg 0m46s/req | ETA 26m19s | Batfish ok/fail 16/0
+>> [REQ 67/100] #66 (Packet Forwarding): Implement Weighted Random Early Detection (WRED) on Router2 to manage congestion.
+>> [LLM] -> zephyr:latest: sending prompt (267 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 93s (1027 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=7 | totals ok/fail=17/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/2 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/3 has no "no shutdown"
+>> [DONE] #66 VALID overall=0.92 repairs=0 time=1m35s  (saved to checkpoint)
+>> zeroshot_base [##################----------] 67/100 (67%) | valid 45/67 | avg 0m49s/req | ETA 27m08s | Batfish ok/fail 17/0
+>> [REQ 68/100] #67 (Configuration Properties): Configure Router1 to Router2 link to use a different encapsulation method
+>> [LLM] -> zephyr:latest: sending prompt (265 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 23s (360 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.5s | batfish_valid=False | batfish issues=3 | totals ok/fail=18/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.90 coverage=1.00 overall=0.83 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'serial'
+>>    error detected [local] Invalid interface type 'serial'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface serial 1 has no "no shutdown"
+>>    error detected [batfish] Interface serial 0 has no "no shutdown"
+>> [DONE] #67 NOT VALID overall=0.83 repairs=0 time=0m24s  (saved to checkpoint)
+>> zeroshot_base [###################---------] 68/100 (68%) | valid 45/68 | avg 0m47s/req | ETA 25m35s | Batfish ok/fail 18/0
+>> [REQ 69/100] #68 (Access-lists): Allow SMTP traffic from LAN to WAN on Router4
+>> [LLM] -> zephyr:latest: sending prompt (226 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 94s (1039 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='control-plane', 14 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=5 | totals ok/fail=19/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0.100 has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/1.100 has no "no shutdown"
+>> [DONE] #68 NOT VALID overall=0.84 repairs=0 time=1m35s  (saved to checkpoint)
+>> zeroshot_base [###################---------] 69/100 (69%) | valid 45/69 | avg 0m50s/req | ETA 26m05s | Batfish ok/fail 19/0
+>> [REQ 70/100] #69 (Packet Forwarding): Implement Class-Based Shaping on Router2 to manage bandwidth usage.
+>> [LLM] -> zephyr:latest: sending prompt (253 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 40s (744 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=3 | totals ok/fail=20/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/2 has no "no shutdown"
+>> [DONE] #69 VALID overall=0.92 repairs=0 time=0m41s  (saved to checkpoint)
+>> zeroshot_base [###################---------] 70/100 (70%) | valid 46/70 | avg 0m50s/req | ETA 25m01s | Batfish ok/fail 20/0
+>> [REQ 71/100] #70 (Configuration Properties): Configure IP addresses on Router4 interfaces
+>> [LLM] -> zephyr:latest: sending prompt (236 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 96s (891 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 18 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=5 | totals ok/fail=21/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>> [DONE] #70 NOT VALID overall=0.85 repairs=0 time=1m37s  (saved to checkpoint)
+>> zeroshot_base [###################---------] 71/100 (71%) | valid 46/71 | avg 0m52s/req | ETA 25m17s | Batfish ok/fail 21/0
+>> [REQ 72/100] #71 (Access-lists): Permit SNMP traffic from Management Network to all routers
+>> [LLM] -> zephyr:latest: sending prompt (238 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 95s (1102 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='control-plane', 21 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=9 | totals ok/fail=22/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.90 coverage=1.00 overall=0.83 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Unknown protocol 'snmp'
+>>    error detected [local] Invalid interface type 'ManagementNetwork'
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface ManagementNetwork has no "no shutdown"
+>> [DONE] #71 NOT VALID overall=0.83 repairs=0 time=1m36s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 72/100 (72%) | valid 46/72 | avg 0m54s/req | ETA 25m22s | Batfish ok/fail 22/0
+>> [REQ 73/100] #72 (Packet Forwarding): Configure Router3 to classify and mark packets using NBAR (Network-Based Application Recognition).
+>> [LLM] -> zephyr:latest: sending prompt (284 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 39s elapsed (model is working)
+>> [LLM] <- response received in 52s (697 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='DeviceName', 4 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=23/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=0.90 coverage=0.00 overall=0.73 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [coverage] Missing requirement: ip_address
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #72 NOT VALID overall=0.73 repairs=0 time=0m54s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 73/100 (73%) | valid 46/73 | avg 0m54s/req | ETA 24m27s | Batfish ok/fail 23/0
+>> [REQ 74/100] #73 (Configuration Properties): Configure Router4 interface giga0/2 with IP address 40.0.0.2/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 32s (433 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=24/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/2 has no "no shutdown"
+>> [DONE] #73 VALID overall=0.94 repairs=0 time=0m34s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 74/100 (74%) | valid 47/74 | avg 0m53s/req | ETA 23m11s | Batfish ok/fail 24/0
+>> [REQ 75/100] #74 (Access-lists): Deny NetBIOS traffic from Router2 to Router1
+>> [LLM] -> zephyr:latest: sending prompt (225 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 93s (831 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 19 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=2 | totals ok/fail=25/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #74 VALID overall=0.94 repairs=0 time=1m34s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 75/100 (75%) | valid 48/75 | avg 0m55s/req | ETA 22m58s | Batfish ok/fail 25/0
+>> [REQ 76/100] #75 (Packet Forwarding): Configure Router1 to prioritize VoIP traffic based on DSCP markings.
+>> [LLM] -> zephyr:latest: sending prompt (253 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 53s (803 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 3.3s | batfish_valid=False | batfish issues=3 | totals ok/fail=26/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #75 VALID overall=0.93 repairs=0 time=0m56s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 76/100 (76%) | valid 49/76 | avg 0m55s/req | ETA 22m04s | Batfish ok/fail 26/0
+>> [REQ 77/100] #76 (Configuration Properties): Enable interfaces giga0/1 on Router1 and Router2
+>> [LLM] -> zephyr:latest: sending prompt (240 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 25s (274 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=27/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: interface
+>> [DONE] #76 NOT VALID overall=0.81 repairs=0 time=0m26s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 77/100 (77%) | valid 49/77 | avg 0m54s/req | ETA 20m44s | Batfish ok/fail 27/0
+>> [REQ 78/100] #77 (Access-lists): Permit ICMP traffic from Router3 to Router1
+>> [LLM] -> zephyr:latest: sending prompt (224 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 95s (1215 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 25 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=14 | totals ok/fail=28/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface ip access-list extended INBOUND_INTERFACE_FILTER has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #77 NOT VALID overall=0.85 repairs=0 time=1m37s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 78/100 (78%) | valid 49/78 | avg 0m55s/req | ETA 20m24s | Batfish ok/fail 28/0
+>> [REQ 79/100] #78 (Packet Forwarding): Set up Router4 to throttle P2P traffic to prevent it from consuming excessive bandwidth.
+>> [LLM] -> zephyr:latest: sending prompt (273 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 22s (233 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=29/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #78 VALID overall=0.92 repairs=0 time=0m23s  (saved to checkpoint)
+>> zeroshot_base [######################------] 79/100 (79%) | valid 50/79 | avg 0m54s/req | ETA 19m06s | Batfish ok/fail 29/0
+>> [REQ 80/100] #79 (Configuration Properties): Enable interfaces giga0/0 on Router1 and Router3
+>> [LLM] -> zephyr:latest: sending prompt (240 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 24s (266 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=1 | totals ok/fail=30/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: interface
+>> [DONE] #79 NOT VALID overall=0.81 repairs=0 time=0m25s  (saved to checkpoint)
+>> zeroshot_base [######################------] 80/100 (80%) | valid 50/80 | avg 0m53s/req | ETA 17m52s | Batfish ok/fail 30/0
+>> [REQ 81/100] #80 (Access-lists): Allow HTTP traffic from LAN to WAN on Router1
+>> [LLM] -> zephyr:latest: sending prompt (225 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 44s (566 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=31/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #80 VALID overall=0.93 repairs=0 time=0m46s  (saved to checkpoint)
+>> zeroshot_base [######################------] 81/100 (81%) | valid 51/81 | avg 0m53s/req | ETA 16m54s | Batfish ok/fail 31/0
+>> [REQ 82/100] #81 (Packet Forwarding): Configure Router3 to prioritize interactive traffic using IP precedence.
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] <- response received in 17s (218 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=32/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #81 VALID overall=0.92 repairs=0 time=0m19s  (saved to checkpoint)
+>> zeroshot_base [######################------] 82/100 (82%) | valid 52/82 | avg 0m52s/req | ETA 15m41s | Batfish ok/fail 32/0
+>> [REQ 83/100] #82 (Configuration Properties): Add a new VLAN to Router3's LAN interface for network segmentation
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 32s (525 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=33/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #82 VALID overall=0.92 repairs=0 time=0m33s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 83/100 (83%) | valid 53/83 | avg 0m51s/req | ETA 14m39s | Batfish ok/fail 33/0
+>> [REQ 84/100] #83 (Access-lists): Permit ICMP echo replies from WAN to LAN on Router4
+>> [LLM] -> zephyr:latest: sending prompt (231 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 39s (353 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.6s | batfish_valid=False | batfish issues=2 | totals ok/fail=34/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0.100 has no "no shutdown"
+>> [DONE] #83 VALID overall=0.93 repairs=0 time=0m40s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 84/100 (84%) | valid 54/84 | avg 0m51s/req | ETA 13m42s | Batfish ok/fail 34/0
+>> [REQ 85/100] #84 (Packet Forwarding): Configure Router2 to prioritize VoIP traffic over other traffic types.
+>> [LLM] -> zephyr:latest: sending prompt (255 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 33s (438 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=3 | totals ok/fail=35/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #84 VALID overall=0.94 repairs=0 time=0m35s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 85/100 (85%) | valid 55/85 | avg 0m50s/req | ETA 12m44s | Batfish ok/fail 35/0
+>> [REQ 86/100] #85 (Configuration Properties): Configure Router1 interface giga0/0 with IP address 192.168.1.1/24
+>> [LLM] -> zephyr:latest: sending prompt (259 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 33s (444 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=2 | totals ok/fail=36/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #85 VALID overall=0.94 repairs=0 time=0m35s  (saved to checkpoint)
+>> zeroshot_base [########################----] 86/100 (86%) | valid 56/86 | avg 0m50s/req | ETA 11m47s | Batfish ok/fail 36/0
+>> [REQ 87/100] #86 (Access-lists): Permit HTTP traffic from Router2 to Router1
+>> [LLM] -> zephyr:latest: sending prompt (224 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 70s (800 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=1 | totals ok/fail=37/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.33 overall=0.77 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: security
+>>    error detected [coverage] Missing requirement: vlan
+>> [DONE] #86 NOT VALID overall=0.77 repairs=0 time=1m11s  (saved to checkpoint)
+>> zeroshot_base [########################----] 87/100 (87%) | valid 56/87 | avg 0m51s/req | ETA 11m03s | Batfish ok/fail 37/0
+>> [REQ 88/100] #87 (Packet Forwarding): Implement Class-Based Weighted Fair Queuing (CBWFQ) on Router3 for LAN traffic.
+>> [LLM] -> zephyr:latest: sending prompt (264 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 27s (305 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=3 | totals ok/fail=38/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #87 VALID overall=0.92 repairs=0 time=0m29s  (saved to checkpoint)
+>> zeroshot_base [########################----] 88/100 (88%) | valid 57/88 | avg 0m50s/req | ETA 10m05s | Batfish ok/fail 38/0
+>> [REQ 89/100] #88 (Configuration Properties): Configure Router2 interface giga0/2 with IP address 20.0.0.1/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 27s (238 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=39/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=1.00 coverage=0.67 overall=0.92 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/2 has no "no shutdown"
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #88 NOT VALID overall=0.92 repairs=0 time=0m28s  (saved to checkpoint)
+>> zeroshot_base [########################----] 89/100 (89%) | valid 57/89 | avg 0m49s/req | ETA 9m09s | Batfish ok/fail 39/0
+>> [REQ 90/100] #89 (Access-lists): Implement Access Control Lists (ACLs) on Router1 to filter inbound traffic
+>> [LLM] -> zephyr:latest: sending prompt (255 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 39s elapsed (model is working)
+>> [LLM] <- response received in 48s (397 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 9 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.6s | batfish_valid=False | batfish issues=2 | totals ok/fail=40/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #89 VALID overall=0.93 repairs=0 time=0m49s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 90/100 (90%) | valid 58/90 | avg 0m49s/req | ETA 8m19s | Batfish ok/fail 40/0
+>> [REQ 91/100] #90 (Packet Forwarding): Implement Traffic Classification on Router4 to distinguish between different traffic types.
+>> [LLM] -> zephyr:latest: sending prompt (277 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 48s (705 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=41/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.85 coverage=1.00 overall=0.91 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #90 VALID overall=0.91 repairs=0 time=0m49s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 91/100 (91%) | valid 59/91 | avg 0m49s/req | ETA 7m29s | Batfish ok/fail 41/0
+>> [REQ 92/100] #91 (Configuration Properties): Configure Router3 interface giga0/2 with IP address 20.0.0.2/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 27s (238 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=42/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=1.00 coverage=0.67 overall=0.92 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/2 has no "no shutdown"
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #91 NOT VALID overall=0.92 repairs=0 time=0m28s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 92/100 (92%) | valid 59/92 | avg 0m49s/req | ETA 6m35s | Batfish ok/fail 42/0
+>> [REQ 93/100] #92 (Access-lists): Permit SMTP traffic from Router1 LAN to Router3 LAN
+>> [LLM] -> zephyr:latest: sending prompt (232 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 91s (915 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='control-plane', 24 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.4s | batfish_valid=False | batfish issues=4 | totals ok/fail=43/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.81 coverage=1.00 overall=0.81 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0 has no "no shutdown"
+>> [DONE] #92 NOT VALID overall=0.81 repairs=0 time=1m32s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 93/100 (93%) | valid 59/93 | avg 0m50s/req | ETA 5m52s | Batfish ok/fail 43/0
+>> [REQ 94/100] #93 (Packet Forwarding): Implement Policer on Router1 to limit traffic from specific VLANs.
+>> [LLM] -> zephyr:latest: sending prompt (252 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 41s (443 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.6s | batfish_valid=False | batfish issues=2 | totals ok/fail=44/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.81 coverage=1.00 overall=0.81 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Unknown protocol 'vlan'
+>>    error detected [local] Unknown protocol 'vlan'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #93 NOT VALID overall=0.81 repairs=0 time=0m42s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 94/100 (94%) | valid 59/94 | avg 0m50s/req | ETA 5m01s | Batfish ok/fail 44/0
+>> [REQ 95/100] #94 (Configuration Properties): Configure Router2 interface giga0/0 with IP address 50.0.0.1/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 28s (238 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=45/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=1.00 coverage=0.67 overall=0.92 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #94 NOT VALID overall=0.92 repairs=0 time=0m29s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 95/100 (95%) | valid 59/95 | avg 0m49s/req | ETA 4m08s | Batfish ok/fail 45/0
+>> [REQ 96/100] #95 (Access-lists): Allow DNS traffic from LAN to WAN on Router3
+>> [LLM] -> zephyr:latest: sending prompt (224 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 38s (391 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 9 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=2 | totals ok/fail=46/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #95 VALID overall=0.93 repairs=0 time=0m39s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 96/100 (96%) | valid 60/96 | avg 0m49s/req | ETA 3m18s | Batfish ok/fail 46/0
+>> [REQ 97/100] #96 (Packet Forwarding): Implement Low Latency Queuing (LLQ) on Router3 for real-time application traffic.
+>> [LLM] -> zephyr:latest: sending prompt (266 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 96s (1267 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 16 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.8s | batfish_valid=False | batfish issues=8 | totals ok/fail=47/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/1 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/2 has no "no shutdown"
+>> [DONE] #96 VALID overall=0.94 repairs=0 time=1m39s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 97/100 (97%) | valid 61/97 | avg 0m50s/req | ETA 2m31s | Batfish ok/fail 47/0
+>> [REQ 98/100] #97 (Configuration Properties): Enable interfaces giga0/1 on Router3 and Router2
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] <- response received in 14s (116 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=48/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #97 VALID overall=0.94 repairs=0 time=0m15s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 98/100 (98%) | valid 62/98 | avg 0m49s/req | ETA 1m39s | Batfish ok/fail 48/0
+>> [REQ 99/100] #98 (Access-lists): Allow SSH traffic from Router2 LAN to Router1 LAN
+>> [LLM] -> zephyr:latest: sending prompt (229 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 95s (1223 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=49/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.33 overall=0.77 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: security
+>>    error detected [coverage] Missing requirement: vlan
+>> [DONE] #98 NOT VALID overall=0.77 repairs=0 time=1m36s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 99/100 (99%) | valid 62/99 | avg 0m50s/req | ETA 0m50s | Batfish ok/fail 49/0
+>> [REQ 100/100] #99 (Packet Forwarding): Implement Class-Based Policing (CBP) on Router3 to control traffic rate.
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] <- response received in 39s (614 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.6s | batfish_valid=False | batfish issues=2 | totals ok/fail=50/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.81 coverage=1.00 overall=0.90 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #99 VALID overall=0.90 repairs=0 time=0m40s  (saved to checkpoint)
+>> zeroshot_base [############################] 100/100 (100%) | valid 63/100 | avg 0m50s/req | ETA 0m00s | Batfish ok/fail 50/0
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2792.91it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+>> [WORKER] variant=zeroshot_base model=zephyr:latest target=140 done=100 pending=40
+>> [PREFLIGHT] model 'zephyr:latest' selected; Ollama/model check passed or skipped
+>> [PREFLIGHT] connecting to Batfish API 192.168.56.110:5000 (real UltimateValidator.initialize()) ...
+   ✓ Batfish API is accessible at http://192.168.56.110:5000
+   ✓ Connected to Batfish API at http://192.168.56.110:5000
+>> [PREFLIGHT] Batfish API: CONNECTED (192.168.56.110:5000)
+>> [REQ 101/140] #100 (Configuration Properties): Enable interface giga0/1 on Router2
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] <- response received in 9s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=1 | totals ok/fail=1/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #100 VALID overall=0.94 repairs=0 time=0m10s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 101/140 (72%) | valid 64/101 | avg 0m10s/req | ETA 7m06s | Batfish ok/fail 1/0
+>> [REQ 102/140] #101 (Access-lists): Allow traffic from h1 to h2 through Router1
+>> [LLM] -> zephyr:latest: sending prompt (224 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 64s (807 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 9 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=3 | totals ok/fail=2/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #101 VALID overall=0.93 repairs=0 time=1m05s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 102/140 (72%) | valid 65/102 | avg 0m38s/req | ETA 24m12s | Batfish ok/fail 2/0
+>> [REQ 103/140] #102 (Packet Forwarding): Configure Router2 to apply traffic policing to limit outbound traffic on WAN interface.
+>> [LLM] -> zephyr:latest: sending prompt (272 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 75s (959 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 11 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=3 | totals ok/fail=3/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0 has no "no shutdown"
+>> [DONE] #102 VALID overall=0.93 repairs=0 time=1m16s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 103/140 (73%) | valid 66/103 | avg 0m51s/req | ETA 31m30s | Batfish ok/fail 3/0
+>> [REQ 104/140] #103 (Configuration Properties): Enable interfaces giga0/2 on Router2 and Router3
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] <- response received in 12s (116 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=1 | totals ok/fail=4/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #103 VALID overall=0.94 repairs=0 time=0m13s  (saved to checkpoint)
+>> zeroshot_base [####################--------] 104/140 (74%) | valid 67/104 | avg 0m41s/req | ETA 24m59s | Batfish ok/fail 4/0
+>> [REQ 105/140] #104 (Access-lists): Deny SNMP traffic from WAN to LAN on Router2
+>> [LLM] -> zephyr:latest: sending prompt (225 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 31s (515 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=3 | totals ok/fail=5/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.90 coverage=1.00 overall=0.83 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'WAN'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface access-list 101 deny udp any range 161 161 any  WAN has no "no shutdown"
+>>    error detected [batfish] Interface WAN has no "no shutdown"
+>> [DONE] #104 NOT VALID overall=0.83 repairs=0 time=0m32s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 105/140 (75%) | valid 67/105 | avg 0m39s/req | ETA 23m14s | Batfish ok/fail 5/0
+>> [REQ 106/140] #105 (Packet Forwarding): Set up Router4 to prioritize VoIP traffic using QoS pre-classification.
+>> [LLM] -> zephyr:latest: sending prompt (257 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] <- response received in 38s (621 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=5 | totals ok/fail=6/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/0.100 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1.100 has no "no shutdown"
+>> [DONE] #105 VALID overall=0.92 repairs=0 time=0m39s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 106/140 (75%) | valid 68/106 | avg 0m39s/req | ETA 22m33s | Batfish ok/fail 6/0
+>> [REQ 107/140] #106 (Configuration Properties): Implement SSH on Router3 for secure remote management
+>> [LLM] -> zephyr:latest: sending prompt (246 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 49s (861 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 11 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.6s | batfish_valid=False | batfish issues=2 | totals ok/fail=7/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #106 VALID overall=0.94 repairs=0 time=0m50s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 107/140 (76%) | valid 69/107 | avg 0m41s/req | ETA 22m45s | Batfish ok/fail 7/0
+>> [REQ 108/140] #107 (Access-lists): Allow Telnet traffic from Router1 LAN to Router3 LAN
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 90s (1298 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 16 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.3s | batfish_valid=False | batfish issues=8 | totals ok/fail=8/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Unknown protocol 'all'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface access-list 101 permit tcp any  FastEthernet0/0 eq 23 has no "no shutdown"
+>>    error detected [batfish] Interface access-list 101 deny ip any  FastEthernet0/0 has no "no shutdown"
+>> [DONE] #107 NOT VALID overall=0.84 repairs=0 time=1m32s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 108/140 (77%) | valid 69/108 | avg 0m47s/req | ETA 25m29s | Batfish ok/fail 8/0
+>> [REQ 109/140] #108 (Packet Forwarding): Set up Router1 to apply QoS based on Layer 3 IP Precedence values.
+>> [LLM] -> zephyr:latest: sending prompt (252 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 35s (722 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=9/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #108 VALID overall=0.92 repairs=0 time=0m36s  (saved to checkpoint)
+>> zeroshot_base [#####################-------] 109/140 (77%) | valid 70/109 | avg 0m46s/req | ETA 24m03s | Batfish ok/fail 9/0
+>> [REQ 110/140] #109 (Configuration Properties): Enable interface giga0/2 on Router3
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] <- response received in 8s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=1 | totals ok/fail=10/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #109 VALID overall=0.94 repairs=0 time=0m09s  (saved to checkpoint)
+>> zeroshot_base [######################------] 110/140 (78%) | valid 71/110 | avg 0m42s/req | ETA 21m25s | Batfish ok/fail 10/0
+>> [REQ 111/140] #110 (Access-lists): Allow TFTP traffic from Router3 to Router4
+>> [LLM] -> zephyr:latest: sending prompt (223 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 44s (686 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=11/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #110 VALID overall=0.93 repairs=0 time=0m45s  (saved to checkpoint)
+>> zeroshot_base [######################------] 111/140 (79%) | valid 72/111 | avg 0m43s/req | ETA 20m50s | Batfish ok/fail 11/0
+>> [REQ 112/140] #111 (Packet Forwarding): Configure Router2 to prioritize SIP traffic over HTTP traffic.
+>> [LLM] -> zephyr:latest: sending prompt (248 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 32s (436 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=5 | totals ok/fail=12/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface description SIP and HTTP has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface description WAN has no "no shutdown"
+>> [DONE] #111 VALID overall=0.94 repairs=0 time=0m33s  (saved to checkpoint)
+>> zeroshot_base [######################------] 112/140 (80%) | valid 73/112 | avg 0m42s/req | ETA 19m44s | Batfish ok/fail 12/0
+>> [REQ 113/140] #112 (Configuration Properties): Configure Router2 to authenticate users connecting through Telnet
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 60s (1147 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=3 | totals ok/fail=13/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Unknown protocol 'host'
+>>    error detected [local] Invalid interface type 'Ethernet'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface Ethernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0 has no "no shutdown"
+>> [DONE] #112 NOT VALID overall=0.84 repairs=0 time=1m01s  (saved to checkpoint)
+>> zeroshot_base [######################------] 113/140 (80%) | valid 73/113 | avg 0m43s/req | ETA 19m43s | Batfish ok/fail 13/0
+>> [REQ 114/140] #113 (Access-lists): Deny UDP traffic on port 69 from LAN to WAN on Router2
+>> [LLM] -> zephyr:latest: sending prompt (234 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] <- response received in 36s (347 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=14/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0.100 has no "no shutdown"
+>> [DONE] #113 VALID overall=0.94 repairs=0 time=0m37s  (saved to checkpoint)
+>> zeroshot_base [######################------] 114/140 (81%) | valid 74/114 | avg 0m43s/req | ETA 18m48s | Batfish ok/fail 14/0
+>> [REQ 115/140] #114 (Packet Forwarding): Set up Router4 to prioritize video conferencing traffic.
+>> [LLM] -> zephyr:latest: sending prompt (242 chars), attempt 1 ...
+>> [LLM] <- response received in 16s (232 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=15/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #114 VALID overall=0.92 repairs=0 time=0m17s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 115/140 (82%) | valid 75/115 | avg 0m41s/req | ETA 17m22s | Batfish ok/fail 15/0
+>> [REQ 116/140] #115 (Configuration Properties): Configure IP addresses on Router3 interfaces
+>> [LLM] -> zephyr:latest: sending prompt (236 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 81s (883 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='DeviceName', 16 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=4 | totals ok/fail=16/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid IP address format
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #115 NOT VALID overall=0.85 repairs=0 time=1m22s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 116/140 (82%) | valid 75/116 | avg 0m44s/req | ETA 17m42s | Batfish ok/fail 16/0
+>> [REQ 117/140] #116 (Access-lists): Allow FTP traffic from LAN to WAN on Router2
+>> [LLM] -> zephyr:latest: sending prompt (225 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 59s (950 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=3 | totals ok/fail=17/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>> [DONE] #116 VALID overall=0.93 repairs=0 time=1m00s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 117/140 (83%) | valid 76/117 | avg 0m45s/req | ETA 17m19s | Batfish ok/fail 17/0
+>> [REQ 118/140] #117 (Configuration Properties): Implement VRF (Virtual Routing and Forwarding) on Router3 for network isolation
+>> [LLM] -> zephyr:latest: sending prompt (272 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 67s (684 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 14 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.8s | batfish_valid=False | batfish issues=4 | totals ok/fail=18/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Unknown routing protocol
+>>    error detected [local] CIDR notation not supported in IOS ip route
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #117 NOT VALID overall=0.85 repairs=0 time=1m09s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 118/140 (84%) | valid 76/118 | avg 0m46s/req | ETA 17m04s | Batfish ok/fail 18/0
+>> [REQ 119/140] #118 (Access-lists): Deny DNS traffic from Router1 LAN to Router2 LAN
+>> [LLM] -> zephyr:latest: sending prompt (229 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 26s (511 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=19/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface access-list 101 deny udp any -number eq domain -number net Router2-LAN-subnet-number has no "no shut
+>> [DONE] #118 VALID overall=0.94 repairs=0 time=0m27s  (saved to checkpoint)
+>> zeroshot_base [#######################-----] 119/140 (85%) | valid 77/119 | avg 0m45s/req | ETA 15m57s | Batfish ok/fail 19/0
+>> [REQ 120/140] #119 (Configuration Properties): Disable IPv6 routing on Router4
+>> [LLM] -> zephyr:latest: sending prompt (224 chars), attempt 1 ...
+>> [LLM] <- response received in 7s (39 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 4 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.3s | batfish_valid=False | batfish issues=1 | totals ok/fail=20/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: ip_address
+>> [DONE] #119 NOT VALID overall=0.81 repairs=0 time=0m08s  (saved to checkpoint)
+>> zeroshot_base [########################----] 120/140 (85%) | valid 77/120 | avg 0m43s/req | ETA 14m34s | Batfish ok/fail 20/0
+>> [REQ 121/140] #120 (Access-lists): Allow NTP traffic from Router4 to external time servers
+>> [LLM] -> zephyr:latest: sending prompt (236 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 36s (568 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=3 | totals ok/fail=21/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface ntp source  FastEthernet0/0 has no "no shutdown"
+>> [DONE] #120 NOT VALID overall=0.84 repairs=0 time=0m37s  (saved to checkpoint)
+>> zeroshot_base [########################----] 121/140 (86%) | valid 77/121 | avg 0m43s/req | ETA 13m45s | Batfish ok/fail 21/0
+>> [REQ 122/140] #121 (Configuration Properties): Decrease the bandwidth of Router2's LAN interface to limit traffic
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 29s (624 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=22/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #121 VALID overall=0.92 repairs=0 time=0m30s  (saved to checkpoint)
+>> zeroshot_base [########################----] 122/140 (87%) | valid 78/122 | avg 0m42s/req | ETA 12m51s | Batfish ok/fail 22/0
+>> [REQ 123/140] #122 (Access-lists): Allow ICMP traffic from Router1 to Router4
+>> [LLM] -> zephyr:latest: sending prompt (223 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 79s (1005 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 11 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=23/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #122 VALID overall=0.94 repairs=0 time=1m21s  (saved to checkpoint)
+>> zeroshot_base [########################----] 123/140 (87%) | valid 79/123 | avg 0m44s/req | ETA 12m37s | Batfish ok/fail 23/0
+>> [REQ 124/140] #123 (Configuration Properties): Increase the MTU size on Router3's WAN interface to support jumbo frames
+>> [LLM] -> zephyr:latest: sending prompt (265 chars), attempt 1 ...
+>> [LLM] <- response received in 8s (46 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=2 | totals ok/fail=24/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.90 coverage=1.00 overall=0.92 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface Serial0/0/0 has no "no shutdown"
+>> [DONE] #123 VALID overall=0.92 repairs=0 time=0m09s  (saved to checkpoint)
+>> zeroshot_base [########################----] 124/140 (88%) | valid 80/124 | avg 0m43s/req | ETA 11m29s | Batfish ok/fail 24/0
+>> [REQ 125/140] #124 (Configuration Properties): Configure Router2 to act as a DHCP server for its LAN network
+>> [LLM] -> zephyr:latest: sending prompt (254 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 81s (1275 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 15 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.2s | batfish_valid=False | batfish issues=3 | totals ok/fail=25/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>> [DONE] #124 VALID overall=0.94 repairs=0 time=1m23s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 125/140 (89%) | valid 81/125 | avg 0m44s/req | ETA 11m10s | Batfish ok/fail 25/0
+>> [REQ 126/140] #125 (Configuration Properties): Enable interface giga0/1 on Router1
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] <- response received in 7s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=26/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #125 VALID overall=0.94 repairs=0 time=0m09s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 126/140 (90%) | valid 82/126 | avg 0m43s/req | ETA 10m06s | Batfish ok/fail 26/0
+>> [REQ 127/140] #126 (Configuration Properties): Configure IP addresses on Router2 interfaces
+>> [LLM] -> zephyr:latest: sending prompt (236 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 43s (421 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 10 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=4 | totals ok/fail=27/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/1/0 has no "no shutdown"
+>> [DONE] #126 VALID overall=0.94 repairs=0 time=0m45s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 127/140 (90%) | valid 83/127 | avg 0m43s/req | ETA 9m24s | Batfish ok/fail 27/0
+>> [REQ 128/140] #127 (Configuration Properties): Enable interfaces giga0/2 on Router4 and Router1
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] <- response received in 12s (116 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=1 | totals ok/fail=28/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #127 VALID overall=0.94 repairs=0 time=0m13s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 128/140 (91%) | valid 84/128 | avg 0m42s/req | ETA 8m27s | Batfish ok/fail 28/0
+>> [REQ 129/140] #128 (Configuration Properties): Configure Router4 interface giga0/0 with IP address 50.0.0.2/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 43s (839 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=2 | totals ok/fail=29/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>> [DONE] #128 VALID overall=0.94 repairs=0 time=0m44s  (saved to checkpoint)
+>> zeroshot_base [#########################---] 129/140 (92%) | valid 85/129 | avg 0m42s/req | ETA 7m46s | Batfish ok/fail 29/0
+>> [REQ 130/140] #129 (Configuration Properties): Remove VLAN from Router4's LAN interface for simplification
+>> [LLM] -> zephyr:latest: sending prompt (251 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 32s (638 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 4 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=1 | totals ok/fail=30/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.33 overall=0.77 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: interface
+>>    error detected [coverage] Missing requirement: vlan
+>> [DONE] #129 NOT VALID overall=0.77 repairs=0 time=0m34s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 130/140 (92%) | valid 85/130 | avg 0m42s/req | ETA 7m01s | Batfish ok/fail 30/0
+>> [REQ 131/140] #130 (Configuration Properties): Enable interfaces giga0/2 on Router1 and Router4
+>> [LLM] -> zephyr:latest: sending prompt (240 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 21s (274 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=1 | totals ok/fail=31/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: interface
+>> [DONE] #130 NOT VALID overall=0.81 repairs=0 time=0m22s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 131/140 (93%) | valid 85/131 | avg 0m41s/req | ETA 6m13s | Batfish ok/fail 31/0
+>> [REQ 132/140] #131 (Configuration Properties): Enable interface giga0/0 on Router2
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] <- response received in 8s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=1 | totals ok/fail=32/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #131 VALID overall=0.94 repairs=0 time=0m09s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 132/140 (94%) | valid 86/132 | avg 0m40s/req | ETA 5m24s | Batfish ok/fail 32/0
+>> [REQ 133/140] #132 (Configuration Properties): Configure Router3 interface giga0/0 with IP address 172.16.1.1/24
+>> [LLM] -> zephyr:latest: sending prompt (258 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 38s (611 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=2 | totals ok/fail=33/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=1.00 coverage=0.67 overall=0.92 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #132 NOT VALID overall=0.92 repairs=0 time=0m39s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 133/140 (95%) | valid 86/133 | avg 0m40s/req | ETA 4m43s | Batfish ok/fail 33/0
+>> [REQ 134/140] #133 (Configuration Properties): Enable interface giga0/0 on h2
+>> [LLM] -> zephyr:latest: sending prompt (223 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] ... still generating, 80s elapsed (model is working)
+>> [LLM] <- response received in 82s (1027 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 19 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.8s | batfish_valid=False | batfish issues=9 | totals ok/fail=34/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'Ethernet'
+>>    error detected [local] Invalid interface type 'Ethernet'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Ethernet1/0 has no "no shutdown"
+>> [DONE] #133 NOT VALID overall=0.85 repairs=0 time=1m23s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 134/140 (95%) | valid 86/134 | avg 0m41s/req | ETA 4m10s | Batfish ok/fail 34/0
+>> [REQ 135/140] #134 (Configuration Properties): Increase the bandwidth of Router1's WAN interface to accommodate more traffic
+>> [LLM] -> zephyr:latest: sending prompt (269 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 29s (554 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=2 | totals ok/fail=35/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.90 coverage=1.00 overall=0.83 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'serial'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface serial 0/0/0 has no "no shutdown"
+>> [DONE] #134 NOT VALID overall=0.83 repairs=0 time=0m31s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 135/140 (96%) | valid 86/135 | avg 0m41s/req | ETA 3m27s | Batfish ok/fail 35/0
+>> [REQ 136/140] #135 (Configuration Properties): Configure Router1 interface giga0/1 with IP address 10.0.0.1/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 21s (181 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=2 | totals ok/fail=36/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>> [DONE] #135 VALID overall=0.94 repairs=0 time=0m22s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 136/140 (97%) | valid 87/136 | avg 0m40s/req | ETA 2m43s | Batfish ok/fail 36/0
+>> [REQ 137/140] #136 (Configuration Properties): Enable interfaces giga0/1 on Router4 and Router3
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] <- response received in 11s (120 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=1 | totals ok/fail=37/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #136 VALID overall=0.94 repairs=0 time=0m13s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 137/140 (97%) | valid 88/137 | avg 0m40s/req | ETA 2m00s | Batfish ok/fail 37/0
+>> [REQ 138/140] #137 (Configuration Properties): Enable interface giga0/2 on Router1
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] <- response received in 7s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.7s | batfish_valid=False | batfish issues=1 | totals ok/fail=38/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #137 VALID overall=0.94 repairs=0 time=0m08s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 138/140 (98%) | valid 89/138 | avg 0m39s/req | ETA 1m18s | Batfish ok/fail 38/0
+>> [REQ 139/140] #138 (Configuration Properties): Configure Router3 WAN interface with PPPoE
+>> [LLM] -> zephyr:latest: sending prompt (234 chars), attempt 1 ...
+>> [LLM] ... still generating, 19s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] ... still generating, 60s elapsed (model is working)
+>> [LLM] <- response received in 65s (1130 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 12 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=5 | totals ok/fail=39/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=0.95 coverage=1.00 overall=0.84 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0.100 has no "no shutdown"
+>>    error detected [batfish] Interface description WAN  for PPPoE connection has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/0.200 has no "no shutdown"
+>> [DONE] #138 NOT VALID overall=0.84 repairs=0 time=1m06s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 139/140 (99%) | valid 89/139 | avg 0m40s/req | ETA 0m40s | Batfish ok/fail 39/0
+>> [REQ 140/140] #139 (Configuration Properties): Configure Router4 interface giga0/1 with IP address 30.0.0.2/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 28s (398 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+   ⚠ Batfish validator timeout
+>> [BATFISH] NO RESPONSE (timeout / not initialized) | 30.0s | batfish_valid=False | batfish issues=0 | totals ok/fail=39/1
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>> [BATFISH] connection failure -> waiting 30s, re-initializing, re-validating (retry 1/5)
+   ✓ Batfish API is accessible at http://192.168.56.110:5000
+   ✓ Connected to Batfish API at http://192.168.56.110:5000
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=40/1
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>> [DONE] #139 VALID overall=0.94 repairs=0 time=1m31s  (saved to checkpoint)
+>> zeroshot_base [############################] 140/140 (100%) | valid 90/140 | avg 0m41s/req | ETA 0m00s | Batfish ok/fail 40/1
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2970.08it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+>> [WORKER] variant=zeroshot_base model=zephyr:latest target=150 done=140 pending=10
+>> [PREFLIGHT] model 'zephyr:latest' selected; Ollama/model check passed or skipped
+>> [PREFLIGHT] connecting to Batfish API 192.168.56.110:5000 (real UltimateValidator.initialize()) ...
+   ✓ Batfish API is accessible at http://192.168.56.110:5000
+   ✓ Connected to Batfish API at http://192.168.56.110:5000
+>> [PREFLIGHT] Batfish API: CONNECTED (192.168.56.110:5000)
+>> [REQ 141/150] #140 (Configuration Properties): Set Router4 LAN interface IP address to 192.168.2.1/24
+>> [LLM] -> zephyr:latest: sending prompt (246 chars), attempt 1 ...
+>> [LLM] <- response received in 14s (74 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.1s | batfish_valid=False | batfish issues=2 | totals ok/fail=1/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid interface type 'Ethernet'
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface Ethernet 0 has no "no shutdown"
+>> [DONE] #140 NOT VALID overall=0.85 repairs=0 time=0m16s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 141/150 (94%) | valid 90/141 | avg 0m16s/req | ETA 2m28s | Batfish ok/fail 1/0
+>> [REQ 142/150] #141 (Configuration Properties): Configure Router1 WAN interface with DHCP
+>> [LLM] -> zephyr:latest: sending prompt (233 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 44s (865 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 8 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 3.4s | batfish_valid=False | batfish issues=2 | totals ok/fail=2/0
+>> [SCORES] syntax=0.50 format=1.00 semantic=1.00 coverage=1.00 overall=0.85 -> NOT VALID (local_valid=False, coverage_valid=True)
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [local] Invalid ip address syntax
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>> [DONE] #141 NOT VALID overall=0.85 repairs=0 time=0m47s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 142/150 (94%) | valid 90/142 | avg 0m32s/req | ETA 4m16s | Batfish ok/fail 2/0
+>> [REQ 143/150] #142 (Configuration Properties): Configure Router1 interface giga0/2 with IP address 40.0.0.1/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 24s (181 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.9s | batfish_valid=False | batfish issues=2 | totals ok/fail=3/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/2 has no "no shutdown"
+>> [DONE] #142 VALID overall=0.94 repairs=0 time=0m25s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 143/150 (95%) | valid 91/143 | avg 0m29s/req | ETA 3m29s | Batfish ok/fail 3/0
+>> [REQ 144/150] #143 (Configuration Properties): Enable interfaces giga0/0 on Router3 and Router4
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] <- response received in 13s (114 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 7 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.6s | batfish_valid=False | batfish issues=1 | totals ok/fail=4/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #143 VALID overall=0.94 repairs=0 time=0m15s  (saved to checkpoint)
+>> zeroshot_base [##########################--] 144/150 (96%) | valid 92/144 | avg 0m26s/req | ETA 2m37s | Batfish ok/fail 4/0
+>> [REQ 145/150] #144 (Configuration Properties): Implement Quality of Service (QoS) policies on Router2 for VoIP traffic
+>> [LLM] -> zephyr:latest: sending prompt (263 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] ... still generating, 40s elapsed (model is working)
+>> [LLM] <- response received in 56s (830 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='shutdown', 14 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 1.3s | batfish_valid=False | batfish issues=5 | totals ok/fail=5/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=0.95 coverage=1.00 overall=0.93 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface FastEthernet0/0 has no "no shutdown"
+>>    error detected [batfish] Interface FastEthernet0/1 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/0 has no "no shutdown"
+>>    error detected [batfish] Interface Serial0/1 has no "no shutdown"
+>> [DONE] #144 VALID overall=0.93 repairs=0 time=0m57s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 145/150 (96%) | valid 93/145 | avg 0m32s/req | ETA 2m42s | Batfish ok/fail 5/0
+>> [REQ 146/150] #145 (Configuration Properties): Enable Router3 LAN interface with IP address 172.16.1.1/24
+>> [LLM] -> zephyr:latest: sending prompt (250 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 28s (280 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.5s | batfish_valid=False | batfish issues=1 | totals ok/fail=6/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=1.00 coverage=0.67 overall=0.92 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #145 NOT VALID overall=0.92 repairs=0 time=0m30s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 146/150 (97%) | valid 93/146 | avg 0m32s/req | ETA 2m08s | Batfish ok/fail 6/0
+>> [REQ 147/150] #146 (Configuration Properties): Enable interfaces giga0/0 on Router4 and Router2
+>> [LLM] -> zephyr:latest: sending prompt (241 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 24s (266 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.6s | batfish_valid=False | batfish issues=1 | totals ok/fail=7/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=0.50 overall=0.81 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [coverage] Missing requirement: interface
+>> [DONE] #146 NOT VALID overall=0.81 repairs=0 time=0m26s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 147/150 (98%) | valid 93/147 | avg 0m31s/req | ETA 1m34s | Batfish ok/fail 7/0
+>> [REQ 148/150] #147 (Configuration Properties): Configure Router2 interface giga0/1 with IP address 10.0.0.2/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 26s (238 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=2 | totals ok/fail=8/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=1.00 coverage=0.67 overall=0.92 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #147 NOT VALID overall=0.92 repairs=0 time=0m27s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 148/150 (98%) | valid 93/148 | avg 0m30s/req | ETA 1m01s | Batfish ok/fail 8/0
+>> [REQ 149/150] #148 (Configuration Properties): Configure Router3 interface giga0/1 with IP address 30.0.0.1/24
+>> [LLM] -> zephyr:latest: sending prompt (256 chars), attempt 1 ...
+>> [LLM] ... still generating, 20s elapsed (model is working)
+>> [LLM] <- response received in 26s (238 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='end', 5 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.0s | batfish_valid=False | batfish issues=2 | totals ok/fail=9/0
+>> [SCORES] syntax=1.00 format=1.00 semantic=1.00 coverage=0.67 overall=0.92 -> NOT VALID (local_valid=True, coverage_valid=False)
+>>    error detected [batfish] Syntax check failed
+>>    error detected [batfish] Interface GigabitEthernet0/1 has no "no shutdown"
+>>    error detected [coverage] Missing requirement: routing
+>> [DONE] #148 NOT VALID overall=0.92 repairs=0 time=0m27s  (saved to checkpoint)
+>> zeroshot_base [###########################-] 149/150 (99%) | valid 93/149 | avg 0m30s/req | ETA 0m30s | Batfish ok/fail 9/0
+>> [REQ 150/150] #149 (Configuration Properties): Enable interface giga0/0 on Router4
+>> [LLM] -> zephyr:latest: sending prompt (228 chars), attempt 1 ...
+>> [LLM] <- response received in 9s (57 chars)
+>> [VALIDATE] local syntax + coverage + BATFISH in parallel (device_name sent to Batfish='Router', 6 lines) ...
+>> [BATFISH] RESPONDED (result=Syntax errors found) | 2.5s | batfish_valid=False | batfish issues=1 | totals ok/fail=10/0
+>> [SCORES] syntax=0.80 format=1.00 semantic=1.00 coverage=1.00 overall=0.94 -> VALID (local_valid=True, coverage_valid=True)
+>>    error detected [batfish] Syntax check failed
+>> [DONE] #149 VALID overall=0.94 repairs=0 time=0m11s  (saved to checkpoint)
+>> zeroshot_base [############################] 150/150 (100%) | valid 94/150 | avg 0m28s/req | ETA 0m00s | Batfish ok/fail 10/0

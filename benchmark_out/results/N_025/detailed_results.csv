@@ -1,0 +1,2179 @@
+﻿Variant,Order_idx,Category,Requirement_full,Is Valid,Overall Score,Syntax Score,Format Score,Semantic Score,Coverage Score,Initial_Valid,Initial_Overall,Errors_Detected,Errors_Corrected,Errors_Remaining,Errors_Introduced,Repair_Attempts,Self_Critic,Total_Time,Time_LLM,Time_Validation,LLM_Calls,Validations,Type_Time,Steps_Time,RAG_Time,Config_Time,Batfish_Responded,Batfish_API_Errors,Initial_Config,Configuration,Initial_Errors,Errors_Corrected_List,Final_Errors,Validation_History,Steps_Text,Pred_Type,Model,Reused,Timestamp,LLM_Chars_Out,Errors
+zeroshot_base,0,Configuration Properties,9	Enable interface giga0/0 on Router1	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,17.866813898086548,15.0,2.9,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+~~~","Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 2.883495569229126}]",,,zephyr:latest,False,2026-12-24 18:00:14,57.0,1.0
+zeroshot_base,1,Access-lists,17	Set up Router1 to apply QoS policies based on MAC addresses.	Access-lists,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,10.0,0.0,10.0,0.0,0,False,91.56452703475952,89.7,1.9,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router1
+interface FastEthernet0/0
+ description Connected to SwitchA
+ ip address 192.168.1.1 255.255.255.0
+ access-list 101 permit mac any any
+ access-list 101 deny   any
+interface FastEthernet0/1
+ description Connected to ServerA
+ ip address 192.168.1.10 255.255.255.0
+interface FastEthernet0/2
+ description Connected to PrinterB
+ ip address 192.168.1.20 255.255.255.0
+interface FastEthernet0/3
+ description Connected to WorkstationC
+ ip address 192.168.1.30 255.255.255.0
+interface FastEthernet0/4
+ description Connected to SwitchB
+ ip address 172.16.1.1 255.255.255.0
+interface FastEthernet0/5
+ description Connected to ServerB
+ ip address 172.16.1.10 255.255.255.0
+interface FastEthernet0/6
+ description Connected to PrinterC
+ ip address 172.16.1.20 255.255.255.0
+interface FastEthernet0/7
+ description Connected to WorkstationD
+ ip address 172.16.1.30 255.255.255.0
+~~~","end
+~~~
+Router1
+interface FastEthernet0/0
+ description Connected to SwitchA
+ ip address 192.168.1.1 255.255.255.0
+ access-list 101 permit mac any any
+ access-list 101 deny   any
+interface FastEthernet0/1
+ description Connected to ServerA
+ ip address 192.168.1.10 255.255.255.0
+interface FastEthernet0/2
+ description Connected to PrinterB
+ ip address 192.168.1.20 255.255.255.0
+interface FastEthernet0/3
+ description Connected to WorkstationC
+ ip address 192.168.1.30 255.255.255.0
+interface FastEthernet0/4
+ description Connected to SwitchB
+ ip address 172.16.1.1 255.255.255.0
+interface FastEthernet0/5
+ description Connected to ServerB
+ ip address 172.16.1.10 255.255.255.0
+interface FastEthernet0/6
+ description Connected to PrinterC
+ ip address 172.16.1.20 255.255.255.0
+interface FastEthernet0/7
+ description Connected to WorkstationD
+ ip address 172.16.1.30 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/5 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/6 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/7 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Unknown protocol 'mac'""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/5 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/6 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/7 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Unknown protocol 'mac'""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 10, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.8654780387878418}]",,,zephyr:latest,False,2026-12-24 18:01:46,1073.0,10.0
+zeroshot_base,2,Packet Forwarding,28	Configure Router4 to prioritize video streaming traffic using IP precedence.	Packet Forwarding,True,0.94,0.8,1.0,1.0,1.0,True,0.94,2.0,0.0,2.0,0.0,0,False,20.441566467285156,19.2,1.3,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router4
+interface FastEthernet0/0
+ ip address 192.168.1.4 255.255.255.0
+~~~","end
+~~~
+Router4
+interface FastEthernet0/0
+ ip address 192.168.1.4 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.253758192062378}]",,,zephyr:latest,False,2026-12-24 18:02:07,227.0,2.0
+zeroshot_base,3,Topology Routing Protocol,17	Change the administrative distance of OSPF on Router2 to prioritize routes	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,46.16875743865967,44.4,1.8,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2
+router ospf 1
+network 192.168.1.0 0.0.255 area 0
+~~~","Router
+~~~
+Router2
+router ospf 1
+network 192.168.1.0 0.0.255 area 0
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.7559409141540527}]",,,zephyr:latest,False,2026-12-24 18:02:53,986.0,1.0
+zeroshot_base,4,Routing,30	Configure Router4 to use a different default gateway for specific traffic	Routing,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,6.0,0.0,6.0,0.0,0,False,87.46934485435486,85.5,2.0,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router4
+interface FastEthernet0/0
+ ip address 192.168.1.100/24
+ ip policy route-map SPECIFIC-TRAFFIC
+ ip classless
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/1
+interface FastEthernet0/1
+ ip address 192.168.2.1/24
+ ip policy route-map ALL-TRAFFIC
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/0
+~~~","end
+~~~
+Router4
+interface FastEthernet0/0
+ ip address 192.168.1.100/24
+ ip policy route-map SPECIFIC-TRAFFIC
+ ip classless
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/1
+interface FastEthernet0/1
+ ip address 192.168.2.1/24
+ ip policy route-map ALL-TRAFFIC
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/0
+~~~","[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format"", ""[local] Invalid ip address syntax""]",[],"[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format"", ""[local] Invalid ip address syntax""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 9, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.9596867561340332}]",,,zephyr:latest,False,2026-12-24 18:04:20,1343.0,9.0
+zeroshot_base,5,Tunnel,29	Configure GRE tunnel between Router2 and Router4	Tunnel,True,0.92,0.8,1.0,0.9,1.0,True,0.92,2.0,0.0,2.0,0.0,0,False,36.5186710357666,34.7,1.8,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2
+interface Tunnel1
+ ip unnumbered Loopback0
+ Router4
+~~~","Router
+~~~
+Router2
+interface Tunnel1
+ ip unnumbered Loopback0
+ Router4
+~~~","[""[batfish] Interface Tunnel1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface Tunnel1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.92, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.820284366607666}]",,,zephyr:latest,False,2026-12-24 18:04:57,545.0,2.0
+zeroshot_base,6,Configuration Properties,13	Enable interfaces giga0/2 on Router3 and Router1	Configuration Properties,False,0.815,0.8,1.0,1.0,0.5,False,0.815,2.0,0.0,2.0,0.0,0,False,24.79737663269043,23.8,1.0,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router3:
+Router1:
+~~~","Router
+~~~
+Router3:
+Router1:
+~~~","[""[batfish] Syntax check failed"", ""[coverage] Missing requirement: interface""]",[],"[""[batfish] Syntax check failed"", ""[coverage] Missing requirement: interface""]","[{""overall"": 0.815, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 0.5, ""valid"": false, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 0.9828078746795654}]",,,zephyr:latest,False,2026-12-24 18:05:21,274.0,2.0
+zeroshot_base,7,Access-lists,2	Permit ICMP echo requests from Router3 LAN to Router2 LAN	Access-lists,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,5.0,0.0,5.0,0.0,0,False,95.73664593696594,94.4,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2:
+ip access-list extended ICMP_ALLOW_FROM_R3
+interface FastEthernet0/0
+ ip address 192.168.2.1 255.255.255.0
+interface FastEthernet0/1
+ ip address 192.168.3.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/1
+ Router3:
+ ip access-list extended ICMP_ALLOW_TO_R2
+ ip address 192.168.3.10 255.255.255.0
+ ip address 192.168.4.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/0
+~~~","Router
+~~~
+Router2:
+ip access-list extended ICMP_ALLOW_FROM_R3
+interface FastEthernet0/0
+ ip address 192.168.2.1 255.255.255.0
+interface FastEthernet0/1
+ ip address 192.168.3.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/1
+ Router3:
+ ip access-list extended ICMP_ALLOW_TO_R2
+ ip address 192.168.3.10 255.255.255.0
+ ip address 192.168.4.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 FastEthernet0/0
+~~~","[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 7, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2972266674041748}]",,,zephyr:latest,False,2026-12-24 18:06:57,901.0,7.0
+zeroshot_base,8,Packet Forwarding,27	Implement Class-Based Traffic Management on Router3 for traffic shaping.	Packet Forwarding,True,0.92,0.8,1.0,0.9,1.0,True,0.92,2.0,0.0,2.0,0.0,0,False,21.756059169769287,20.6,1.1,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router3
+interface GigabitEthernet1/0
+~~~","end
+~~~
+Router3
+interface GigabitEthernet1/0
+~~~","[""[batfish] Interface GigabitEthernet1/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface GigabitEthernet1/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.92, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.1349337100982666}]",,,zephyr:latest,False,2026-12-24 18:07:19,225.0,2.0
+zeroshot_base,9,Topology Routing Protocol,25	Change the priority of Router3 in the OSPF network	Topology Routing Protocol,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,9.0,0.0,9.0,0.0,0,False,91.88203120231628,90.6,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router3
+interface GigabitEthernet0/0
+ ip address 192.168.1.3 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 0.0.255.254 area 0
+interface GigabitEthernet0/1
+ ip address 192.168.2.3 255.255.255.0
+ network 192.168.2.0 0.0.255.254 area 0
+interface GigabitEthernet0/2
+ ip address 172.16.1.3 255.255.255.0
+ network 172.16.1.0 0.0.255.254 area 0
+interface GigabitEthernet0/3
+ ip address 10.1.1.3 255.255.255.0
+ network 10.1.1.0 0.0.255.254 area 0
+interface GigabitEthernet0/4
+ ip address 192.168.3.3 255.255.255.0
+ network 192.168.3.0 0.0.255.254 area 0
+interface GigabitEthernet0/5
+ ip address 172.16.2.3 255.255.255.0
+ network 172.16.2.0 0.0.255.254 area 0
+interface GigabitEthernet0/6
+ ip address 10.1.2.3 255.25
+~~~","Router
+~~~
+Router3
+interface GigabitEthernet0/0
+ ip address 192.168.1.3 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 0.0.255.254 area 0
+interface GigabitEthernet0/1
+ ip address 192.168.2.3 255.255.255.0
+ network 192.168.2.0 0.0.255.254 area 0
+interface GigabitEthernet0/2
+ ip address 172.16.1.3 255.255.255.0
+ network 172.16.1.0 0.0.255.254 area 0
+interface GigabitEthernet0/3
+ ip address 10.1.1.3 255.255.255.0
+ network 10.1.1.0 0.0.255.254 area 0
+interface GigabitEthernet0/4
+ ip address 192.168.3.3 255.255.255.0
+ network 192.168.3.0 0.0.255.254 area 0
+interface GigabitEthernet0/5
+ ip address 172.16.2.3 255.255.255.0
+ network 172.16.2.0 0.0.255.254 area 0
+interface GigabitEthernet0/6
+ ip address 10.1.2.3 255.25
+~~~","[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/4 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/5 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/6 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/4 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/5 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/6 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 9, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2678744792938232}]",,,zephyr:latest,False,2026-12-24 18:08:51,808.0,9.0
+zeroshot_base,10,Routing,24	Configure static route on Router2 for network 30.0.0.0/24	Routing,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,3.0,0.0,3.0,0.0,0,False,12.898298501968384,11.5,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2
+ip route 30.0.0.0 255.255.255.0 Serial0/0
+~~~","Router
+~~~
+Router2
+ip route 30.0.0.0 255.255.255.0 Serial0/0
+~~~","[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.38297700881958}]",,,zephyr:latest,False,2026-12-24 18:09:04,57.0,3.0
+zeroshot_base,11,Tunnel,19	Implement IPsec VPN between Router1 and Router4 for secure communication	Tunnel,True,0.9299999999999999,0.8,1.0,0.95,1.0,True,0.93,3.0,0.0,3.0,0.0,0,False,93.71830081939697,92.4,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+crypto ipsec transform-set TS1 esp-aes 256 esp-sha-hmac
+crypto ipsec transform-set TS1 md5
+crypto ipsec profile PROF1
+crypto ipsec security-association lifetime traffic
+crypto ipsec security-association lifetime seconds 3600
+crypto ipsec security-association lifetime kilobytes 4096
+interface FastEthernet0/0.100
+ ip address 172.16.10.1 255.255.255.0
+ crypto map VPNMAP1 10 ipsec-isakmp
+ access-list 100 permit ip any any
+ crypto map VPNMAP1 interface FastEthernet0/0.100
+ Router4
+ ip address 172.16.4.1 255.255.255.0
+~~~","Router
+~~~
+Router1
+crypto ipsec transform-set TS1 esp-aes 256 esp-sha-hmac
+crypto ipsec transform-set TS1 md5
+crypto ipsec profile PROF1
+crypto ipsec security-association lifetime traffic
+crypto ipsec security-association lifetime seconds 3600
+crypto ipsec security-association lifetime kilobytes 4096
+interface FastEthernet0/0.100
+ ip address 172.16.10.1 255.255.255.0
+ crypto map VPNMAP1 10 ipsec-isakmp
+ access-list 100 permit ip any any
+ crypto map VPNMAP1 interface FastEthernet0/0.100
+ Router4
+ ip address 172.16.4.1 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/0.100 has no \""no shutdown\"""", ""[batfish] Interface crypto map VPNMAP1  FastEthernet0/0.100 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0.100 has no \""no shutdown\"""", ""[batfish] Interface crypto map VPNMAP1  FastEthernet0/0.100 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.93, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.300877332687378}]",,,zephyr:latest,False,2026-12-24 18:10:37,1207.0,3.0
+zeroshot_base,12,Configuration Properties,3	Set Router2 LAN interface IP address to 10.0.0.1/24	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,2.0,0.0,2.0,0.0,0,False,96.67223048210144,95.2,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+~~~","Router
+~~~
+Router2
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.429290533065796}]",,,zephyr:latest,False,2026-12-24 18:12:14,634.0,2.0
+zeroshot_base,13,Access-lists,14	Permit HTTPS traffic from LAN to WAN on Router1	Access-lists,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,5.0,0.0,5.0,0.0,0,False,41.66498565673828,40.4,1.2,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router1
+access-list 101 permit tcp any eq 443 host WAN_IP_ADDRESS
+interface GigabitEthernet0/0.100
+ ip address 192.168.1.1/24
+interface GigabitEthernet0/1
+ ip address 172.16.1.1/24
+ ip access-group 101 out interface GigabitEthernet0/0
+~~~","end
+~~~
+Router1
+access-list 101 permit tcp any eq 443 host WAN_IP_ADDRESS
+interface GigabitEthernet0/0.100
+ ip address 192.168.1.1/24
+interface GigabitEthernet0/1
+ ip address 172.16.1.1/24
+ ip access-group 101 out interface GigabitEthernet0/0
+~~~","[""[batfish] Interface GigabitEthernet0/0.100 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax""]",[],"[""[batfish] Interface GigabitEthernet0/0.100 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 6, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.245767593383789}]",,,zephyr:latest,False,2026-12-24 18:12:56,560.0,6.0
+zeroshot_base,14,Packet Forwarding,16	Configure Router4 to implement traffic shaping based on ACLs.	Packet Forwarding,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,3.0,0.0,3.0,0.0,0,False,32.1495578289032,30.9,1.2,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router4
+interface FastEthernet0/0
+ description Connected to Server1
+ ip address 192.168.1.100
+ access-list 101 permit tcp any host 192.168.1.50 eq www
+ access-list 101 deny ip any any
+~~~","end
+~~~
+Router4
+interface FastEthernet0/0
+ description Connected to Server1
+ ip address 192.168.1.100
+ access-list 101 permit tcp any host 192.168.1.50 eq www
+ access-list 101 deny ip any any
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.230713129043579}]",,,zephyr:latest,False,2026-12-24 18:13:28,382.0,3.0
+zeroshot_base,15,Topology Routing Protocol,1	Disable OSPF on Router1	Topology Routing Protocol,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,2.0,0.0,2.0,0.0,0,False,26.6699275970459,25.4,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+router ospf
+~~~","Router
+~~~
+Router1
+router ospf
+~~~","[""[batfish] Syntax check failed"", ""[local] Invalid OSPF syntax""]",[],"[""[batfish] Syntax check failed"", ""[local] Invalid OSPF syntax""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2687959671020508}]",,,zephyr:latest,False,2026-12-24 18:13:55,387.0,2.0
+zeroshot_base,16,Routing,26	Configure static route on Router4 for network 20.0.0.0/24	Routing,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,14.597502708435059,13.2,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router4
+ip route 20.0.0.0 255.255.255.0 192.168.1.1
+~~~","Router
+~~~
+Router4
+ip route 20.0.0.0 255.255.255.0 192.168.1.1
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.435004472732544}]",,,zephyr:latest,False,2026-12-24 18:14:09,59.0,1.0
+zeroshot_base,17,Tunnel,30	Configure IPSec tunnel between Router1 and Router3	Tunnel,False,0.815,0.8,1.0,1.0,0.5,False,0.815,2.0,0.0,2.0,0.0,0,False,65.80679416656494,64.4,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1:
+Router3:
+~~~","Router
+~~~
+Router1:
+Router3:
+~~~","[""[batfish] Syntax check failed"", ""[coverage] Missing requirement: ip_address""]",[],"[""[batfish] Syntax check failed"", ""[coverage] Missing requirement: ip_address""]","[{""overall"": 0.815, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 0.5, ""valid"": false, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.358325481414795}]",,,zephyr:latest,False,2026-12-24 18:15:15,1071.0,2.0
+zeroshot_base,18,Configuration Properties,1	Configure Router1 LAN interface with IP address 192.168.1.1/24	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,2.0,0.0,2.0,0.0,0,False,34.349393129348755,33.0,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+~~~","Router
+~~~
+Router1
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.31019926071167}]",,,zephyr:latest,False,2026-12-24 18:15:49,430.0,2.0
+zeroshot_base,19,Access-lists,26	Permit SSH traffic from Management Network to all routers	Access-lists,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,3.0,0.0,3.0,0.0,0,False,58.2175567150116,56.9,1.3,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+RouterName
+access-list 100 permit tcp any any eq 22
+network-object host Y.Y.Y.Y
+network-object host Z.Z.Z.Z
+interface FastEthernet0/0
+ ip address X.X.X.X 255.255.255.0
+ description Connected to Management Network Switch
+~~~","end
+~~~
+RouterName
+access-list 100 permit tcp any any eq 22
+network-object host Y.Y.Y.Y
+network-object host Z.Z.Z.Z
+interface FastEthernet0/0
+ ip address X.X.X.X 255.255.255.0
+ description Connected to Management Network Switch
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.280221939086914}]",,,zephyr:latest,False,2026-12-24 18:16:48,773.0,3.0
+zeroshot_base,20,Packet Forwarding,13	Implement Dynamic NAT on Router3 for LAN to WAN communication	Packet Forwarding,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,8.0,0.0,8.0,0.0,0,False,46.65628361701965,45.2,1.5,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router3
+interface FastEthernet0/0
+ description LAN interface
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0/0
+ description WAN interface
+ ip address negotiated
+ ip nat source list 1 interface Serial0/0/0 overload
+ access-list 1 permit 192.168.1.0 any any
+~~~","Router
+~~~
+Router3
+interface FastEthernet0/0
+ description LAN interface
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0/0
+ description WAN interface
+ ip address negotiated
+ ip nat source list 1 interface Serial0/0/0 overload
+ access-list 1 permit 192.168.1.0 any any
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0/0 has no \""no shutdown\"""", ""[batfish] Interface description LAN has no \""no shutdown\"""", ""[batfish] Interface description WAN has no \""no shutdown\"""", ""[batfish] Interface ip nat source list 1  Serial0/0/0 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax"", ""[local] Unknown protocol '192.168.1.0'""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0/0 has no \""no shutdown\"""", ""[batfish] Interface description LAN has no \""no shutdown\"""", ""[batfish] Interface description WAN has no \""no shutdown\"""", ""[batfish] Interface ip nat source list 1  Serial0/0/0 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax"", ""[local] Unknown protocol '192.168.1.0'""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 8, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4547431468963623}]",,,zephyr:latest,False,2026-12-24 18:17:34,563.0,8.0
+zeroshot_base,21,Topology Routing Protocol,27	Implement BGP routing protocol on Router1 for external connectivity	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,2.0,0.0,2.0,0.0,0,False,60.123111724853516,58.8,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ router bgp 65001
+ network 192.168.1.0 mask 255.255.255.0
+ neighbor 192.168.2.1 remote-as 65002
+~~~","Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ router bgp 65001
+ network 192.168.1.0 mask 255.255.255.0
+ neighbor 192.168.2.1 remote-as 65002
+~~~","[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3211705684661865}]",,,zephyr:latest,False,2026-12-24 18:18:34,826.0,2.0
+zeroshot_base,22,Routing,25	Configure static route on Router3 for network 40.0.0.0/24	Routing,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,24.221372842788696,22.9,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router3
+ip route 40.0.0.0 255.255.255.0 192.168.1.1
+~~~","Router
+~~~
+Router3
+ip route 40.0.0.0 255.255.255.0 192.168.1.1
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3056972026824951}]",,,zephyr:latest,False,2026-12-24 18:18:59,282.0,1.0
+zeroshot_base,23,Configuration Properties,1	Configure IP addresses on Router1 interfaces	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,4.0,0.0,4.0,0.0,0,False,49.36518883705139,46.5,2.9,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router1
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.254
+interface Serial0/1
+ ip address 192.168.2.1 255.255.255.0
+~~~","end
+~~~
+Router1
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.254
+interface Serial0/1
+ ip address 192.168.2.1 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 4, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 2.8502702713012695}]",,,zephyr:latest,False,2026-12-24 18:19:48,409.0,4.0
+zeroshot_base,24,Access-lists,6	Deny FTP traffic from Router1 to external networks	Access-lists,True,0.94,0.8,1.0,1.0,1.0,True,0.94,7.0,0.0,7.0,0.0,0,False,58.03109359741211,56.7,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+access-list 101 deny tcp any host 192.168.1.0 0.0.0.255 eq 21
+access-list 101 deny tcp any host 172.16.1.0 0.0.0.255 eq 21
+access-list 101 deny tcp any host 10.1.1.0 0.0.0.255 eq 21
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 172.16.1.1 255.255.255.0
+interface GigabitEthernet0/2
+ ip address 10.1.1.1 255.255.255.0
+ ip access-group 101 out interface GigabitEthernet0/0
+ ip access-group 101 out interface GigabitEthernet0/1
+ ip access-group 101 out interface GigabitEthernet0/2
+~~~","Router
+~~~
+Router1
+access-list 101 deny tcp any host 192.168.1.0 0.0.0.255 eq 21
+access-list 101 deny tcp any host 172.16.1.0 0.0.0.255 eq 21
+access-list 101 deny tcp any host 10.1.1.0 0.0.0.255 eq 21
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 172.16.1.1 255.255.255.0
+interface GigabitEthernet0/2
+ ip address 10.1.1.1 255.255.255.0
+ ip access-group 101 out interface GigabitEthernet0/0
+ ip access-group 101 out interface GigabitEthernet0/1
+ ip access-group 101 out interface GigabitEthernet0/2
+~~~","[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface ip access-group 101 out  GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 7, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3065733909606934}]",,,zephyr:latest,False,2026-12-24 18:20:46,562.0,7.0
+rag_base,0,Configuration Properties,9	Enable interface giga0/0 on Router1	Configuration Properties,False,0.8210000000000001,0.5,1.0,0.855,1.0,False,0.821,3.0,0.0,3.0,0.0,0,False,18.119066953659058,16.8,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/0
+ access-list NAT-ACL extended permit tcp any any
+~~~","Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/0
+ access-list NAT-ACL extended permit tcp any any
+~~~","[""[batfish] Interface ip nat inside source list NAT-ACL  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]",[],"[""[batfish] Interface ip nat inside source list NAT-ACL  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]","[{""overall"": 0.821, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.855, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2675387859344482}]",,,zephyr:latest,False,2026-12-24 18:21:22,187.0,3.0
+rag_base,1,Access-lists,17	Set up Router1 to apply QoS policies based on MAC addresses.	Access-lists,False,0.8305,0.5,1.0,0.9025,1.0,False,0.8305,8.0,0.0,8.0,0.0,0,False,104.04847455024719,102.6,1.4,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router1
+access-list 101 permit mac-address any any
+access-list 102 permit mac-address any any
+interface FastEthernet0/1
+interface FastEthernet0/2
+interface FastEthernet0/3
+ ip dhcp snooping trust
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+interface GigabitEthernet0/2
+ ip address 192.168.3.1 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 area 0
+ network 192.168.2.0 area 0
+ network 192.168.3.0 area 0
+~~~","end
+~~~
+Router1
+access-list 101 permit mac-address any any
+access-list 102 permit mac-address any any
+interface FastEthernet0/1
+interface FastEthernet0/2
+interface FastEthernet0/3
+ ip dhcp snooping trust
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+interface GigabitEthernet0/2
+ ip address 192.168.3.1 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 area 0
+ network 192.168.2.0 area 0
+ network 192.168.3.0 area 0
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Unknown protocol 'mac-address'""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/2 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Unknown protocol 'mac-address'""]","[{""overall"": 0.8305, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9025, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 9, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4305856227874756}]",,,zephyr:latest,False,2026-12-24 18:23:06,1004.0,9.0
+rag_base,2,Packet Forwarding,28	Configure Router4 to prioritize video streaming traffic using IP precedence.	Packet Forwarding,True,0.92,0.8,1.0,0.9,1.0,True,0.92,5.0,0.0,5.0,0.0,0,False,37.73552703857422,36.3,1.4,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router4
+interface FastEthernet0/1
+ ip precedence 5
+interface FastEthernet0/2
+ ip precedence 3
+interface FastEthernet0/3
+ ip precedence 2
+interface FastEthernet0/4
+ ip precedence 1
+~~~","end
+~~~
+Router4
+interface FastEthernet0/1
+ ip precedence 5
+interface FastEthernet0/2
+ ip precedence 3
+interface FastEthernet0/3
+ ip precedence 2
+interface FastEthernet0/4
+ ip precedence 1
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.92, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4102177619934082}]",,,zephyr:latest,False,2026-12-24 18:23:44,398.0,5.0
+rag_base,3,Topology Routing Protocol,17	Change the administrative distance of OSPF on Router2 to prioritize routes	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,3.0,0.0,3.0,0.0,0,False,101.37155652046204,100.0,1.3,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router2
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 20
+interface GigabitEthernet0/1
+ ip ospf network point-to-point
+ no shutdown
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.0
+~~~","end
+~~~
+Router2
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 20
+interface GigabitEthernet0/1
+ ip ospf network point-to-point
+ no shutdown
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.0
+~~~","[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.345780611038208}]",,,zephyr:latest,False,2026-12-24 18:25:25,1582.0,3.0
+rag_base,4,Routing,30	Configure Router4 to use a different default gateway for specific traffic	Routing,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,6.0,0.0,6.0,0.0,0,False,91.63788485527039,90.3,1.3,1.0,1.0,,,,,1.0,0.0,"log-neighbor-changes
+~~~
+Router4
+interface GigabitEthernet0/0
+ ip address 192.168.1.100/24
+interface GigabitEthernet0/1
+ ip address 172.16.1.100/24
+ ip route 10.1.0.0 255.255.0.0 192.168.1.254
+ ip route 172.16.1.0 255.255.255.0 172.16.1.254
+ router bgp 1
+ network 192.168.1.0 mask 255.255.255.0
+ neighbor 192.168.1.254 remote-as 1
+ ip address 192.168.1.100 255.255.255.0
+interface GigabetEthernet0/1
+ ip address 172.16.1.100 255.255.255.0
+~~~","log-neighbor-changes
+~~~
+Router4
+interface GigabitEthernet0/0
+ ip address 192.168.1.100/24
+interface GigabitEthernet0/1
+ ip address 172.16.1.100/24
+ ip route 10.1.0.0 255.255.0.0 192.168.1.254
+ ip route 172.16.1.0 255.255.255.0 172.16.1.254
+ router bgp 1
+ network 192.168.1.0 mask 255.255.255.0
+ neighbor 192.168.1.254 remote-as 1
+ ip address 192.168.1.100 255.255.255.0
+interface GigabetEthernet0/1
+ ip address 172.16.1.100 255.255.255.0
+~~~","[""[batfish] Interface GigabetEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'GigabetEthernet'"", ""[local] Invalid ip address syntax""]",[],"[""[batfish] Interface GigabetEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'GigabetEthernet'"", ""[local] Invalid ip address syntax""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 7, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3063206672668457}]",,,zephyr:latest,False,2026-12-24 18:26:57,700.0,7.0
+rag_base,5,Tunnel,29	Configure GRE tunnel between Router2 and Router4	Tunnel,True,0.92,0.8,1.0,0.9,1.0,True,0.92,2.0,0.0,2.0,0.0,0,False,97.83837461471558,95.9,1.9,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+Router2:
+crypto ipsec transform-set GRE_TRANSFORM set-transform aes 256
+interface Tunnel0
+ crypto ipsec profile GRE_PROFILE
+ crypto ipsec security-association lifetime traffic
+ crypto ipsec security-association lifetime seconds 28800
+ crypto ipsec security-association lifetime kilobytes 4194304
+ crypto ipsec clientless
+ crypto ipsec esp transform-set GRE_TRANSFORM
+ crypto ipsec clientless session-name Router4
+ Router4:
+ crypto ipsec clientless session-name Router2
+~~~","end
+~~~
+Router2:
+crypto ipsec transform-set GRE_TRANSFORM set-transform aes 256
+interface Tunnel0
+ crypto ipsec profile GRE_PROFILE
+ crypto ipsec security-association lifetime traffic
+ crypto ipsec security-association lifetime seconds 28800
+ crypto ipsec security-association lifetime kilobytes 4194304
+ crypto ipsec clientless
+ crypto ipsec esp transform-set GRE_TRANSFORM
+ crypto ipsec clientless session-name Router4
+ Router4:
+ crypto ipsec clientless session-name Router2
+~~~","[""[batfish] Interface Tunnel0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface Tunnel0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.92, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.9043614864349365}]",,,zephyr:latest,False,2026-12-24 18:28:34,1558.0,2.0
+rag_base,6,Configuration Properties,13	Enable interfaces giga0/2 on Router3 and Router1	Configuration Properties,False,0.8300000000000001,0.5,1.0,0.9,1.0,False,0.83,4.0,0.0,4.0,0.0,0,False,100.90220403671265,99.6,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router3 and Router1:
+interface GigabitEthernet0/2
+ no shutdown
+interface Range GigabitEthernet0/0 - 3
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/0
+ Router1
+~~~","Router
+~~~
+Router3 and Router1:
+interface GigabitEthernet0/2
+ no shutdown
+interface Range GigabitEthernet0/0 - 3
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/0
+ Router1
+~~~","[""[batfish] Interface Range GigabitEthernet0/0 - 3 has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT-ACL  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'Range'""]",[],"[""[batfish] Interface Range GigabitEthernet0/0 - 3 has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT-ACL  GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'Range'""]","[{""overall"": 0.83, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 4, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2568778991699219}]",,,zephyr:latest,False,2026-12-24 18:30:15,1325.0,4.0
+rag_base,7,Access-lists,2	Permit ICMP echo requests from Router3 LAN to Router2 LAN	Access-lists,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,3.0,0.0,3.0,0.0,0,False,64.05802488327026,62.6,1.5,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2:
+ip access-list extended deny-icmp
+access-list 1 in
+interface FastEthernet0/0
+ ip address 192.168.2.1 255.255.255.0
+ ip access-group deny-icmp
+ Router3:
+ ip access-list extended ACLUDPLOG
+ logging trap any line 1
+ ip address 192.168.3.1 255.255.255.0
+ ip access-group ACLUDPLOG
+~~~","Router
+~~~
+Router2:
+ip access-list extended deny-icmp
+access-list 1 in
+interface FastEthernet0/0
+ ip address 192.168.2.1 255.255.255.0
+ ip access-group deny-icmp
+ Router3:
+ ip access-list extended ACLUDPLOG
+ logging trap any line 1
+ ip address 192.168.3.1 255.255.255.0
+ ip access-group ACLUDPLOG
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4652769565582275}]",,,zephyr:latest,False,2026-12-24 18:31:19,849.0,3.0
+rag_base,8,Packet Forwarding,27	Implement Class-Based Traffic Management on Router3 for traffic shaping.	Packet Forwarding,True,0.9299999999999999,0.8,1.0,0.95,1.0,True,0.93,2.0,0.0,2.0,0.0,0,False,59.96738839149475,58.6,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router3
+interface GigabitEthernet0/0
+ ip address 192.168.3.1 255.255.255.0
+ access-list 101 deny tcp any host 192.168.4.100 eq www
+ access-list 101 permit ip any any
+~~~","Router
+~~~
+Router3
+interface GigabitEthernet0/0
+ ip address 192.168.3.1 255.255.255.0
+ access-list 101 deny tcp any host 192.168.4.100 eq www
+ access-list 101 permit ip any any
+~~~","[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.93, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.332831621170044}]",,,zephyr:latest,False,2026-12-24 18:32:19,656.0,2.0
+rag_base,9,Topology Routing Protocol,25	Change the priority of Router3 in the OSPF network	Topology Routing Protocol,False,0.795,0.8,1.0,0.9,0.5,False,0.795,3.0,0.0,3.0,0.0,0,False,37.6571524143219,36.4,1.2,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router3
+interface FastEthernet0/3
+~~~","Router
+~~~
+Router3
+interface FastEthernet0/3
+~~~","[""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: ip_address""]",[],"[""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: ip_address""]","[{""overall"": 0.795, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 0.5, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2441933155059814}]",,,zephyr:latest,False,2026-12-24 18:32:57,567.0,3.0
+rag_base,10,Routing,24	Configure static route on Router2 for network 30.0.0.0/24	Routing,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,2.0,0.0,2.0,0.0,0,False,71.80013966560364,70.5,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2
+ip route 30.0.0.0 255.255.255.0 Router1
+ip route CIDR_NETWORK CIDR_MASK IP_ADDRESS
+ip route 30.0.0.0 255.255.255.0 10.1.0.1
+~~~","Router
+~~~
+Router2
+ip route 30.0.0.0 255.255.255.0 Router1
+ip route CIDR_NETWORK CIDR_MASK IP_ADDRESS
+ip route 30.0.0.0 255.255.255.0 10.1.0.1
+~~~","[""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.328303575515747}]",,,zephyr:latest,False,2026-12-24 18:34:09,749.0,3.0
+rag_base,11,Tunnel,19	Implement IPsec VPN between Router1 and Router4 for secure communication	Tunnel,False,0.8300000000000001,0.5,1.0,0.9,1.0,False,0.83,3.0,0.0,3.0,0.0,0,False,84.93957543373108,83.0,1.9,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1:
+crypto isakmp policy 1
+crypto ipsec transform-set TRANSFORM esp-3des esp-sha-hmac
+crypto map MAP1 10 match address VPN_GROUP
+interface Tunnel1
+ ip unnumbered Loopback0
+ Router4:
+ access-list VPN_GROUP permit ip 192.168.1.0 0.0.255 192.168.4.0 0.0.255
+ access-list VPN_GROUP permit ip 192.168.4.0 0.0.255 192.168.1.0 0.0.255
+~~~","Router
+~~~
+Router1:
+crypto isakmp policy 1
+crypto ipsec transform-set TRANSFORM esp-3des esp-sha-hmac
+crypto map MAP1 10 match address VPN_GROUP
+interface Tunnel1
+ ip unnumbered Loopback0
+ Router4:
+ access-list VPN_GROUP permit ip 192.168.1.0 0.0.255 192.168.4.0 0.0.255
+ access-list VPN_GROUP permit ip 192.168.4.0 0.0.255 192.168.1.0 0.0.255
+~~~","[""[batfish] Interface Tunnel1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]",[],"[""[batfish] Interface Tunnel1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]","[{""overall"": 0.83, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 4, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.9105596542358398}]",,,zephyr:latest,False,2026-12-24 18:35:34,1025.0,4.0
+rag_base,12,Configuration Properties,3	Set Router2 LAN interface IP address to 10.0.0.1/24	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,2.0,0.0,2.0,0.0,0,False,80.05557918548584,78.6,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router2
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+~~~","Router
+~~~
+Router2
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3928253650665283}]",,,zephyr:latest,False,2026-12-24 18:36:54,1358.0,2.0
+rag_base,13,Access-lists,14	Permit HTTPS traffic from LAN to WAN on Router1	Access-lists,False,0.8566666666666666,0.8,1.0,1.0,0.6666666666666666,False,0.8567,4.0,0.0,4.0,0.0,0,False,59.10042643547058,57.5,1.5,1.0,1.0,,,,,1.0,0.0,"end
+~~~
+ip access-list extended DENY_HTTPS
+access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ ip access-group 10 in
+ ip access-list extended ALLOW_HTTPS
+interface FastEthernet0/0
+ ip address 172.16.1.1 255.255.255.0
+ ip access-group ALLOW_HTTPS in
+~~~","end
+~~~
+ip access-list extended DENY_HTTPS
+access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ ip access-group 10 in
+ ip access-list extended ALLOW_HTTPS
+interface FastEthernet0/0
+ ip address 172.16.1.1 255.255.255.0
+ ip access-group ALLOW_HTTPS in
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]","[{""overall"": 0.8567, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 0.6667, ""valid"": false, ""n_errors"": 4, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.5455083847045898}]",,,zephyr:latest,False,2026-12-24 18:37:53,698.0,4.0
+rag_base,14,Packet Forwarding,16	Configure Router4 to implement traffic shaping based on ACLs.	Packet Forwarding,False,0.8305,0.5,1.0,0.9025,1.0,False,0.8305,4.0,0.0,4.0,0.0,0,False,98.54697179794312,97.2,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router4:
+interface FastEthernet0/0
+ description WAN connection to ISP
+ ip address 192.168.1.10 255.255.255.0
+interface FastEthernet0/1
+ description LAN connection to internal network
+ ip address 192.168.2.10 255.255.255.0
+ access-list 1 permit tcp any any eq www
+ access-list 2 deny tcp any any eq 21
+ access-list 3 permit udp any any range 5000 6000
+ ip address 192.16
+~~~","Router
+~~~
+Router4:
+interface FastEthernet0/0
+ description WAN connection to ISP
+ ip address 192.168.1.10 255.255.255.0
+interface FastEthernet0/1
+ description LAN connection to internal network
+ ip address 192.168.2.10 255.255.255.0
+ access-list 1 permit tcp any any eq www
+ access-list 2 deny tcp any any eq 21
+ access-list 3 permit udp any any range 5000 6000
+ ip address 192.16
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip address syntax""]","[{""overall"": 0.8305, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9025, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 4, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.363283395767212}]",,,zephyr:latest,False,2026-12-24 18:39:31,1513.0,4.0
+rag_base,15,Topology Routing Protocol,1	Disable OSPF on Router1	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,57.850345849990845,56.5,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+~~~","Router
+~~~
+Router1
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2894880771636963}]",,,zephyr:latest,False,2026-12-24 18:40:29,1017.0,1.0
+rag_base,16,Routing,26	Configure static route on Router4 for network 20.0.0.0/24	Routing,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,61.11490082740784,59.8,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router4
+ip route 20.0.0.0 255.255.255.0 192.168.1.1
+~~~","Router
+~~~
+Router4
+ip route 20.0.0.0 255.255.255.0 192.168.1.1
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3169045448303223}]",,,zephyr:latest,False,2026-12-24 18:41:30,816.0,1.0
+rag_base,17,Tunnel,30	Configure IPSec tunnel between Router1 and Router3	Tunnel,True,0.92,0.8,1.0,0.9,1.0,True,0.92,2.0,0.0,2.0,0.0,0,False,51.704806327819824,50.3,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1:
+crypto isakmp policy 1
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+Router3 configuration may vary based on the specifics of the network, but here's an example:
+Router3:
+crypto ipsec transform-set ESP_TRANSFORM esp-aes esp-sha-hmac
+crypto map mymap 10 match address mygroup
+interface Tunnel0
+~~~","Router
+~~~
+Router1:
+crypto isakmp policy 1
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+Router3 configuration may vary based on the specifics of the network, but here's an example:
+Router3:
+crypto ipsec transform-set ESP_TRANSFORM esp-aes esp-sha-hmac
+crypto map mymap 10 match address mygroup
+interface Tunnel0
+~~~","[""[batfish] Interface Tunnel0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface Tunnel0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.92, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.412451982498169}]",,,zephyr:latest,False,2026-12-24 18:42:22,785.0,2.0
+rag_base,18,Configuration Properties,1	Configure Router1 LAN interface with IP address 192.168.1.1/24	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,2.0,0.0,2.0,0.0,0,False,62.978421211242676,61.6,1.4,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ ip access-group 10 in
+ access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+ ip route 0.0.0.0 0.0.0.0 192.168.1.254
+ ip route 10.1.0.0 255.255.0.0 192.168.1.254
+~~~","Router
+~~~
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ ip access-group 10 in
+ access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+ ip route 0.0.0.0 0.0.0.0 192.168.1.254
+ ip route 10.1.0.0 255.255.0.0 192.168.1.254
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3826062679290771}]",,,zephyr:latest,False,2026-12-24 18:43:25,462.0,2.0
+rag_base,19,Access-lists,26	Permit SSH traffic from Management Network to all routers	Access-lists,False,0.8300000000000001,0.5,1.0,0.9,1.0,False,0.83,3.0,0.0,3.0,0.0,0,False,99.65142941474915,98.2,1.4,1.0,1.0,,,,,1.0,0.0,"DeviceName4
+~~~
+Router1
+interface FastEthernet0/1
+ ip access-group ACLSSH out
+ access-list ACLSSH extend permitted host 192.168.1.0 255.255.255.0
+ access-list SSHTraffic extend permitted host 192.168.1.0 255.255.255.0
+ logging trap ssh any
+ access-list ACLSSH extend permitted host 192.168.1.0 255.255.
+~~~","DeviceName4
+~~~
+Router1
+interface FastEthernet0/1
+ ip access-group ACLSSH out
+ access-list ACLSSH extend permitted host 192.168.1.0 255.255.255.0
+ access-list SSHTraffic extend permitted host 192.168.1.0 255.255.255.0
+ logging trap ssh any
+ access-list ACLSSH extend permitted host 192.168.1.0 255.255.
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax""]","[{""overall"": 0.83, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4260022640228271}]",,,zephyr:latest,False,2026-12-24 18:45:05,1078.0,5.0
+rag_base,20,Packet Forwarding,13	Implement Dynamic NAT on Router3 for LAN to WAN communication	Packet Forwarding,False,0.69,0.8,1.0,1.0,0.0,False,0.69,2.0,0.0,2.0,0.0,0,False,98.15252161026001,96.9,1.2,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+interface FastEthernet0/0
+ no shutdown
+ ip nat outside
+ ip address 192.168.1.1 255.255.255.0
+interface Vlan20
+~~~","Router
+~~~
+interface FastEthernet0/0
+ no shutdown
+ ip nat outside
+ ip address 192.168.1.1 255.255.255.0
+interface Vlan20
+~~~","[""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]",[],"[""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]","[{""overall"": 0.69, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 0.0, ""valid"": false, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2482202053070068}]",,,zephyr:latest,False,2026-12-24 18:46:43,1255.0,2.0
+rag_base,21,Topology Routing Protocol,27	Implement BGP routing protocol on Router1 for external connectivity	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,31.167187690734863,29.9,1.2,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+router bgp 65001
+neighbor 203.0.113.1 remote-as 65002
+network 0.0.0.0 0.0.0.0
+neighbor 192.168.1.1 remote-as 65002
+network 0.0.0.0 mask 0.0.0.0
+~~~","Router
+~~~
+Router1
+router bgp 65001
+neighbor 203.0.113.1 remote-as 65002
+network 0.0.0.0 0.0.0.0
+neighbor 192.168.1.1 remote-as 65002
+network 0.0.0.0 mask 0.0.0.0
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2339189052581787}]",,,zephyr:latest,False,2026-12-24 18:47:14,163.0,1.0
+rag_base,22,Routing,25	Configure static route on Router3 for network 40.0.0.0/24	Routing,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,3.0,0.0,3.0,0.0,0,False,76.7567732334137,75.2,1.5,1.0,1.0,,,,,1.0,0.0,"command2
+~~~
+Router3
+ip route 40.0.0.0 255.255.255.0 Null0
+interface GigabitEthernet0/0
+ ip address 192.168.3.1 255.255.255.0
+~~~","command2
+~~~
+Router3
+ip route 40.0.0.0 255.255.255.0 Null0
+interface GigabitEthernet0/0
+ ip address 192.168.3.1 255.255.255.0
+~~~","[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4931013584136963}]",,,zephyr:latest,False,2026-12-24 18:48:31,1254.0,3.0
+rag_base,23,Configuration Properties,1	Configure IP addresses on Router1 interfaces	Configuration Properties,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,5.0,0.0,5.0,0.0,0,False,104.33431816101074,102.5,1.8,1.0,1.0,,,,,1.0,0.0,"exit-address-family
+~~~
+Router1
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.254
+ router bgp 1
+ network 192.168.1.0 mask 255.255.255.0
+ network 172.16.1.0 mask 255.255.255.254
+ neighbor 192.168.2.254 remote-as 1
+ ip route 192.168.1.0 255.255.255.0 Serial0/0
+ ip route 172.16.1.0 255.255.255.254 FastEthernet0/0
+~~~","exit-address-family
+~~~
+Router1
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.254
+ router bgp 1
+ network 192.168.1.0 mask 255.255.255.0
+ network 172.16.1.0 mask 255.255.255.254
+ neighbor 192.168.2.254 remote-as 1
+ ip route 192.168.1.0 255.255.255.0 Serial0/0
+ ip route 172.16.1.0 255.255.255.254 FastEthernet0/0
+~~~","[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] CIDR notation not supported in ip route"", ""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 7, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.795931100845337}]",,,zephyr:latest,False,2026-12-24 18:50:15,823.0,7.0
+rag_base,24,Access-lists,6	Deny FTP traffic from Router1 to external networks	Access-lists,False,0.8300000000000001,0.5,1.0,0.9,1.0,False,0.83,3.0,0.0,3.0,0.0,0,False,35.02849745750427,33.7,1.3,1.0,1.0,,,,,1.0,0.0,"Router
+~~~
+Router1
+access-list 10 deny ftp any external-networks
+interface FastEthernet0/1
+ ip access-group 10 in
+ ip access-list extended DenyFromAny
+ ip access-list extended PermitFromAny
+~~~","Router
+~~~
+Router1
+access-list 10 deny ftp any external-networks
+interface FastEthernet0/1
+ ip access-group 10 in
+ ip access-list extended DenyFromAny
+ ip access-list extended PermitFromAny
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Unknown protocol 'ftp'""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Unknown protocol 'ftp'""]","[{""overall"": 0.83, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3326561450958252}]",,,zephyr:latest,False,2026-12-24 18:50:50,463.0,3.0
+vanguard_base,0,Configuration Properties,9	Enable interface giga0/0 on Router1	Configuration Properties,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,5.0,0.0,5.0,0.0,0,False,187.317626953125,185.7,1.6,3.0,1.0,12.426573991775513,37.871923208236694,0.023137807846069336,135.3924219608307,1.0,0.0,"R1
+~~~
+interface GigabitEthernet0/0
+ no shutdown
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/0 overload
+ access-list NAT-ACL extended permit tcp any any
+ ip forward-protocol nd
+ ip http server
+ ip http secure-server
+ ip http authentication local
+ ip http access-class 100
+ ip virtual routers 1 2
+interface Dialer1
+ ip address negotiated
+interface Loopback0
+ ip address 192.168.1.1 255.255.255.254
+interface Vlan1
+ ip address 192.168.1.1 255.255.255.0
+interface Vlan10
+ ip address 172.16.10.1 255.255.255.0
+ ip access-list extended ACL_IN
+ ip access-list extended ACL_OUT
+ ip access-list extended NAT-ACL
+~~~","R1
+~~~
+interface GigabitEthernet0/0
+ no shutdown
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/0 overload
+ access-list NAT-ACL extended permit tcp any any
+ ip forward-protocol nd
+ ip http server
+ ip http secure-server
+ ip http authentication local
+ ip http access-class 100
+ ip virtual routers 1 2
+interface Dialer1
+ ip address negotiated
+interface Loopback0
+ ip address 192.168.1.1 255.255.255.254
+interface Vlan1
+ ip address 192.168.1.1 255.255.255.0
+interface Vlan10
+ ip address 172.16.10.1 255.255.255.0
+ ip access-list extended ACL_IN
+ ip access-list extended ACL_OUT
+ ip access-list extended NAT-ACL
+~~~","[""[batfish] Interface Dialer1 has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT-ACL  GigabitEthernet0/0 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax"", ""[local] Invalid ip address syntax""]",[],"[""[batfish] Interface Dialer1 has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT-ACL  GigabitEthernet0/0 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax"", ""[local] Invalid ip address syntax""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.602785348892212}]","1. Connect to the console or network (Telnet, SSH) of Router1.
+2. Enter privileged EXEC mode by typing ""enable"" and pressing Enter.
+3. Type ""configure terminal"" and press Enter to enter Global Configuration mode.
+4. Navigate to the interface configuration mode for GigabitEthernet0/0 by typing ""interface giga0/0"" and pressing Enter.
+5. Enable the interface by typing ""no shutdown"" and pressing Enter.
+6. Exit interface configuration mode by typing ""exit"" and pressing Enter twice (to exit Global Configuration mode).
+7. Save the changes by typing ""write memory"" or ""copy running-config startup-config"" and pressing Enter.
+8. Exit privileged EXEC mode by typing ""exit"" and pressing Enter.",CP,zephyr:latest,False,2026-12-24 18:54:10,1986.0,5.0
+vanguard_base,1,Access-lists,17	Set up Router1 to apply QoS policies based on MAC addresses.	Access-lists,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.7675,5.0,1.0,7.0,3.0,1,True,404.0304021835327,399.9,4.2,5.0,3.0,32.33024597167969,37.295488119125366,0.014731884002685547,84.99094319343567,3.0,0.0,"R1
+~~~
+interface FastEthernet0/1
+ no shutdown
+ access-list mac-list-1 permit 00:11:22:33:44:55
+ ip dhcp snooping trust
+interface FastEthernet0/2
+ access-list mac-list-2 permit 00:22:33:44:55:66
+interface FastEthernet0/3
+ access-list mac-list-3 permit 00:33:44:55:66:77
+~~~","R1
+~~~
+interface FastEthernet0/1
+ no shutdown
+ access-list mac-list-1 permit 00:11:22:33:44:55
+ ip dhcp snooping trust
+interface FastEthernet0/2
+ access-list mac-list-2 permit 00:22:33:44:55:66
+interface FastEthernet0/3
+ access-list mac-list-3 permit 00:33:44:55:66:77
+ access-list mac-list-1 permit 00-11-22-33-44-55
+ access-list mac-list-2 permit 00-22-33-44-55-66
+ access-list mac-list-3 permit 00-33-44-55-66-77
+ ip route 0.0.0.0 0.0.0.0 Router2
+interface Serial0/0
+ ip address 192.168.1.1 255.255.255.0
+interface FastEthernet0/4
+ ip address 192.168.2.1 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 0.0.255 area 0
+ network 192.168.2.0 0.0.255 area 0
+ access-list qos-list-1 permit mac 00:11:22:33:44:55
+ access-list qos-list-2 permit mac 00:22:33:44:55:66
+ access-list qos-list-3 permit mac 00:33:44:55:66:77
+~~~","[""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing"", ""[local] Invalid ACL syntax""]","[""[coverage] Missing requirement: routing""]","[""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax"", ""[local] Invalid IP address format""]","[{""overall"": 0.7675, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 0.75, ""valid"": false, ""n_errors"": 7, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3904175758361816}, {""overall"": 0.7675, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 0.75, ""valid"": false, ""n_errors"": 10, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4696719646453857}, {""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 15, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2967114448547363}]","1. Log in to the router's console or web interface.
+2. Navigate to the QoS configuration menu.
+3. Create a new access list (numbered list) for specifying MAC addresses.
+4. Add the desired MAC addresses to the access list, using the ""access-list"" command followed by the list number and specific MAC addresses in hexadecimal format.
+5. Apply the newly created access list to the appropriate QoS policy, such as a queue or policer, using the ""class-map"" and ""policy-map"" commands.
+6. Verify that the QoS policies are being applied correctly by checking the router's statistics and monitoring network traffic with tools like Wireshark.
+7. Save the configuration changes and exit the router's console or web interface.",ACL,zephyr:latest,False,2026-12-24 19:00:54,3952.0,15.0
+vanguard_base,2,Packet Forwarding,28	Configure Router4 to prioritize video streaming traffic using IP precedence.	Packet Forwarding,False,0.865,1.0,1.0,0.95,0.5,False,0.865,5.0,0.0,5.0,0.0,0,False,172.30419826507568,170.9,1.4,3.0,1.0,33.3865385055542,43.30391573905945,0.017205238342285156,94.23050475120544,1.0,0.0,"end
+~~~
+access-list 101 deny ip any any
+access-list 101 permit ip any any
+interface FastEthernet0/0
+ ip address 192.168.4.1 255.255.255.0
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+~~~","end
+~~~
+access-list 101 deny ip any any
+access-list 101 permit ip any any
+interface FastEthernet0/0
+ ip address 192.168.4.1 255.255.255.0
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+~~~","[""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]",[],"[""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]","[{""overall"": 0.865, ""syntax"": 1.0, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 0.5, ""valid"": false, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3655381202697754}]","1. Log in to the router's web interface or console.
+2. Navigate to the QoS (Quality of Service) configuration menu.
+3. Enable IP Precedence by setting the global IP Precedence mode to ""Enabled"".
+4. Create a new Class-Based Weighted Fair Queuing (CBWFQ) policy for video streaming traffic.
+5. Define the matching criteria for the CBWFQ policy, such as source and destination IP addresses, protocol type, and port numbers.
+6. Assign a high IP Precedence value to the CBWFQ policy, such as 6 or 7.
+7. Configure the CBWFQ policy to apply to the appropriate interface(s) where video streaming traffic enters or exits the router.
+8. Save and apply the configuration changes.
+9. Verify that IP Precedence is being properly applied to video streaming traffic using network monitoring tools or packet capture software.",RP,zephyr:latest,False,2026-12-24 19:03:46,2120.0,5.0
+vanguard_base,3,Topology Routing Protocol,17	Change the administrative distance of OSPF on Router2 to prioritize routes	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,131.05018544197083,128.3,2.7,3.0,1.0,15.656003952026367,49.84640288352966,0.018662214279174805,62.804141998291016,1.0,0.0,"R2
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 20
+interface GigabitEthernet0/1
+ ip ospf network point-to-point
+ no shutdown
+~~~","R2
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 20
+interface GigabitEthernet0/1
+ ip ospf network point-to-point
+ no shutdown
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 2.724428415298462}]","1. Log in to the Cisco router (Router2) using a secure shell (SSH) or Telnet connection.
+2. Enter privileged EXEC mode by typing ""enable"" and pressing Enter.
+3. Type ""configure terminal"" and press Enter to enter global configuration mode.
+4. Locate the OSPF process running on Router2 by entering the command ""show ip protocol"".
+5. Change the administrative distance of OSPF routes by configuring the ""distance"" parameter in the OSPF process. The lower the value, the higher the priority given to that route. For example, to prioritize OSPF routes over other routing protocols, set the administrative distance for OSPF to a lower value than the default of 110 (e.g., 50).
+6. Save the configuration changes by typing ""write memory"" and pressing Enter.
+7. Exit configuration mode by typing ""exit"" and pressing Enter twice.
+8. Verify that the administrative distance has been changed by checking the output of the ""show ip protocol"" command.",RP,zephyr:latest,False,2026-12-24 19:05:57,1106.0,1.0
+vanguard_base,4,Routing,30	Configure Router4 to use a different default gateway for specific traffic	Routing,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,3.0,0.0,3.0,0.0,0,False,199.286545753479,197.9,1.3,3.0,1.0,24.969454765319824,39.41976833343506,0.01635265350341797,133.54210495948792,1.0,0.0,"end
+~~~
+Router4
+access-list 101 permit ip any any
+ip route 192.168.2.0 255.255.255.0 192.168.1.1
+interface FastEthernet0/0
+ ip address 192.168.1.100 255.255.255.0
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+ ip classless
+ ip access-group 101 out
+ ip route 192.168.2.0 255.255.255.0
+~~~","end
+~~~
+Router4
+access-list 101 permit ip any any
+ip route 192.168.2.0 255.255.255.0 192.168.1.1
+interface FastEthernet0/0
+ ip address 192.168.1.100 255.255.255.0
+ no shutdown
+interface FastEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+ ip classless
+ ip access-group 101 out
+ ip route 192.168.2.0 255.255.255.0
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip route syntax""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip route syntax""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3383715152740479}]","1. Log in to the web interface of Router4 using a secure connection and administrative credentials.
+2. Navigate to the routing configuration section.
+3. Create a new access control list (ACL) that identifies the specific traffic for which a different default gateway will be used. This can be done by specifying source IP addresses, destination IP addresses, and/or protocols.
+4. Configure a new static route for the network segment behind the alternative default gateway. This involves specifying the destination network, subnet mask, and the alternative default gateway's IP address.
+5. Apply the newly created ACL to the appropriate interface(s) on Router4.
+6. Verify that the new configuration is functioning correctly by testing connectivity between devices on the segment behind the alternative default gateway and destinations outside of that network segment.",RP,zephyr:latest,False,2026-12-24 19:09:17,2088.0,3.0
+vanguard_base,5,Tunnel,29	Configure GRE tunnel between Router2 and Router4	Tunnel,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,12.0,0.0,12.0,0.0,0,False,273.46530318260193,272.0,1.4,3.0,1.0,13.272757291793823,100.44447875022888,0.04161882400512695,158.3247048854828,1.0,0.0,"DeviceName
+~~~
+Router2
+ip protocol gre
+interface Tunnel1
+ ip address 192.168.10.1 255.255.255.0
+ Router4
+ ip address 192.168.10.2 255.255.255.0
+ Crypto IPsec transform-set VPN aes 256
+ Crypto IPsec profile VPN
+ Crypto IPsec interface Tunnel1
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.0
+interface Ethernet0/0
+ ip address 10.10.10.1 255.255.255.0
+ ip address 192.168.10.3 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+interface Serial0/1
+ ip address 172.16.2.1 255.255.255.0
+interface Ethernet0/1
+ ip address 10.20.20.1 255.255.255.0
+interface Tunnel2
+ ip address 192.168.20.3 255.255.255.0
+ crypto ipsec interface
+~~~","DeviceName
+~~~
+Router2
+ip protocol gre
+interface Tunnel1
+ ip address 192.168.10.1 255.255.255.0
+ Router4
+ ip address 192.168.10.2 255.255.255.0
+ Crypto IPsec transform-set VPN aes 256
+ Crypto IPsec profile VPN
+ Crypto IPsec interface Tunnel1
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.0
+interface Ethernet0/0
+ ip address 10.10.10.1 255.255.255.0
+ ip address 192.168.10.3 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+interface Serial0/1
+ ip address 172.16.2.1 255.255.255.0
+interface Ethernet0/1
+ ip address 10.20.20.1 255.255.255.0
+interface Tunnel2
+ ip address 192.168.20.3 255.255.255.0
+ crypto ipsec interface
+~~~","[""[batfish] Interface Crypto IPsec  Tunnel1 has no \""no shutdown\"""", ""[batfish] Interface Ethernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Ethernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Interface Tunnel1 has no \""no shutdown\"""", ""[batfish] Interface Tunnel2 has no \""no shutdown\"""", ""[batfish] Interface crypto ipsec has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'Ethernet'""]",[],"[""[batfish] Interface Crypto IPsec  Tunnel1 has no \""no shutdown\"""", ""[batfish] Interface Ethernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Ethernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Interface Tunnel1 has no \""no shutdown\"""", ""[batfish] Interface Tunnel2 has no \""no shutdown\"""", ""[batfish] Interface crypto ipsec has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'Ethernet'""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 13, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3809211254119873}]","1. Enable GRE protocol on both Routers:
+   a. Router2:
+      i. Go to Global Configuration mode (Router2# configure terminal)
+      ii. Enter the following command:
+         Router2(config)# ip protocol gre
+      iii. Exit configuration mode (Router2(config)# exit)
+      iv. Save the changes (Router2# write memory)
+   b. Router4:
+      i. Go to Global Configuration mode (Router4# configure terminal)
+      ii. Enter the following command:
+         Router4(config)# ip protocol gre
+      iii. Exit configuration mode (Router4(config)# exit)
+      iv. Save the changes (Router4# write memory)
+
+2. Create GRE tunnel interface on both Routers:
+   a. Router2:
+      i. Go to Interface Configuration mode (Router2# configure terminal)
+      ii. Enter the following command:
+         Router2(config-if)# interface Tunnel1
+      iii. Set encapsulation type as GRE:
+         Router2(config-if)# encapsulation gre
+      iv. Assign IP address to the tunnel interface:
+         Router2(config-if)# ip address 192.168.10.1 255.255.255.0
+      v. Exit configuration mode (Router2(config-if)# exit)
+      vi. Save the changes (Router2# write memory)
+   b. Router4:
+      i. Go to Interface Configuration mode (Router4# configure terminal)
+      ii. Enter the following command:
+         Router4(config-if)# interface Tunnel1
+      iii. Set encapsulation type as GRE:
+         Router4(config-if)# encapsulation gre
+      iv. Assign IP address to the tunnel interface:
+         Router4(config-if)# ip address 192.168.10.2 255.255.255.0
+      v. Exit configuration mode (Router4(config-if)# exit)
+      vi. Save the changes (Router4# write memory)
+
+3. Con",TN,zephyr:latest,False,2026-12-24 19:13:50,2686.0,13.0
+vanguard_base,6,Configuration Properties,13	Enable interfaces giga0/2 on Router3 and Router1	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,6.0,0.0,6.0,0.0,0,False,200.11703848838806,198.3,1.8,3.0,1.0,14.469855546951294,49.44918155670166,0.014247894287109375,134.3917806148529,1.0,0.0,"Router
+~~~
+Router3:
+interface GigabitEthernet0/2
+ no shutdown
+ Router1:
+ ip address 192.168.1.10 255.255.255.0
+interface GigabitEthernet0/3
+ ip address 192.168.1.20 255.255.255.0
+ ip address 192.168.1.30 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 192.168.1.40 255.255.255.0
+ ip nat inside source list NAT_ACL interface GigabitEthernet0/2 overload
+ ip nat inside source list NAT_ACL interface GigabitEthernet0/3 overload
+ ip nat inside source list NAT_ACL interface GigabitEthernet0/1 overload
+~~~","Router
+~~~
+Router3:
+interface GigabitEthernet0/2
+ no shutdown
+ Router1:
+ ip address 192.168.1.10 255.255.255.0
+interface GigabitEthernet0/3
+ ip address 192.168.1.20 255.255.255.0
+ ip address 192.168.1.30 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 192.168.1.40 255.255.255.0
+ ip nat inside source list NAT_ACL interface GigabitEthernet0/2 overload
+ ip nat inside source list NAT_ACL interface GigabitEthernet0/3 overload
+ ip nat inside source list NAT_ACL interface GigabitEthernet0/1 overload
+~~~","[""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT_ACL  GigabitEthernet0/1 overload has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT_ACL  GigabitEthernet0/2 overload has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT_ACL  GigabitEthernet0/3 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT_ACL  GigabitEthernet0/1 overload has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT_ACL  GigabitEthernet0/2 overload has no \""no shutdown\"""", ""[batfish] Interface ip nat inside source list NAT_ACL  GigabitEthernet0/3 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 6, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.7913460731506348}]","1. Connect to the console or network interface of Router3 and Router1.
+2. Access the CLI (Command Line Interface) by entering the username and password when prompted.
+3. Enter configuration mode on each router by typing ""configure terminal"" and pressing Enter.
+4. On Router3, type ""interface GigabitEthernet0/2"" and press Enter to select interface giga0/2 for configuration.
+5. Type ""no shutdown"" and press Enter to enable the interface on Router3.
+6. Exit interface configuration mode by typing ""exit"" and pressing Enter twice.
+7. On Router1, repeat steps 4 and 5 to enable interface giga0/2.
+8. Save the configurations by typing ""write memory"" or ""copy running-config startup-config"" and pressing Enter on each router.
+9. Exit configuration mode by typing ""exit"" and pressing Enter twice on each router.
+10. Disconnect from the console or network interface of Router3 and Router1.",CP,zephyr:latest,False,2026-12-24 19:17:10,2118.0,6.0
+vanguard_base,7,Access-lists,2	Permit ICMP echo requests from Router3 LAN to Router2 LAN	Access-lists,True,0.911475,0.8,1.0,0.8573749999999999,1.0,True,0.9115,2.0,0.0,2.0,0.0,0,False,225.93210673332214,223.6,2.3,3.0,1.0,24.512418270111084,60.119324922561646,0.014899253845214844,139.00951290130615,1.0,0.0,"end
+~~~
+Router3
+interface GigabitEthernet0/0
+ no shutdown
+ ip address 192.168.3.1 255.255.255.0
+ access-list 100 permit icmp any any
+interface GigabitEthernet1/0
+ ip address 192.168.4.1 255.255.255.0
+ access-list 101 permit ip any any
+ ip route 0.0.0.0 255.255.255.255 192.168.4.2
+ Router2
+ ip address 192.168.2.1 255.255.255.0
+ access-list 100 deny icmp echo 192.168.3.0 0.0.255 any eq echo-reply
+ access-list 100 permit icmp echo 192.168.3.0 0.0.255 any eq echo-request
+ ip address 172.16.2.1 255.255.255.0
+ ip route 0.0.0.0 255.255.255.255 172.16.2.2
+~~~","end
+~~~
+Router3
+interface GigabitEthernet0/0
+ no shutdown
+ ip address 192.168.3.1 255.255.255.0
+ access-list 100 permit icmp any any
+interface GigabitEthernet1/0
+ ip address 192.168.4.1 255.255.255.0
+ access-list 101 permit ip any any
+ ip route 0.0.0.0 255.255.255.255 192.168.4.2
+ Router2
+ ip address 192.168.2.1 255.255.255.0
+ access-list 100 deny icmp echo 192.168.3.0 0.0.255 any eq echo-reply
+ access-list 100 permit icmp echo 192.168.3.0 0.0.255 any eq echo-request
+ ip address 172.16.2.1 255.255.255.0
+ ip route 0.0.0.0 255.255.255.255 172.16.2.2
+~~~","[""[batfish] Interface GigabitEthernet1/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface GigabitEthernet1/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.9115, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.8574, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 2.275477886199951}]","1. Log in to the Cisco router's console or use a remote management tool.
+2. Enter privileged EXEC mode by typing ""enable"" and pressing Enter.
+3. Create a new access list (numbered sequence) by typing ""access-list [number] permit icmp echo"" followed by the source IP address of Router3's LAN and the destination IP address of Router2's LAN, separated by forward slashes. For example: ""access-list 100 permit icmp echo 192.168.3.0 0.0.255 192.168.2.0 0.0.255""
+4. Apply the access list to the router's interface that connects to Router3's LAN by typing ""interface [interface name]"" followed by ""ip access-group [number] in"". For example: ""interface GigabitEthernet1/0"" followed by ""ip access-group 100 in"".
+5. Save the configuration changes by typing ""write memory"" and pressing Enter.
+6. Verify that the access list is working correctly by pinging a device on Router2's LAN from a device on Router3's LAN. If successful, ICMP echo requests will be allowed through the router.",ACL,zephyr:latest,False,2026-12-24 19:20:56,2105.0,2.0
+vanguard_base,8,Packet Forwarding,27	Implement Class-Based Traffic Management on Router3 for traffic shaping.	Packet Forwarding,True,0.94,0.8,1.0,1.0,1.0,False,0.75,3.0,1.0,2.0,0.0,0,True,344.62455344200134,340.3,4.3,4.0,2.0,57.146767139434814,53.825963258743286,0.019356727600097656,149.78560543060303,2.0,0.0,"class2
+~~~
+interface GigabitEthernet1/0
+ ip address 192.168.1.1 255.255.255.0
+interface FastEthernet0/1
+ no shutdown
+interface Serial0/0
+~~~","class2
+~~~
+Router3
+interface GigabitEthernet1/0
+ ip address 192.168.1.1 255.255.255.0
+interface FastEthernet0/1
+ no shutdown
+interface Serial0/0
+ ip classless
+ ip address 192.168.2.1 255.255.255.0
+ ip address 172.16.1.1 255.255.255.254
+~~~","[""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]","[""[coverage] Missing requirement: routing""]","[""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.75, ""syntax"": 1.0, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 0.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 2.946898937225342}, {""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3218588829040527}]","1. Log in to the router's console or web interface using administrative credentials.
+2. Create a new class map by specifying the matching criteria for the traffic that needs to be shaped. Use the ""class-map"" command followed by a unique name and the matching criteria (e.g., ""match protocol http"").
+3. Define a policy map that will apply the shaping parameters to the previously created class map. Use the ""policy-map"" command followed by a unique name and the shaping parameters, such as the output interface, queue limit, and drop threshold (e.g., ""class-default set bandwidth 1000000 conform-action transmit exceed-action drop"").
+4. Apply the policy map to the appropriate interface using the ""service-policy"" command followed by the name of the policy map and the interface (e.g., ""service-policy shaping-policy GigabitEthernet1/0"").
+5. Verify that the traffic is being shaped according to the defined parameters using monitoring tools or network analyzers.
+6. Save the configuration changes and exit the console or web interface.",CP,zephyr:latest,False,2026-12-24 19:26:41,4649.0,2.0
+vanguard_base,9,Topology Routing Protocol,25	Change the priority of Router3 in the OSPF network	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,5.0,0.0,5.0,0.0,0,False,131.8712375164032,130.6,1.3,3.0,1.0,16.28364109992981,48.447301149368286,0.017961502075195312,65.86972856521606,1.0,0.0,"Router
+~~~
+Router3
+interface FastEthernet0/1
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+ ip address 192.168.1.1 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 0.0.255 area 0
+ network 192.168.2.0 0.0.255 area 1
+ no shutdown
+~~~","Router
+~~~
+Router3
+interface FastEthernet0/1
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+ ip address 192.168.1.1 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 0.0.255 area 0
+ network 192.168.2.0 0.0.255 area 1
+ no shutdown
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/2 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/3 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/4 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2513513565063477}]","1. Connect to Router3 via console or SSH.
+2. Enter privileged EXEC mode (enable) by typing ""enable"" and pressing Enter.
+3. Type ""config t"" and press Enter to enter global configuration mode.
+4. Type ""ospf priority"" followed by the new priority value for Router3, and press Enter. The default priority is 1. A lower number indicates a higher priority.
+5. Save the changes by typing ""end"" and pressing Enter.
+6. Exit from the device by typing ""exit"" or ""quit"" at each prompt until you return to user EXEC mode.
+7. Verify the new OSPF priority on Router3 by displaying the router's OSPF configuration using the ""show running-config"" command.
+8. Confirm that the new priority value has been applied by checking the output of the ""show ip ospf neighbor"" command on adjacent routers. The priority value for Router3 should now be displayed in the ""PRI"" column.",RP,zephyr:latest,False,2026-12-24 19:28:53,1157.0,5.0
+vanguard_base,10,Routing,24	Configure static route on Router2 for network 30.0.0.0/24	Routing,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,2.0,0.0,2.0,0.0,0,False,164.4257092475891,162.8,1.6,3.0,1.0,50.1747989654541,50.11691164970398,0.01833653450012207,62.51228952407837,1.0,0.0,"Router
+~~~
+Router2
+ip route 30.0.0.0 255.255.255.0 Router1
+~~~","Router
+~~~
+Router2
+ip route 30.0.0.0 255.255.255.0 Router1
+~~~","[""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.6029136180877686}]","1. Login to Router2's CLI using the administrative credentials.
+2. Enter the global configuration mode by typing ""configure terminal"" and pressing Enter.
+3. Create a static route for network 30.0.0.0/24 by executing the following command: ""ip route [destination-network] [subnet-mask] [next-hop-address]"". For this requirement, the command would be: ""ip route 30.0.0.0 255.255.255.0 Router1"" (assuming Router1 is the next hop for network 30.0.0.0).
+4. Exit the global configuration mode by typing ""exit"" and pressing Enter.
+5. Verify the newly created static route by executing the ""show ip route"" command. The output should display the new route.
+6. Save the configuration changes to NVRAM by executing the ""write memory"" or ""copy running-config startup-config"" command. This step is optional, but recommended for persistence.",CP,zephyr:latest,False,2026-12-24 19:31:37,1917.0,2.0
+vanguard_base,11,Tunnel,19	Implement IPsec VPN between Router1 and Router4 for secure communication	Tunnel,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,168.7148518562317,167.2,1.4,3.0,1.0,13.148949384689331,45.30971646308899,0.018952608108520508,108.78746962547302,1.0,0.0,"Router
+~~~
+Router1:
+crypto ipsec transform-set TS1 esp-aes 256 esp-sha-hmac
+crypto isakmp policy 1
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+interface GigabitEthernet0/0.100
+ ip address 192.168.10.1 255.255.255.0
+interface Tunnel0
+ ip address 172.16.1.1 255.255.255.254
+ no shutdown
+ Router4:
+ ip address 192.168.40.1 255.255.255.0
+ ip address 172.16.1.2 255.255.255.254
+~~~","Router
+~~~
+Router1:
+crypto ipsec transform-set TS1 esp-aes 256 esp-sha-hmac
+crypto isakmp policy 1
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+interface GigabitEthernet0/0.100
+ ip address 192.168.10.1 255.255.255.0
+interface Tunnel0
+ ip address 172.16.1.1 255.255.255.254
+ no shutdown
+ Router4:
+ ip address 192.168.40.1 255.255.255.0
+ ip address 172.16.1.2 255.255.255.254
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4492862224578857}]","1. Configure encryption algorithms and modes on both Router1 and Router4 (e.g., AES-256 in CBC mode).
+2. Define the IPsec security associations (SAs) on each router, including the shared secret key, local and remote addresses, and transform sets.
+3. Configure the Phase 1 parameters, such as the IKE version, authentication method, and Diffie-Hellman group.
+4. Enable IPsec on both routers and create a new crypto map for the VPN connection.
+5. Apply the crypto map to the appropriate interface on Router1 and Router4.
+6. Verify that the VPN tunnel is established by checking the status of the IPsec connections using show commands.
+7. Configure access control lists (ACLs) to allow only authorized traffic through the VPN tunnel.
+8. Test the secure communication between devices connected to both routers over the VPN tunnel.",TN,zephyr:latest,False,2026-12-24 19:34:26,1546.0,1.0
+vanguard_base,12,Configuration Properties,3	Set Router2 LAN interface IP address to 10.0.0.1/24	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,142.59153509140015,140.6,1.9,3.0,1.0,15.627298355102539,36.148606061935425,0.016178369522094727,88.86853766441345,1.0,0.0,"end
+~~~
+Router2
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+ ip route 0.0.0.0 255.255.255.255 10.1.0.1
+ router ospf 1
+ network 10.0.0.0 0.0.255.255 area 0
+~~~","end
+~~~
+Router2
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+ ip route 0.0.0.0 255.255.255.255 10.1.0.1
+ router ospf 1
+ network 10.0.0.0 0.0.255.255 area 0
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.9304702281951904}]","1. Log in to the web interface of Router2 using a web browser and administrator credentials.
+2. Navigate to the configuration menu for network interfaces or LAN settings.
+3. Locate the interface connected to the local network (LAN).
+4. Change the IP address of this interface to 10.0.0.1 with a subnet mask of 255.255.255.0 (/24 CIDR notation).
+5. Save the changes and exit the configuration menu.
+6. Verify that the new IP address has been applied by checking the status of the interface or running a network diagnostic tool.",CP,zephyr:latest,False,2026-12-24 19:36:48,1323.0,1.0
+vanguard_base,13,Access-lists,14	Permit HTTPS traffic from LAN to WAN on Router1	Access-lists,False,0.8371666666666666,0.8,1.0,0.9025,0.6666666666666666,False,0.8372,4.0,0.0,4.0,0.0,0,False,138.04031825065613,136.1,1.9,3.0,1.0,13.739190578460693,42.73415565490723,0.017054319381713867,79.63001728057861,1.0,0.0,"R1
+~~~
+access-list 100 permit tcp any eq 443
+interface GigabitEthernet0/0.1
+ description LAN
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ access-list 100 permit ip any any
+interface GigabitEthernet0/1.1
+ description WAN
+ ip address 172.16.1.1 255.255.255.0
+ access-list 100 deny ip any not 192.168.1.0 0.0.255
+interface GigabitEthernet0/1
+ ip access-group 100 in
+~~~","R1
+~~~
+access-list 100 permit tcp any eq 443
+interface GigabitEthernet0/0.1
+ description LAN
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ access-list 100 permit ip any any
+interface GigabitEthernet0/1.1
+ description WAN
+ ip address 172.16.1.1 255.255.255.0
+ access-list 100 deny ip any not 192.168.1.0 0.0.255
+interface GigabitEthernet0/1
+ ip access-group 100 in
+~~~","[""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1.1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]",[],"[""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1.1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]","[{""overall"": 0.8372, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9025, ""coverage"": 0.6667, ""valid"": false, ""n_errors"": 4, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.9193649291992188}]","1. Log in to the router's web interface or CLI.
+2. Navigate to the access control list (ACL) configuration section.
+3. Create a new ACL or modify an existing one.
+4. Define a numbered ACL with a name that describes its purpose, such as ""HTTPS_LAN_WAN"".
+5. Specify the source network(s) for this rule, which is the LAN in this case.
+6. Set the protocol to TCP and specify port 443, which is the HTTPS port number.
+7. Define the destination address as any (0.0.0.0) or the WAN IP address.
+8. Save the ACL configuration and apply it to the appropriate interface(s).
+9. Verify that the rule is working by testing HTTPS traffic from a device on the LAN to a server on the WAN.",ACL,zephyr:latest,False,2026-12-24 19:39:06,1232.0,4.0
+vanguard_base,14,Packet Forwarding,16	Configure Router4 to implement traffic shaping based on ACLs.	Packet Forwarding,True,0.911,0.8,1.0,0.855,1.0,True,0.911,5.0,0.0,5.0,0.0,0,False,205.1009349822998,203.6,1.5,3.0,1.0,36.11363673210144,38.84378218650818,0.01723003387451172,128.65975689888,1.0,0.0,"Router
+~~~
+Router4
+access-list 101 deny ip any any
+access-list 101 permit ip any any
+interface FastEthernet0/0
+interface FastEthernet0/1
+interface GigabitEthernet0/0
+interface GigabitEthernet0/1
+interface Vlan1
+ name MANAGEMENT
+interface Vlan2
+ name DATA
+interface Vlan3
+ name VOICE
+interface Vlan4
+ name SERVERS
+interface Vlan5
+ name PRINTERS
+interface Vlan6
+ name GUESTS
+interface Vlan7
+ name WIRELESS
+interface Vlan8
+ name STORAGE
+interface Vlan9
+ name BACKUP
+interface Vlan10
+ name CAMERAS
+interface Vlan11
+ name SURVEILLANCE
+interface Vlan12
+ name POS
+interface Vlan13
+ name KIOSKS
+interface Vlan14
+ name ADMIN
+interface Vlan15
+ name VOICE-GUESTS
+interface Vlan16
+ name WEB-SERVERS
+interface Vlan17
+ name MOBILE-DEVICES
+interface Vlan18
+ name GUEST-WIFI
+interface Vlan19
+ name STAFF
+interface Vlan20
+ name CONTRACTORS
+interface Vlan21
+ name SUPPLIERS
+interface Vlan22
+ name CUSTOMERS
+interface Vlan23
+ name PARTNERS
+~~~","Router
+~~~
+Router4
+access-list 101 deny ip any any
+access-list 101 permit ip any any
+interface FastEthernet0/0
+interface FastEthernet0/1
+interface GigabitEthernet0/0
+interface GigabitEthernet0/1
+interface Vlan1
+ name MANAGEMENT
+interface Vlan2
+ name DATA
+interface Vlan3
+ name VOICE
+interface Vlan4
+ name SERVERS
+interface Vlan5
+ name PRINTERS
+interface Vlan6
+ name GUESTS
+interface Vlan7
+ name WIRELESS
+interface Vlan8
+ name STORAGE
+interface Vlan9
+ name BACKUP
+interface Vlan10
+ name CAMERAS
+interface Vlan11
+ name SURVEILLANCE
+interface Vlan12
+ name POS
+interface Vlan13
+ name KIOSKS
+interface Vlan14
+ name ADMIN
+interface Vlan15
+ name VOICE-GUESTS
+interface Vlan16
+ name WEB-SERVERS
+interface Vlan17
+ name MOBILE-DEVICES
+interface Vlan18
+ name GUEST-WIFI
+interface Vlan19
+ name STAFF
+interface Vlan20
+ name CONTRACTORS
+interface Vlan21
+ name SUPPLIERS
+interface Vlan22
+ name CUSTOMERS
+interface Vlan23
+ name PARTNERS
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface GigabitEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.911, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.855, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4659490585327148}]","1. Create an access control list (ACL) that identifies the traffic to be shaped.
+2. Apply the newly created ACL to a physical interface or a virtual interface (such as a Gigabit Ethernet WAN connection).
+3. Configure traffic shaping on Router4 by enabling it globally and specifying the desired shape rate, buffer size, and queue limit.
+4. Associate the ACL with the traffic shaping configuration to apply the shaping policy only to the identified traffic.
+5. Verify the traffic shaping configuration using network monitoring tools or by observing the router's output.
+6. Adjust the shape rate, buffer size, and queue limit as needed to achieve the desired level of network performance and resource utilization.",CP,zephyr:latest,False,2026-12-24 19:42:32,2723.0,5.0
+vanguard_base,15,Topology Routing Protocol,1	Disable OSPF on Router1	Topology Routing Protocol,True,1.0,1.0,1.0,1.0,1.0,True,1.0,1.0,0.0,1.0,0.0,0,False,163.89395880699158,162.4,1.5,3.0,1.0,23.398513555526733,38.07798790931702,0.019150257110595703,100.93051600456238,1.0,0.0,"R1
+~~~
+interface GigabitEthernet0/1
+ no shutdown
+ router ospf 1
+~~~","R1
+~~~
+interface GigabitEthernet0/1
+ no shutdown
+ router ospf 1
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 1.0, ""syntax"": 1.0, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.4672913551330566}]","1. Login to Router1's CLI using a secure method (such as SSH or console connection).
+2. Enter privileged EXEC mode by typing ""enable"" and pressing Enter.
+3. Type ""show ip protocol"" to verify that OSPF is currently enabled on Router1.
+4. Edit the running configuration by typing ""configure terminal"" and pressing Enter.
+5. Delete the OSPF process by typing ""no router ospf"" followed by the process ID (if configured) or ""no router ospf"" if no process ID was set.
+6. Save the changes to the running configuration by typing ""end"" and pressing Enter.
+7. Confirm that the changes have been applied by typing ""show ip protocol"" again. OSPF should now be disabled on Router1.",CP,zephyr:latest,False,2026-12-24 19:45:15,1882.0,1.0
+vanguard_base,16,Routing,26	Configure static route on Router4 for network 20.0.0.0/24	Routing,False,0.8300000000000001,0.5,1.0,0.9,1.0,False,0.83,5.0,0.0,5.0,0.0,0,False,149.4808177947998,147.8,1.6,3.0,1.0,39.78969192504883,33.7118866443634,0.0166018009185791,74.34189677238464,1.0,0.0,"end
+~~~
+Router4
+ip route 20.0.0.0 255.255.255.0 Router3
+interface FastEthernet0/0
+ no shutdown
+interface FastEthernet0/1
+interface Serial0/0
+interface Serial0/1
+~~~","end
+~~~
+Router4
+ip route 20.0.0.0 255.255.255.0 Router3
+interface FastEthernet0/0
+ no shutdown
+interface FastEthernet0/1
+interface Serial0/0
+interface Serial0/1
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.83, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.6201112270355225}]","1. Login to Router4's console or web interface.
+2. Navigate to the routing configuration section.
+3. Create a new static route by entering the following commands:
+   - ip route [destination network] [subnet mask] [next-hop address]
+   - For example, ip route 20.0.0.0 255.255.255.0 Router3
+4. Save and apply the configuration changes.
+5. Verify that the static route is correctly configured by checking the routing table or running a ping command to a device in the destination network.",CP,zephyr:latest,False,2026-12-24 19:47:45,1638.0,5.0
+vanguard_base,17,Tunnel,30	Configure IPSec tunnel between Router1 and Router3	Tunnel,True,0.94,0.8,1.0,1.0,1.0,True,0.94,1.0,0.0,1.0,0.0,0,False,237.01600098609924,234.4,2.6,3.0,1.0,15.404016733169556,97.45753121376038,0.01928544044494629,121.54179430007935,1.0,0.0,"Router
+~~~
+Router1:
+crypto ipsec transform-set mytransform esp-aes esp-sha
+crypto isakmp policy 10
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ crypto map mymap 10 ipsec-isakmp
+ no shutdown
+ crypto ipsec security-association lifetime traffic
+ Router3:
+ ip address 192.168.3.1 255.255.255.0
+~~~","Router
+~~~
+Router1:
+crypto ipsec transform-set mytransform esp-aes esp-sha
+crypto isakmp policy 10
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ crypto map mymap 10 ipsec-isakmp
+ no shutdown
+ crypto ipsec security-association lifetime traffic
+ Router3:
+ ip address 192.168.3.1 255.255.255.0
+~~~","[""[batfish] Syntax check failed""]",[],"[""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 1, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 2.5928268432617188}]","1. Enable IPSec on both Router1 and Router3 by executing the following commands:
+   - On Router1: `crypto ipsec transform-set mytransform esp-aes esp-sha`
+   - On Router3: `crypto ipsec transform-set mytransform esp-aes esp-sha`
+2. Create a crypto map on both Router1 and Router3 by executing the following commands:
+   - On Router1: `crypto map mymap 10 ipsec-isakmp`
+   - On Router3: `crypto map mymap 10 ipsec-isakmp`
+3. Configure the crypto map on both Router1 and Router3 by executing the following commands:
+   - On Router1: `set peer <Router3's IP address>`
+   - On Router3: `set peer <Router1's IP address>`
+4. Apply the crypto map to an interface on both Router1 and Router3 by executing the following commands:
+   - On Router1: `interface GigabitEthernet0/0`
+     `crypto map mymap`
+   - On Router3: `interface GigabitEthernet0/0`
+     `crypto map mymap`
+5. Configure the IPSec SA (Security Association) on both Router1 and Router3 by executing the following commands:
+   - On Router1: `crypto ipsec security-association lifetime traffic`
+   - On Router3: `crypto ipsec security-association lifetime traffic`
+6. Configure the IKE (Internet Key Exchange) policy on both Router1 and Router3 by executing the following commands:
+   - On Router1: `crypto isakmp policy 10`
+     `encryption aes`
+     `hash sha`
+     `authentication pre-share`
+     `group 2`
+   - On Router3: `crypto isakmp policy 10`
+     `encryption aes`
+     `hash sha`
+     `authentication pre-share`
+     `group 2`
+7. Configure the IKE peer on both Router1 and Router3 by executing the following commands:
+   -",TN,zephyr:latest,False,2026-12-24 19:51:42,2388.0,1.0
+vanguard_base,18,Configuration Properties,1	Configure Router1 LAN interface with IP address 192.168.1.1/24	Configuration Properties,False,0.8500000000000001,0.5,1.0,1.0,1.0,False,0.85,3.0,0.0,3.0,0.0,0,False,196.66668152809143,195.3,1.4,3.0,1.0,14.469399690628052,41.93718767166138,0.02291274070739746,138.86218166351318,1.0,0.0,"R1
+~~~
+interface FastEthernet0/0
+ no shutdown
+ ip address 192.168.1.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.1.254
+ access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ ip address 192.168.1.254 255.255.255.0
+ ip forward-protocol nd
+ ip access-group 10 in
+ ip route 10.1.0.0 255.255.0.0 192.168.1.1
+ ip route 172.16.0.0 255
+~~~","R1
+~~~
+interface FastEthernet0/0
+ no shutdown
+ ip address 192.168.1.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.1.254
+ access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ ip address 192.168.1.254 255.255.255.0
+ ip forward-protocol nd
+ ip access-group 10 in
+ ip route 10.1.0.0 255.255.0.0 192.168.1.1
+ ip route 172.16.0.0 255
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip route syntax""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ip route syntax""]","[{""overall"": 0.85, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.3745348453521729}]","1. Log in to the router's web interface using a browser and administrator credentials.
+2. Navigate to the configuration menu for network interfaces or LAN settings.
+3. Select the LAN interface (usually labeled as ""Ethernet"" or ""FastEthernet"") that is connected to your local network.
+4. Change the IP address of the interface to 192.168.1.1 by entering it in the appropriate field.
+5. Set the subnet mask to 255.255.255.0 (/24) in a separate field or drop-down menu.
+6. Save the changes and exit the configuration menu.
+7. Verify that the new IP address has been applied by checking the router's status page or connecting to it from another device on the network using the new IP address.",CP,zephyr:latest,False,2026-12-24 19:54:59,1616.0,3.0
+vanguard_base,19,Access-lists,26	Permit SSH traffic from Management Network to all routers	Access-lists,False,0.8575,0.8,1.0,0.9,0.75,False,0.8575,3.0,0.0,3.0,0.0,0,False,169.7529149055481,168.5,1.3,3.0,1.0,24.888399124145508,55.81742525100708,0.015848875045776367,87.74767994880676,1.0,0.0,"exit
+~~~
+interface FastEthernet0/1
+ ip access-list extended ACLSSH
+ logging trap ssh any
+~~~","exit
+~~~
+interface FastEthernet0/1
+ ip access-list extended ACLSSH
+ logging trap ssh any
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[coverage] Missing requirement: routing""]","[{""overall"": 0.8575, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 0.75, ""valid"": false, ""n_errors"": 3, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.2830810546875}]","1. Log in to the router's console or use a secure remote management tool.
+2. Navigate to the access list configuration mode (e.g., Router(config)# access-list 100 permit ip any host XYZ_NETWORK_ADDRESS netmask XYZ_NETMASK).
+3. Create an extended IP access list that permits SSH traffic from the management network to all routers. Use the ""permit"" command followed by the protocol (SSH uses TCP port 22), source address, and destination addresses. For example: Router(config)# access-list 100 permit tcp any host XYZ_NETWORK_ADDRESS eq 22.
+4. Apply the newly created access list to the router's interfaces using the ""ip access-group"" command in interface configuration mode. For instance, Router(config-if)# ip access-group 100.
+5. Save and exit the configuration mode (e.g., Router(config)# exit).
+6. Verify that the access list is applied correctly by checking the running configuration (Router# show running-config | section access-list).
+7. Test SSH connectivity from a device in the management network to all routers.",ACL,zephyr:latest,False,2026-12-24 19:57:48,2067.0,3.0
+vanguard_base,20,Packet Forwarding,13	Implement Dynamic NAT on Router3 for LAN to WAN communication	Packet Forwarding,True,0.9299999999999999,0.8,1.0,0.95,1.0,True,0.93,2.0,0.0,2.0,0.0,0,False,148.74429392814636,146.8,2.0,3.0,1.0,25.604756116867065,47.67987823486328,0.014899730682373047,73.47265934944153,1.0,0.0,"Router
+~~~
+Router3
+interface FastEthernet0/0
+ no shutdown
+ ip nat outside
+ ip address 192.168.1.1 255.255.255.0
+ access-list 100 permit ip 192.168.1.0 0.0.255.255 any
+interface Vlan20
+ ip address 192.168.20.1 255.255.255.0
+ ip nat inside source list 100 interface FastEthernet0/0 overload
+~~~","Router
+~~~
+Router3
+interface FastEthernet0/0
+ no shutdown
+ ip nat outside
+ ip address 192.168.1.1 255.255.255.0
+ access-list 100 permit ip 192.168.1.0 0.0.255.255 any
+interface Vlan20
+ ip address 192.168.20.1 255.255.255.0
+ ip nat inside source list 100 interface FastEthernet0/0 overload
+~~~","[""[batfish] Interface ip nat inside source list 100  FastEthernet0/0 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface ip nat inside source list 100  FastEthernet0/0 overload has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.93, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 2, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.9715514183044434}]","1. Connect to the console or network interface of Router3.
+2. Access the router's configuration mode by entering the enable command and providing the password.
+3. Configure NAT (Network Address Translation) on Router3 for LAN to WAN communication using dynamic NAT. This involves:
+   a. Enabling NAT globally with the ip service command.
+   b. Creating a global pool of addresses that will be used for NAT translation with the ip nat pool command.
+   c. Applying NAT to the LAN interface with the ip nat inside source list command, where ""list"" is the name of an access control list (ACL) that specifies which devices on the LAN should be translated.
+   d. Creating a NAT translation rule for each device on the LAN that needs to communicate with the WAN using the ip nat inside source command followed by the interface and IP address of the device.
+4. Save the configuration changes and exit configuration mode.
+5. Verify that dynamic NAT is working correctly by checking the router's logs or monitoring network traffic.",CP,zephyr:latest,False,2026-12-24 20:00:17,1581.0,2.0
+vanguard_base,21,Topology Routing Protocol,27	Implement BGP routing protocol on Router1 for external connectivity	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,True,0.94,4.0,0.0,4.0,0.0,0,False,268.0416667461395,264.7,3.3,3.0,1.0,18.00783896446228,95.39041328430176,0.023537158966064453,151.31268429756165,1.0,0.0,"end
+~~~
+interface Loopback0
+ ip address 192.168.1.1 255.255.255.255
+interface FastEthernet0/0
+interface Serial0/0
+interface Serial0/1
+ router bgp 65001
+ network 192.168.1.0 mask 255.255.255.0
+ neighbor 203.0.113.1 remote-as 65002
+ neighbor 203.0.113.1 update-source Loopback0
+ neighbor 192.168.1.1 remote-as 65002
+ neighbor 192.168.1.1 update-source Loopback0
+ neighbor 203.0.113.1 activate
+ neighbor 192.168.1.1 activate
+~~~","end
+~~~
+interface Loopback0
+ ip address 192.168.1.1 255.255.255.255
+interface FastEthernet0/0
+interface Serial0/0
+interface Serial0/1
+ router bgp 65001
+ network 192.168.1.0 mask 255.255.255.0
+ neighbor 203.0.113.1 remote-as 65002
+ neighbor 203.0.113.1 update-source Loopback0
+ neighbor 192.168.1.1 remote-as 65002
+ neighbor 192.168.1.1 update-source Loopback0
+ neighbor 203.0.113.1 activate
+ neighbor 192.168.1.1 activate
+~~~","[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]",[],"[""[batfish] Interface FastEthernet0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed""]","[{""overall"": 0.94, ""syntax"": 0.8, ""format"": 1.0, ""semantic"": 1.0, ""coverage"": 1.0, ""valid"": true, ""n_errors"": 4, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 3.3065552711486816}]","1. Enable BGP on Router1 by running the following command in global configuration mode: `router bgp <ASN>`, where `<ASN>` is the Autonomous System Number (ASN) assigned to your organization's network.
+2. Configure BGP to use an update source IP address by executing the following command: `address-family ipv4 unicast`, followed by `neighbor <Neighbor_IP> remote-as <Neighbor_ASN>` and `update-source loopback <Loopback_Interface_Number>`.
+3. Define the network prefixes that Router1 will advertise to neighboring routers using the `network` command in BGP configuration mode: `network-statement`, followed by a list of IP addresses and their corresponding masks (e.g., `network 192.168.1.0 mask 255.255.255.0`).
+4. Configure the BGP neighbor relationship with the external router by executing the following command: `neighbor <Neighbor_IP>`, followed by `description <Description_of_the_Neighbor>`, `update-source loopback <Loopback_Interface_Number>`, and `next-hop-self`.
+5. Enable BGP synchronization to ensure that routing updates are synchronized between the routing table and the routing protocol by executing the following command: `no synchronization`.
+6. Configure BGP route-map lists to filter or modify routing updates using the `route-map` command, followed by a list name (e.g., `set ip next-hop <Next_Hop_IP>`) and `permit` or `deny` statements.
+7. Verify BGP configuration and connectivity using the `show ip bgp summary`, `show ip bgp neighbor`, and `debug ip bgp` commands in privileged EXEC mode.",RP,zephyr:latest,False,2026-12-24 20:04:45,2581.0,4.0
+vanguard_base,22,Routing,25	Configure static route on Router3 for network 40.0.0.0/24	Routing,False,0.8300000000000001,0.5,1.0,0.9,1.0,False,0.83,5.0,0.0,5.0,0.0,0,False,234.9678978919983,231.6,3.4,3.0,1.0,32.20884919166565,47.271724224090576,0.0200347900390625,152.0833556652069,1.0,0.0,"end
+~~~
+Router3
+ip route 40.0.0.0 255.255.255.0 Router1
+interface FastEthernet0/0
+ no shutdown
+interface FastEthernet0/1
+interface Serial0/0
+interface Serial0/1
+~~~","end
+~~~
+Router3
+ip route 40.0.0.0 255.255.255.0 Router1
+interface FastEthernet0/0
+ no shutdown
+interface FastEthernet0/1
+interface Serial0/0
+interface Serial0/1
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid IP address format""]","[{""overall"": 0.83, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.9, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 3.3833796977996826}]","1. Login to Router3's CLI using the administrative credentials.
+2. Enter the global configuration mode by typing ""configure terminal"" and press Enter.
+3. Create a new static route for network 40.0.0.0/24 by executing the following command: ""ip route [destination-network] [subnet-mask] [next-hop-address]"". For example, ""ip route 40.0.0.0 255.255.255.0 Router1""
+4. Exit the global configuration mode by typing ""exit"" and press Enter.
+5. Verify the newly created static route by executing the ""show ip route"" command. The output should display the new route.
+6. Save the configuration changes to NVRAM by executing the ""write memory"" or ""copy running-config startup-config"" command. This step is optional, but recommended for persistence.",CP,zephyr:latest,False,2026-12-24 20:08:40,2386.0,5.0
+vanguard_base,23,Configuration Properties,1	Configure IP addresses on Router1 interfaces	Configuration Properties,False,0.8400000000000001,0.5,1.0,0.95,1.0,False,0.84,7.0,0.0,7.0,0.0,0,False,190.01528096199036,188.1,1.9,3.0,1.0,13.796048879623413,36.713642835617065,0.014519691467285156,137.6355926990509,1.0,0.0,"end
+~~~
+Router1
+crypto ipsec transform-set myset esp-aes esp-sha-hmac
+crypto ipsec transform-set myset mode cbc
+crypto ipsec profile myprofile
+crypto isakmp policy 10
+interface Ethernet0
+interface Serial0/0/0
+ ip address 192.168.1.1 255.255.255.0
+ ip ospf network point-to-point
+interface Serial0/0/1
+ ip address 172.16.1.1 255.255.255.0
+ router bgp 1
+ neighbor 192.168.1.2 remote-as 1
+ neighbor 172.16.1.2 remote-as 1
+ ip route 10.1.0.0 255.255.0.0 192.168.1.2
+ ip route 172.16.0.0 255.255.0.0 172.16.1.2
+ crypto ipsec security-association lifetime traffic select
+ crypto map mymap 10 ipsec-isakmp
+ access-list 100 permit ip any host 10.1.0.1
+ crypto map mymap interface Serial0/0/0
+ crypto map mymap interface Serial0/0/1
+~~~","end
+~~~
+Router1
+crypto ipsec transform-set myset esp-aes esp-sha-hmac
+crypto ipsec transform-set myset mode cbc
+crypto ipsec profile myprofile
+crypto isakmp policy 10
+interface Ethernet0
+interface Serial0/0/0
+ ip address 192.168.1.1 255.255.255.0
+ ip ospf network point-to-point
+interface Serial0/0/1
+ ip address 172.16.1.1 255.255.255.0
+ router bgp 1
+ neighbor 192.168.1.2 remote-as 1
+ neighbor 172.16.1.2 remote-as 1
+ ip route 10.1.0.0 255.255.0.0 192.168.1.2
+ ip route 172.16.0.0 255.255.0.0 172.16.1.2
+ crypto ipsec security-association lifetime traffic select
+ crypto map mymap 10 ipsec-isakmp
+ access-list 100 permit ip any host 10.1.0.1
+ crypto map mymap interface Serial0/0/0
+ crypto map mymap interface Serial0/0/1
+~~~","[""[batfish] Interface Ethernet0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0/1 has no \""no shutdown\"""", ""[batfish] Interface crypto map mymap  Serial0/0/0 has no \""no shutdown\"""", ""[batfish] Interface crypto map mymap  Serial0/0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'Ethernet'""]",[],"[""[batfish] Interface Ethernet0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0/0 has no \""no shutdown\"""", ""[batfish] Interface Serial0/0/1 has no \""no shutdown\"""", ""[batfish] Interface crypto map mymap  Serial0/0/0 has no \""no shutdown\"""", ""[batfish] Interface crypto map mymap  Serial0/0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid interface type 'Ethernet'""]","[{""overall"": 0.84, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.95, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 7, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.8548078536987305}]","1. Connect to the web interface of Router1 using a browser and administrator credentials.
+2. Navigate to the configuration menu and select ""Interfaces"" or ""Network Interfaces"".
+3. Select the interface that requires an IP address (e.g., Ethernet0).
+4. Choose the ""IP Address"" tab or section.
+5. Enter the desired IP address in the ""IP Address"" field.
+6. Set the subnet mask and default gateway for the selected interface.
+7. Save the changes and exit the configuration menu.
+8. Repeat steps 3-7 for any additional interfaces that require an IP address.
+9. Verify the new IP addresses by pinging or connecting to a device on the network.",CP,zephyr:latest,False,2026-12-24 20:11:50,1814.0,7.0
+vanguard_base,24,Access-lists,6	Deny FTP traffic from Router1 to external networks	Access-lists,False,0.8210000000000001,0.5,1.0,0.855,1.0,False,0.821,4.0,0.0,4.0,0.0,0,False,118.79789876937866,116.9,1.9,3.0,1.0,14.868491888046265,36.495315074920654,0.015067577362060547,65.5012788772583,1.0,0.0,"Router
+~~~
+Router1
+access-list 10 deny ftp 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ access-list extended DenyFromAny
+ access-list extended PermitFromAny
+ ip access-group DenyFromAny in
+ ip access-list extended PermitFromAny any permit any
+~~~","Router
+~~~
+Router1
+access-list 10 deny ftp 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ access-list extended DenyFromAny
+ access-list extended PermitFromAny
+ ip access-group DenyFromAny in
+ ip access-list extended PermitFromAny any permit any
+~~~","[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax"", ""[local] Unknown protocol 'ftp'""]",[],"[""[batfish] Interface FastEthernet0/1 has no \""no shutdown\"""", ""[batfish] Syntax check failed"", ""[local] Invalid ACL syntax"", ""[local] Unknown protocol 'ftp'""]","[{""overall"": 0.821, ""syntax"": 0.5, ""format"": 1.0, ""semantic"": 0.855, ""coverage"": 1.0, ""valid"": false, ""n_errors"": 5, ""bf"": ""RESPONDED"", ""api_error"": """", ""sec"": 1.9172132015228271}]","1. Log in to the router's console or web interface.
+2. Navigate to the access list configuration menu.
+3. Create a new access list (numbered sequence) specifically for denying FTP traffic from Router1 to external networks.
+4. Define the source IP address of Router1 and specify the range of external network addresses that should be denied.
+5. Specify the protocol as FTP (21).
+6. Configure the access list to deny this traffic.
+7. Apply the new access list to the appropriate interface(s) on Router1.
+8. Save and exit the configuration menu.
+9. Verify that the access list is working by attempting to connect to an external FTP server from Router1.",ACL,zephyr:latest,False,2026-12-24 20:13:49,1006.0,5.0
+vanguard_ft,0,Configuration Properties,9	Enable interface giga0/0 on Router1	Configuration Properties,True,0.911,0.8,1.0,0.855,1.0,,,,,,,0,True,531.5729558467865,,,,,,,,,,,,"command3
+~~~
+interface GigabitEthernet0/0
+ no shutdown
+ ip nat outside
+ ip nat inside source list NAT_ACL interface GigabitEthernet0/0
+ access-list 100 permit ip any any
+ ip route 192.168.1.0 255.255.255.0 172.16.1.1
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 22:46:10,,
+vanguard_ft,1,Access-lists,17	Set up Router1 to apply QoS policies based on MAC addresses.	Access-lists,True,0.8400000000000001,0.5,1.0,0.95,1.0,,,,,,,1,True,1019.4463305473328,,,,,,,,,,,,"exit
+~~~
+access-list 101 permit mac any any
+interface GigabitEthernet0/1
+ no shutdown
+interface FastEthernet0/1
+interface FastEthernet0/2
+interface FastEthernet0/3
+ ip dhcp snooping trust
+ router ospf 1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 172.16.1.0 0.0.0.255 area 0
+ ip route 192.168.2.0 255.255.255.0 172.16.1.1
+ ip address 192.168.1.1 255.255.255.0
+ ip address 172.16.1.1 255.255.255.0
+ ip address 192.168.2.1 255.255.255.0
+ ip dhcp pool DHCP_POOL
+ network-number 192.168.1.100 mask 255.255.255.0
+ ip access-list extended ACL_QOS
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 09:39:29,,
+vanguard_ft,2,Packet Forwarding,28	Configure Router4 to prioritize video streaming traffic using IP precedence.	Packet Forwarding,True,0.9299999999999999,0.8,1.0,0.95,1.0,,,,,,,0,False,424.8028929233551,,,,,,,,,,,,"DeviceName
+~~~
+interface FastEthernet0/1
+ access-list 101 permit tcp any any eq 80
+ ip address 192.168.1.4 255.255.255.0
+ no shutdown
+ Router1
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+ ip precedence 5
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 15:00:22,,
+vanguard_ft,3,Topology Routing Protocol,17	Change the administrative distance of OSPF on Router2 to prioritize routes	Topology Routing Protocol,True,0.92,0.8,1.0,0.9,1.0,,,,,,,0,False,451.0400788784027,,,,,,,,,,,,"DeviceName
+~~~
+Router2
+router ospf 1
+no shutdown
+network 0.0.0.0 0.0.0.0 area 20
+interface GigabitEthernet0/1
+ ip ospf network point-to-point
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 04:21:17,,
+vanguard_ft,4,Routing,30	Configure Router4 to use a different default gateway for specific traffic	Routing,True,0.94,0.8,1.0,1.0,1.0,,,,,,,0,False,320.6022562980652,,,,,,,,,,,,"command3
+~~~
+Router1
+router bgp 1
+network 10.1.0.0 255.255.0.0
+neighbor 10.0.0.254 remote-as 1
+ip route 10.1.0.0 255.255.0.0 10.0.0.254
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 06:52:47,,
+vanguard_ft,5,Tunnel,29	Configure GRE tunnel between Router2 and Router4	Tunnel,True,0.8500000000000001,0.5,1.0,1.0,1.0,,,,,,,0,True,695.7689838409424,,,,,,,,,,,,"tunnel
+~~~
+interface Tunnel0
+ no shutdown
+ ip address 192.168.4.1 255.255.255.0
+ ip address 192.168.4.2 255.255.255.0
+ crypto isakmp policy 10
+ crypto ipsec transform-set VPN esp-aes 256 esp-sha-hmac
+ crypto ipsec profile VPN
+ crypto ipsec interface Tunnel0
+ ip route 192.168.4.0 255.255.255.0 Tunnel0
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 21:13:49,,
+vanguard_ft,6,Configuration Properties,13	Enable interfaces giga0/2 on Router3 and Router1	Configuration Properties,False,0.795,0.8,1.0,0.9,0.5,,,,,,,3,True,954.5303733348846,,,,,,,,,,,,"command3
+~~~
+interface GigabitEthernet0/2
+ no shutdown
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/2
+interface GigabitEthernet0/
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 18:26:23,,
+vanguard_ft,7,Access-lists,2	Permit ICMP echo requests from Router3 LAN to Router2 LAN	Access-lists,True,0.8500000000000001,0.5,1.0,1.0,1.0,,,,,,,0,False,420.9446635246277,,,,,,,,,,,,"Router
+~~~
+ip access-list extended deny-icmp
+access-list 1 permit tcp any any eq 80
+ip access-list 1 in
+ip access-list extended ACLUDPLOG
+logging trap any line 1
+Router2
+ip routing
+access-list 101 permit icmp any host 192.168.3.0 0.0.0.255 echo
+ip access-group 101 in
+access-list 1 permit tcp
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 09:56:53,,
+vanguard_ft,8,Packet Forwarding,27	Implement Class-Based Traffic Management on Router3 for traffic shaping.	Packet Forwarding,True,0.94,0.8,1.0,1.0,1.0,,,,,,,0,False,545.750834941864,,,,,,,,,,,,"exit
+~~~
+interface GigabitEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/0
+ ip qos trust
+ Router1
+interface FastEthernet0/1
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 14:53:17,,
+vanguard_ft,9,Topology Routing Protocol,25	Change the priority of Router3 in the OSPF network	Topology Routing Protocol,True,0.8500000000000001,0.5,1.0,1.0,1.0,,,,,,,0,True,380.78421092033386,,,,,,,,,,,,"command3
+~~~
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface FastEthernet0/2
+ ip address 192.168.1.2 255.255.255.0
+interface FastEthernet0/3
+ ip address 192.168.1.3 255.255.255.0
+interface FastEthernet0/4
+ ip address 192.168.1.4 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 0.0.0.255 area 0
+ ip address 192.168.1.4 255.25
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 06:16:04,,
+vanguard_ft,10,Routing,24	Configure static route on Router2 for network 30.0.0.0/24	Routing,True,0.8500000000000001,0.5,1.0,1.0,1.0,,,,,,,0,False,331.7182915210724,,,,,,,,,,,,"command3
+~~~
+ip route 192.168.10.0 255.255.255.0 192.168.1.254
+ip route 0.0.0.0 0.0.0.0 192.168.1.254
+Router1
+router bgp 1
+network 10.1.0.0 255.255.0.0
+ip route
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 19:52:03,,
+vanguard_ft,11,Tunnel,19	Implement IPsec VPN between Router1 and Router4 for secure communication	Tunnel,True,0.815,0.8,1.0,1.0,0.5,,,,,,,0,True,656.247941493988,,,,,,,,,,,,"Router
+~~~
+Router1:
+Router4:
+Crypto Map:
+Router1
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 04:39:04,,
+vanguard_ft,12,Configuration Properties,3	Set Router2 LAN interface IP address to 10.0.0.1/24	Configuration Properties,True,0.94,0.8,1.0,1.0,1.0,,,,,,,2,False,903.759015083313,,,,,,,,,,,,"end
+~~~
+Router2
+interface FastEthernet0/1
+ ip address 10.0.0.1 255.255.255.0
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 21:53:40,,
+vanguard_ft,13,Access-lists,14	Permit HTTPS traffic from LAN to WAN on Router1	Access-lists,True,0.94,0.8,1.0,1.0,1.0,,,,,,,1,True,787.8001973628998,,,,,,,,,,,,"DeviceName
+~~~
+ip access-list extended DENYHTTPS
+interface FastEthernet0/1
+ no shutdown
+ ip routing
+ ip route 192.168.2.0 255.255.255.0 172.16.1.1
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 13:26:38,,
+vanguard_ft,14,Packet Forwarding,16	Configure Router4 to implement traffic shaping based on ACLs.	Packet Forwarding,True,0.8500000000000001,0.5,1.0,1.0,1.0,,,,,,,0,False,574.7520146369934,,,,,,,,,,,,"command3
+~~~
+Router1
+interface FastEthernet0/1
+ no shutdown
+ access-list 1 permit tcp any any eq 80
+ ip access-list 1 in
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 09:22:29,,
+vanguard_ft,15,Topology Routing Protocol,1	Disable OSPF on Router1	Topology Routing Protocol,True,0.92,0.8,1.0,0.9,1.0,,,,,,,0,False,353.0834484100342,,,,,,,,,,,,"command3
+~~~
+router ospf 1
+network 0.0.0.0 255.255.255.255 area 0
+network 0.0.0.0 0.0.0.0 area 0
+interface GigabitEthernet0/1
+ ip ospf network point-to-point
+ Router
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 01:53:10,,
+vanguard_ft,16,Routing,26	Configure static route on Router4 for network 20.0.0.0/24	Routing,True,0.8500000000000001,0.5,1.0,1.0,1.0,,,,,,,0,False,402.1294984817505,,,,,,,,,,,,"command3
+~~~
+Router1
+router bgp 1
+network 10.1.0.0 255.255.0.0
+neighbor 10.0.0.254 remote-as 1
+ip route 10.1.0.0 255.255.0.0 10.0.0.254
+ip route 10.1.0.0 255.255.0.
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 20:41:50,,
+vanguard_ft,17,Tunnel,30	Configure IPSec tunnel between Router1 and Router3	Tunnel,True,0.815,0.8,1.0,1.0,0.5,,,,,,,0,False,507.5103087425232,,,,,,,,,,,,"Router
+~~~
+Router3
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 21:22:17,,
+vanguard_ft,18,Configuration Properties,1	Configure Router1 LAN interface with IP address 192.168.1.1/24	Configuration Properties,True,0.92,0.8,1.0,0.9,1.0,,,,,,,0,False,505.7213842868805,,,,,,,,,,,,"DeviceName
+~~~
+ip route 0.0.0.0 0.0.0.0 192.168.1.254
+ip route 10.1.0.0 255.255.0.0 192.168.1.254
+access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ ip access-group 10 in
+ no shutdown
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 21:30:42,,
+vanguard_ft,19,Access-lists,26	Permit SSH traffic from Management Network to all routers	Access-lists,True,0.92,0.8,1.0,0.9,1.0,,,,,,,0,False,432.22042512893677,,,,,,,,,,,,"exit
+~~~
+interface GigabitEthernet0/1
+ ip access-group 100 in
+ Router1
+interface FastEthernet0/1
+ ip access-list extended ACLSSH
+ ip access-list extended SSHTraffic
+ logging trap ssh any
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 15:24:49,,
+vanguard_ft,20,Packet Forwarding,13	Implement Dynamic NAT on Router3 for LAN to WAN communication	Packet Forwarding,True,0.8400000000000001,0.5,1.0,0.95,1.0,,,,,,,0,True,727.1645891666412,,,,,,,,,,,,"MANDATORY
+~~~
+interface FastEthernet0/0
+ no shutdown
+ ip nat outside
+ ip address 192.168.1.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 Vlan20
+interface Vlan20
+ ip address 172.16.1.1 255.255.255.0
+ ip nat inside source list 1 interface FastEthernet0/0 overload
+ access-list 1 permit 192.168.1.0 any any
+ ip nat pool NAT_POOL 172.16.1.10 172.16.1.50 netmask 255.255.255.0
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 03:50:11,,
+vanguard_ft,21,Topology Routing Protocol,27	Implement BGP routing protocol on Router1 for external connectivity	Topology Routing Protocol,True,0.94,0.8,1.0,1.0,1.0,,,,,,,0,False,416.3702189922333,,,,,,,,,,,,"command3
+~~~
+router bgp 65001
+neighbor 203.0.113.1 remote-as 65002
+network 0.0.0.0 0.0.0.0
+neighbor 192.168.1.1 remote-as 65002
+network 0.0.0.0 mask 0.0.0.0
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-14 06:31:19,,
+vanguard_ft,22,Routing,25	Configure static route on Router3 for network 40.0.0.0/24	Routing,True,0.8500000000000001,0.5,1.0,1.0,1.0,,,,,,,0,False,344.63109374046326,,,,,,,,,,,,"command3
+~~~
+Router1
+router bgp 1
+network 10.1.0.0 255.255.0.0
+neighbor 10.0.0.254 remote-as 1
+ip route 10.1.0.0 255.255.0.0 10.0.0.254
+ip route 10.1.
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 20:35:07,,
+vanguard_ft,23,Configuration Properties,1	Configure IP addresses on Router1 interfaces	Configuration Properties,True,0.8566666666666666,0.8,1.0,1.0,0.6666666666666666,,,,,,,0,False,435.8263819217682,,,,,,,,,,,,"command3
+~~~
+Router1
+router bgp 1
+network 10.1.0.0 255.255.0.0
+neighbor 10.0.0.254 remote-as 1
+ip route 10.1.0.0 255.255.0.0 10.0.0.254
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 16:21:49,,
+vanguard_ft,24,Access-lists,6	Deny FTP traffic from Router1 to external networks	Access-lists,True,0.94,0.8,1.0,1.0,1.0,,,,,,,0,True,741.5869257450104,,,,,,,,,,,,"command3
+~~~
+access-list 100 permit ip any any
+ip access-group 100 in
+interface FastEthernet0/1
+ no shutdown
+ ip address 192.168.1.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.2.1
+ ip address 192.168.2.2 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.1.1
+ ip address 192.168.3.3 255.255.255.0
+ ip address 192.168.4.4 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.3.3
+ ip address 192.168.5.5 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.4.4
+ Router6
+~~~",,,,,,,reused:ultimate_results.csv,True,2026-08-13 10:39:46,,

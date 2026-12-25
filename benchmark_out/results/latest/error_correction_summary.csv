@@ -1,0 +1,4 @@
+variant,n,errors_detected_initial,errors_corrected,errors_remaining,errors_introduced,correction_rate_%,invalid_to_valid_rescued,initially_invalid
+zeroshot_base,150,482,0,482,0,0.0,0,56
+rag_base,150,507,0,507,0,0.0,0,79
+vanguard_base,150,560,39,575,54,6.96,8,92

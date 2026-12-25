@@ -1,0 +1,5 @@
+variant,name,n,syntax_%,format_%,semantic_%,coverage_%,valid_%,valid_ci95_lo,valid_ci95_hi,mean_overall,mean_repairs,mean_time_s,reused_rows,batfish_answers_lost_%
+vanguard_ft,VANGUARD (fine-tuned),25,64.0,100.0,100.0,84.0,96.0,80.46,99.29,0.88,0.28,554.63,25,
+zeroshot_base,Zero-shot (base),25,60.0,100.0,100.0,92.0,52.0,33.5,69.97,0.89,0.0,49.97,0,0.0
+vanguard_base,VANGUARD (base),25,60.0,100.0,100.0,88.0,48.0,30.03,66.5,0.89,0.04,198.65,0,0.0
+rag_base,RAG (base),25,52.0,100.0,100.0,88.0,40.0,23.4,59.26,0.87,0.0,71.46,0,0.0

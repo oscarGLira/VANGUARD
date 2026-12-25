@@ -1,0 +1,25 @@
+variant,category,n,valid_%
+zeroshot_base,Access-lists,5,20.0
+zeroshot_base,Configuration Properties,5,80.0
+zeroshot_base,Packet Forwarding,4,50.0
+zeroshot_base,Routing,4,50.0
+zeroshot_base,Topology Routing Protocol,4,50.0
+zeroshot_base,Tunnel,3,66.67
+rag_base,Access-lists,5,0.0
+rag_base,Configuration Properties,5,40.0
+rag_base,Packet Forwarding,4,50.0
+rag_base,Routing,4,25.0
+rag_base,Topology Routing Protocol,4,75.0
+rag_base,Tunnel,3,66.67
+vanguard_base,Access-lists,5,20.0
+vanguard_base,Configuration Properties,5,40.0
+vanguard_base,Packet Forwarding,4,75.0
+vanguard_base,Routing,4,0.0
+vanguard_base,Topology Routing Protocol,4,100.0
+vanguard_base,Tunnel,3,66.67
+vanguard_ft,Access-lists,5,100.0
+vanguard_ft,Configuration Properties,5,80.0
+vanguard_ft,Packet Forwarding,4,100.0
+vanguard_ft,Routing,4,100.0
+vanguard_ft,Topology Routing Protocol,4,100.0
+vanguard_ft,Tunnel,3,100.0

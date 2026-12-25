@@ -1,0 +1,1164 @@
+Requirement,Intent Type,Device Type,Similar Examples Found,Examples Shown,Generated Configuration,Valid,Issues,Total Time
+1	Allow HTTP traffic from LAN to WAN on Router1	Access-lists,acl,router,3,3,"Router
+~~~
+Router1
+access-list 1 permit tcp any any eq 80
+ip access-list 1 in
+no shutdown
+~~~",True,None,710.8833608627319
+2	Permit ICMP echo requests from Router3 LAN to Router2 LAN	Access-lists,acl,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,723.4439775943756
+3	Deny Telnet traffic from Router4 to any destination	Access-lists,acl,router,3,3,"Router
+~~~
+Router4
+ip access-list standard TelnetDeny
+interface FastEthernet0/0
+ ip access-group TelnetDeny in
+ no shutdown
+~~~",True,None,192.80616760253906
+4	Allow SSH traffic from Router2 LAN to Router1 LAN	Access-lists,acl,router,3,3,"per
+~~~
+Router2
+ip access-list extended ACLSSH
+no shutdown
+ip access-list extended SSHTraffic
+logging trap ssh any
+~~~",False,Garbage output detected,718.0547862052917
+5	Permit SNMP traffic from Management Network to all routers	Access-lists,acl,router,3,3,"Router
+~~~
+Router
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable authentication md5
+snmp-server enable privacy aes
+snmp-server host 10.1.1.1 version 3 community private auth md5 privacy aes
+no shutdown
+interface GigabitEthernet0/0
+~~~",True,None,173.5737030506134
+6	Deny FTP traffic from Router1 to external networks	Access-lists,acl,router,3,3,"Router
+~~~
+Router1
+access-list 6 deny ftp any
+interface FastEthernet0/1
+ ip access-group 6 in
+ no shutdown
+ IP: s=192.168.1.10, d=ftp.example.com [10.0.0.1], p=54321, len 1024
+~~~",True,None,725.9923551082611
+7	Allow DNS traffic from LAN to WAN on Router3	Access-lists,acl,router,3,3,"Router
+~~~
+Router3
+ip access-list 7 in
+no shutdown
+interface FastEthernet0/1
+interface Serial0/0
+~~~",True,None,243.58130741119385
+8	Permit ICMP echo replies from WAN to LAN on Router4	Access-lists,acl,router,3,3,"Router
+~~~
+Router4
+access-list 8 permit icmp any any echo
+ip access-list 8 in
+~~~",True,None,198.8740451335907
+9	Deny UDP traffic on port 69 from LAN to WAN on Router2	Access-lists,acl,router,3,3,"command3
+~~~
+Router2
+ip access-list extended DENY_UDP_PORT69
+access-list extended ALLOW_ALL
+interface FastEthernet0/1
+ ip access-group DENY_UDP_PORT69 in
+ ip access-group ALLOW_ALL out
+ no shutdown
+~~~",False,Garbage output detected,213.87854075431824
+10	Allow NTP traffic from Router4 to external time servers	Access-lists,acl,router,3,3,"exit
+~~~
+Router4
+access-list 10 permit udp any any eq 123
+ntp server 1.pool.ntp.org
+interface FastEthernet0/0
+ no shutdown
+interface Serial0/0
+ ip route 0.0.0.0 0.0.0.0 Router5
+~~~",False,Garbage output detected,637.0170731544495
+11	Permit SMTP traffic from Router1 LAN to Router3 LAN	Access-lists,acl,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,179.91358137130737
+12	Deny SNMP traffic from WAN to LAN on Router2	Access-lists,acl,router,3,3,"Router
+~~~
+Router2
+access-list 101 deny snmp any any
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+no shutdown
+~~~",True,None,166.8940715789795
+13	Allow TFTP traffic from Router3 to Router4	Access-lists,acl,router,3,3,"Router
+~~~
+access-list 1 permit tcp any any eq 66
+ip access-list 1 in
+interface FastEthernet0/1
+ ip access-group 1 in
+ no shutdown
+~~~",True,None,727.0343868732452
+14	Permit HTTPS traffic from LAN to WAN on Router1	Access-lists,acl,router,3,3,"end
+~~~
+Router1
+ip access-list extended DENYHTTPS
+interface FastEthernet0/0
+ no shutdown
+ ip routing
+~~~",False,Garbage output detected,679.8010098934174
+15	Deny NetBIOS traffic from Router2 to Router1	Access-lists,acl,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,680.560129404068
+16	Allow ICMP traffic from Router1 to Router4	Access-lists,acl,router,3,3,"end
+~~~
+ip access-list extended deny-icmp
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ ip access-list extended deny-icmp in
+ ip access-list extended deny-icmp out
+ no shutdown
+interface Serial0/0
+ ip address 172.16.1.1 255.255.255.0
+ ip access-group deny-icmp in
+ ip access-group deny-icmp out
+~~~",False,Garbage output detected,299.89338731765747
+17	Permit SNMP traps from Router3 to Management Network	Access-lists,acl,router,3,3,"Router
+~~~
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+interface FastEthernet0/1
+ no shutdown
+ ip address 192.168.1.1 255.255.255.0
+~~~",True,None,217.67944979667664
+18	Deny Telnet traffic from WAN to LAN on Router4	Access-lists,acl,router,3,3,"WANRouter
+~~~
+Router4
+access-list 18 deny telnet any 192.168.0.0 0.0.255
+interface FastEthernet0/1
+ ip access-group 18 in
+ no shutdown
+ access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+ ip access-group 10 in
+ ip access-list standard TelnetAccess
+ logging trap telnet
+ access-list 1 permit tcp any any eq 80
+ ip access-list 1 in
+~~~",True,None,328.05686020851135
+19	Allow SSH traffic from WAN to Router3	Access-lists,acl,router,3,3,"command3
+~~~
+Router3
+ip access-list extended SSHTraffic
+logging trap ssh any
+no shutdown
+interface FastEthernet0/1
+~~~",False,Garbage output detected,688.3485231399536
+20	Permit HTTP traffic from Router2 to Router1	Access-lists,acl,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,727.100545167923
+21	Deny ICMP traffic from Router4 to Router2	Access-lists,acl,router,3,3,"no
+~~~
+Router4
+ip access-list extended deny-icmp
+interface FastEthernet0/1
+ ip access-group 10 in
+ no shutdown
+~~~",False,Garbage output detected,731.8126103878021
+22	Allow FTP traffic from LAN to WAN on Router2	Access-lists,acl,router,3,3,"Router
+~~~
+Router2
+access-list 22 permit ftp any any
+ip access-list 22 in
+interface FastEthernet0/1
+ ip access-group 22 in
+ no shutdown
+~~~",True,None,178.728942155838
+23	Permit ICMP traffic from WAN to LAN on Router1	Access-lists,acl,router,3,3,"WANRouter
+~~~
+Router1
+access-list 23 permit icmp any any
+ip access-list 23 in
+no shutdown
+access-list 1 permit tcp any any eq 80
+ip access-list 1 in
+access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ ip access-group 10 in
+ ip dhcp snooping trust
+ ip dhcp snooping vlan 1
+~~~",True,None,723.0438802242279
+24	Deny DNS traffic from Router1 LAN to Router2 LAN	Access-lists,acl,router,3,3,"Router
+~~~
+Router1
+access-list 10 deny dns any 192.168.2.0 0.0.0.255
+interface FastEthernet0/1
+ ip access-group 10 in
+ no shutdown
+~~~",True,None,191.68716883659363
+25	Allow SMTP traffic from LAN to WAN on Router4	Access-lists,acl,router,3,3,"Router
+~~~
+Router4
+access-list 25 permit smtp
+ip access-list 25 in
+interface FastEthernet0/1
+ ip access-group 25 in
+ no shutdown
+~~~",True,None,178.87942218780518
+26	Permit SSH traffic from Management Network to all routers	Access-lists,acl,router,3,3,"Router
+~~~
+Router1
+interface FastEthernet0/1
+ no shutdown
+ ip access-list extended ACLSSH
+ logging trap ssh any
+~~~",False,Garbage output detected,184.50182390213013
+27	Deny SNMP traffic from Router2 to Router4	Access-lists,acl,router,3,3,"DeviceName
+~~~
+access-list 101 deny snmp any 192.168.4.0 0.0.0.255
+interface FastEthernet0/0
+ no shutdown
+interface Serial0/1
+interface FastEthernet
+~~~",True,None,712.8675708770752
+28	Allow Telnet traffic from Router1 LAN to Router3 LAN	Access-lists,acl,router,3,3,"command3
+~~~
+Router1 (LAN interface)
+ip access-list standard TelnetAccess
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ ip access-group TelnetAccess in
+ no shutdown
+ Router3 (LAN interface)
+ ip address 192.168.3.1 255.255.255.0
+~~~",True,None,220.68709635734558
+29	Permit ICMP traffic from Router3 to Router1	Access-lists,acl,router,3,3,"Router
+~~~
+ip access-list extended permit-icmp
+Router
+~~~",False,Garbage output detected,740.7850317955017
+30	Deny HTTP traffic from WAN to LAN on Router3	Access-lists,acl,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,195.63705778121948
+1	Configure IP addresses on Router1 interfaces	Configuration Properties,general_config,router,3,3,"enforces
+~~~
+Router1
+crypto isakmp policy 1
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+~~~",True,None,830.1806025505066
+2	Configure IP addresses on Router2 interfaces	Configuration Properties,general_config,router,3,3,"enforces
+~~~
+Router2
+interface GigabitEthernet0/0
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+ ip route 0.0.0.0 0.0.0.0 192.168.1.1
+ crypto isakmp policy 1
+ crypto ipsec transform-mode esp
+ ipsec security-association address-mode tunnel
+ ipsec security-association lifetime 3600
+ crypto map 1
+ crypto isakmp key 1 router2
+ ipsec site-to-site tunnel 1
+ ipsec-isakmp version 2
+ ipsec-isakmp authentication pre-shared key
+ ipsec-isakmp encryption aes 256
+ ipsec-isakmp integrity sha 256
+ ipsec-isakmp group 5
+~~~",True,None,317.003292798996
+3	Configure IP addresses on Router3 interfaces	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/1
+ ip address 192.168.1.100/24
+ no shutdown
+interface Serial0/0
+ ip address 172.16.1.100/24
+~~~",True,None,151.4510350227356
+4	Configure IP addresses on Router4 interfaces	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router4
+interface FastEthernet0/1
+ ip address 192.168.1.100/24
+ no shutdown
+interface Serial0/0
+ ip address 172.16.30.100/24
+ ip route 10.1.0.0 255.255.0.0 192.168.1.100
+~~~",True,None,181.61796116828918
+5	Enable interfaces giga0/0 on Router1 and Router3	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router1:
+Router3:
+~~~",True,None,377.07362127304077
+6	Enable interfaces giga0/1 on Router1 and Router2	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router1:
+Router2:
+~~~",True,None,413.64974451065063
+7	Enable interfaces giga0/2 on Router1 and Router4	Configuration Properties,general_config,router,3,3,"exit
+~~~
+Router1:
+Router4:
+Router1
+interface GigabitEthernet0/2
+ no shutdown
+interface GigabitEthernet0/3
+interface GigabitEthernet0/4
+interface GigabitEthernet1/0
+interface GigabitEthernet1/1
+interface GigabitEthernet2/0
+interface GigabitEthernet3/0
+ Router4
+~~~",False,Garbage output detected,730.9208462238312
+8	Enable interfaces giga0/0 on Router2 and Router4	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router2 and Router4:
+~~~",True,None,424.79723477363586
+9	Enable interfaces giga0/1 on Router2 and Router1	Configuration Properties,general_config,router,3,3,"inherit
+~~~
+Router2
+interface GigabitEthernet0/1
+ no shutdown
+~~~",True,None,217.01058745384216
+10	Enable interfaces giga0/2 on Router2 and Router3	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router2 and Router3:
+~~~",True,None,721.2479557991028
+11	Enable interfaces giga0/0 on Router3 and Router4	Configuration Properties,general_config,router,3,3,"command3
+~~~
+Router3 and Router4:
+interface GigabitEthernet0/0
+ no shutdown
+ ip nat outside
+ ip nat inside source list NAT-ACL interface GigabitEthernet0/0
+ access-list NAT-ACL extended permit tcp any any
+ access-list NAT-ACL extended permit udp any any
+~~~",False,Garbage output detected,552.7843990325928
+12	Enable interfaces giga0/1 on Router3 and Router2	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router3 and Router2:
+Router2
+~~~",True,None,736.7520906925201
+13	Enable interfaces giga0/2 on Router3 and Router1	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router3 and Router1:
+Router3:
+Router1:
+~~~",True,None,254.62820148468018
+14	Enable interfaces giga0/0 on Router4 and Router2	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router4:
+Router2:
+~~~",True,None,244.65604162216187
+15	Enable interfaces giga0/1 on Router4 and Router3	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router4 and Router3:
+~~~",True,None,483.5049660205841
+16	Enable interfaces giga0/2 on Router4 and Router1	Configuration Properties,general_config,router,3,3,"command3
+~~~
+Router4:
+Router1:
+~~~",True,None,818.3389344215393
+17	Configure routing protocol between Router1 and Router2	Topology Routing Protocol,general_config,router,3,3,"command3
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+ crypto isakmp policy 1
+ crypto ipsec transform-mode esp
+ ipsec security-association address-mode tunnel
+ ipsec security-association lifetime 3600
+interface GigabitEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+interface GigabitEthernet0/2
+ ip address 192.168.2.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.2.2
+ crypto isakmp key 1 router1
+ ipsec site-to-site tunnel 1
+ ipsec-isakmp version 2
+ ipsec-isakmp authentication pre-shared key
+ ipsec-isakmp encryption aes 256
+ ipsec-isakmp integrity sha 256
+ ipsec-isakmp group 5
+~~~",True,None,374.9737796783447
+18	Configure routing protocol between Router1 and Router3	Topology Routing Protocol,general_config,router,3,3,"CoreSwitch
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+ ip route 172.16.20.0 255.255.24.0 192.168.1.254
+ ip route 10.1.0.0 255.255.255.0 172.16.0.254
+ Router3
+ ip address 192.168.1.254 255.255.255.0
+ router ospf 1
+ network 192.168.1.0 0.0.0.255 area 0
+ neighbor 192.168.1.254
+ network 172.16.0.0 0.255.255.0 area 0
+~~~",True,None,759.0843703746796
+19	Configure routing protocol between Router1 and Router4	Topology Routing Protocol,general_config,router,3,3,"Router
+~~~
+Router1:
+Router4:
+~~~",True,None,317.97663283348083
+20	Configure routing protocol between Router2 and Router4	Topology Routing Protocol,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,364.39418053627014
+21	Configure routing protocol between Router2 and Router3	Topology Routing Protocol,general_config,router,3,3,"Router
+~~~
+ip route 172.16.20.0 255.255.24.0 192.168.1.254
+no shutdown
+~~~",True,None,225.53460431098938
+22	Configure routing protocol between Router3 and Router4	Topology Routing Protocol,general_config,router,3,3,"Router
+~~~
+ip route 172.16.20.0 255.255.240.0 192.168.1.254
+no shutdown
+~~~",True,None,223.8967683315277
+23	Configure static route on Router1 for network 50.0.0.0/24	Routing,static_route,router,3,3,"Router
+~~~
+Router1
+ip route 50.0.0.0 255.255.0.0 192.168.1.254
+~~~",True,None,241.76400756835938
+24	Configure static route on Router2 for network 30.0.0.0/24	Routing,static_route,router,3,3,"exit
+~~~
+Router2
+ip route 30.0.0.0 255.255.255.0 192.168.1.254
+no shutdown interface GigabitEthernet0/0
+no shutdown interface GigabitEthernet0/1
+Router2(
+~~~",False,Garbage output detected,786.9949595928192
+25	Configure static route on Router3 for network 40.0.0.0/24	Routing,static_route,router,3,3,"Router
+~~~
+Router3
+ip route 40.0.0.0 255.255.0.0 192.168.1.254
+interface FastEthernet0/0
+ no shutdown
+interface Serial0/0
+~~~",True,None,267.4507269859314
+26	Configure static route on Router4 for network 20.0.0.0/24	Routing,static_route,router,3,3,"Router
+~~~
+Router4
+ip route 20.0.0.0 255.255.0.0 192.168.1.254
+no shutdown
+~~~",True,None,194.43620443344116
+27	Allow traffic from h1 to h2 through Router1	Access-lists,acl,router,3,3,"Router
+~~~
+Router1
+access-list 1 permit tcp any any eq 80
+ip access-list 1 in
+interface FastEthernet0/1
+ ip access-group 1 in
+ no shutdown
+~~~",True,None,185.82371377944946
+28	Allow traffic from h2 to h1 through Router3	Access-lists,acl,router,3,3,"Router
+~~~
+Router3
+access-list 28 permit tcp any any eq 80
+ip access-list 28 in
+interface FastEthernet0/1
+ ip access-group 28 in
+ no shutdown
+~~~",True,None,198.93300247192383
+29	Configure GRE tunnel between Router2 and Router4	Tunnel,general_config,router,3,3,"command3
+~~~
+interface Tunnel0
+ ip address 192.168.1.4 255.255.255.252
+ ip tunnel source GigabitEthernet0/0
+ ip tunnel destination 192.168.2.2
+ no shutdown
+ crypto isakmp policy 1
+ crypto ipsec transform-mode esp
+ crypto map 1
+ ipsec transform-mode quick-mode
+ crypto ipsec profile quick-mode
+ ipsec interface ipsec0
+ ipsec profile quick-mode
+ ipsec peer Router2
+ ipsec-address 192.168.1.2
+~~~",True,None,384.823166847229
+30	Configure IPSec tunnel between Router1 and Router3	Tunnel,general_config,router,3,3,"command3
+~~~
+Router1
+crypto isakmp policy 1
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ crypto isakmp key 1 router1
+ ipsec site-to-site tunnel 1
+ ipsec-isakmp version 2
+ ipsec-isakmp authentication pre-shared key
+ ipsec-isakmp encryption aes 256
+ ipsec-isakmp integrity sha 256
+ ipsec-isakmp group 5
+~~~",True,None,327.99187684059143
+1	Configure Router1 LAN interface with IP address 192.168.1.1/24	Configuration Properties,general_config,router,3,3,"command3
+~~~
+Router1
+interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+~~~",True,None,749.8466639518738
+2	Configure Router1 WAN interface with DHCP	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+ ip dhcp pool WANPool
+ network 192.168.1.0 255.255.255.0
+~~~",True,None,205.43150162696838
+3	Set Router2 LAN interface IP address to 10.0.0.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router2
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+~~~",True,None,799.7214460372925
+4	Configure Router2 WAN interface with static IP address 203.0.113.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,209.11336636543274
+5	Enable Router3 LAN interface with IP address 172.16.1.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,744.3747017383575
+6	Configure Router3 WAN interface with PPPoE	Configuration Properties,general_config,router,3,3,"DeviceName
+~~~
+interface WAN
+ ip address 10.1.1.3 255.255.255.0
+ no shutdown
+~~~",True,None,272.1749486923218
+7	Set Router4 LAN interface IP address to 192.168.2.1/24	Configuration Properties,general_config,router,3,3,"WANRouter
+~~~
+Router4
+interface FastEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+ access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+ ip access-group 10 in
+ ip route 172.16.20.0 255.255.240.0 192.168.1.254
+~~~",True,None,816.9722499847412
+8	Configure Router4 WAN interface with DHCP	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,216.6577663421631
+9	Enable interface giga0/0 on Router1	Configuration Properties,general_config,router,3,3,"command3
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,734.4109838008881
+10	Configure Router1 interface giga0/1 with IP address 10.0.0.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router1
+interface GigabitEthernet0/1
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+~~~",True,None,782.9384841918945
+11	Configure Router1 interface giga0/2 with IP address 40.0.0.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,216.35037541389465
+12	Enable interface giga0/0 on Router2	Configuration Properties,general_config,router,3,3,"exit
+~~~
+interface GigabitEthernet0/0
+ no shutdown
+~~~",False,Garbage output detected,194.6767439842224
+13	Configure Router2 interface giga0/1 with IP address 10.0.0.2/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router2
+interface GigabitEthernet0/1
+ no shutdown
+ ip address 10.0.0.2 255.255.0.0
+~~~",True,None,190.0801112651825
+14	Configure Router2 interface giga0/2 with IP address 20.0.0.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,221.28741836547852
+15	Enable interface giga0/0 on Router3	Configuration Properties,general_config,router,3,3,"inherit
+~~~
+Router3
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,744.7458143234253
+16	Configure Router3 interface giga0/1 with IP address 30.0.0.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,191.81991124153137
+17	Configure Router3 interface giga0/2 with IP address 20.0.0.2/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,211.45172095298767
+18	Enable interface giga0/0 on Router4	Configuration Properties,general_config,router,3,3,"inherit
+~~~
+Router4
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,174.91760921478271
+19	Configure Router4 interface giga0/1 with IP address 30.0.0.2/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router4
+interface GigabitEthernet0/1
+ ip address 30.0.0.2 255.255.255.0
+ no shutdown
+~~~",True,None,181.99371194839478
+20	Configure Router4 interface giga0/2 with IP address 40.0.0.2/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,202.42049503326416
+21	Enable interface giga0/0 on h1	Configuration Properties,general_config,router,3,3,"DeviceName
+~~~
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,164.47204875946045
+22	Enable interface giga0/0 on h2	Configuration Properties,general_config,router,3,3,"DeviceName
+~~~
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,180.72883081436157
+23	Configure Router1 interface giga0/0 with IP address 192.168.1.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+~~~",True,None,263.5078077316284
+24	Configure Router2 interface giga0/0 with IP address 50.0.0.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,199.35319185256958
+25	Configure Router3 interface giga0/0 with IP address 172.16.1.1/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,248.40422129631042
+26	Configure Router4 interface giga0/0 with IP address 50.0.0.2/24	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,200.1428258419037
+27	Enable interface giga0/1 on Router1	Configuration Properties,general_config,router,3,3,"inherit
+~~~
+Router1
+interface GigabitEthernet0/1
+ no shutdown
+~~~",True,None,205.8742220401764
+28	Enable interface giga0/1 on Router2	Configuration Properties,general_config,router,3,3,"inherit
+~~~
+interface GigabitEthernet0/1
+ no shutdown
+~~~",True,None,185.04533910751343
+29	Enable interface giga0/2 on Router1	Configuration Properties,general_config,router,3,3,"inherit
+~~~
+Router1
+interface GigabitEthernet0/2
+ no shutdown
+~~~",True,None,202.3245153427124
+30	Enable interface giga0/2 on Router3	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,222.21439838409424
+1	Disable OSPF on Router1	Topology Routing Protocol,ospf,router,3,3,"Router
+~~~
+Router1
+interface GigabitEthernet0/1
+ no shutdown
+interface GigabitEthernet0/2
+~~~",True,None,763.1851983070374
+2	Enable OSPF on Router2	Topology Routing Protocol,ospf,router,3,3,"Router
+~~~
+Router2
+router ospf 1
+network 10.0.0.0 0.255.255.0 area 1
+interface GigabitEthernet0/1
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+ router-ospf neighbor 10.0.0.2 area 1
+ ip address 10.0.0.1 255.255.255.0 no shutdown
+~~~",True,None,243.03109192848206
+3	Change the IP address of Router3 LAN interface to a new subnet	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/0
+ ip address 192.168.1.100 255.255.255.0
+ no shutdown
+~~~",True,None,717.0986936092377
+3	Change the IP address of Router3 LAN interface to a new subnet	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/0
+ ip address 192.168.1.100 255.255.255.0
+ no shutdown
+~~~",True,None,125.72468686103821
+4	Increase the bandwidth of Router1's WAN interface to accommodate more traffic	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,192.83982849121094
+5	Decrease the bandwidth of Router2's LAN interface to limit traffic	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,615.5733742713928
+6	Add a new VLAN to Router3's LAN interface for network segmentation	Configuration Properties,vlan,switch,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,127.1783356666565
+7	Remove VLAN from Router4's LAN interface for simplification	Configuration Properties,vlan,switch,3,3,"LANSwitch
+~~~
+Router4
+interface FastEthernet0/1
+ no shutdown
+ Router1
+~~~",True,None,623.4131278991699
+8	Configure Router1 to Router2 link to use a different encapsulation method	Configuration Properties,general_config,router,3,3,"command3
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,248.4900872707367
+9	Implement Quality of Service (QoS) policies on Router2 for VoIP traffic	Configuration Properties,qos,router,3,3,"command3
+~~~
+Router2
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+~~~",True,None,676.6858749389648
+10	Increase the MTU size on Router3's WAN interface to support jumbo frames	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,683.1611914634705
+11	Configure Router4 to use a different routing protocol for WAN connectivity	Topology Routing Protocol,general_config,router,3,3,"Router
+~~~
+Router4
+router bgp 65001
+neighbor 172.16.1.1 remote-as 65002
+network 192.168.1.0 mask 255.255.255.0
+~~~",True,None,172.33998322486877
+12	Implement Port Address Translation (PAT) on Router1 for outbound internet access	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,692.8454413414001
+13	Implement Dynamic NAT on Router3 for LAN to WAN communication	Packet Forwarding,nat,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,699.2779741287231
+14	Configure Router2 to act as a DHCP server for its LAN network	Configuration Properties,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,702.145336151123
+15	Disable IPv6 routing on Router4	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router4
+~~~",True,None,220.44244146347046
+16	Implement IPv6 addressing on Router1's WAN interface	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router1 (WAN interface)
+interface GigabitEthernet0/0
+ ipv6 address 2001:DB8::1/64
+ no shutdown
+ ip routing
+ ipv6 unicast-routing
+ router eigrp 1
+ network 2001:DB8::/32
+ router-id 65100
+ IPv6 Address: 2001:DB8::1/64
+~~~",True,None,701.1472907066345
+17	Change the administrative distance of OSPF on Router2 to prioritize routes	Topology Routing Protocol,ospf,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,183.64696764945984
+18	Configure Router3 to advertise specific routes via OSPF	Topology Routing Protocol,ospf,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,189.29606175422668
+19	Implement IPsec VPN between Router1 and Router4 for secure communication	Tunnel,general_config,router,3,3,"enforces
+~~~
+Router1
+crypto isakmp policy 1
+crypto ipsec transform-mode esp
+ipsec security-association address-mode tunnel
+ipsec security-association lifetime 3600
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+ ip route 0.0.0.0 0.0.0.0 192.168.2.2
+ crypto isakmp key 1 router1
+ ipsec site-to-site tunnel 1
+ ipsec-isakmp version 2
+ ipsec-isakmp authentication pre-shared key
+ ipsec-isakmp encryption aes 256
+ ipsec-isakmp integrity sha 256
+ ipsec-isakmp group 5
+~~~",True,None,343.9074020385742
+20	Enable SNMP on all routers for network monitoring	Configuration Properties,general_config,router,3,3,"R1
+~~~
+RouterName
+snmp-server community public RO
+snmp-server community private RW
+snmp-server enable traps
+snmp-server host 192.0.2.1 version 2c community public
+no shutdown
+interface FastEthernet0/0
+~~~",True,None,161.79328870773315
+21	Configure Router2 to authenticate users connecting through Telnet	Configuration Properties,general_config,router,3,3,"command3
+~~~
+Router2
+aaa new-model
+aaa authentication login default group console
+aaa authentication login default group tacacs+
+ip domain name example.com
+ip name-server 8.8.8.8
+ip name-server 8.8.4.4
+interface FastEthernet0/0
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ ip tcp adjust-mss 1450
+ ip tcp quick-startup
+ ip tcp window-scaling
+ Router1
+ aaa authorization exec default group tacacs+
+ ip tacacs+ source-interface GigabitEthernet0/0
+ aaa authentication password default group tacacs+
+ aaa accounting start-stop default group tacacs+
+ aaa authentication login default local
+ aaa authorization exec default local
+~~~",True,None,362.799533367157
+22	Implement SSH on Router3 for secure remote management	Configuration Properties,general_config,router,3,3,"exit
+~~~
+Router3
+interface FastEthernet0/1
+ no shutdown
+ ip access-list extended SSH_ALLOW
+ logging trap ssh any
+ Router1
+ ip access-list extended ACLSSH
+ ip access-list extended SSHTraffic
+~~~",False,Garbage output detected,711.1250422000885
+23	Configure Router4 to use a different DNS server for name resolution	Configuration Properties,general_config,router,3,3,"Router
+~~~
+Router4
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ name Router4
+interface FastEthernet0/1
+ ip address 192.168.40.1 255.255.255.0
+ name Router4-VLAN40
+ ip routing
+ ip name-server 8.8.8.8
+ ip name-server 8.8.4.4
+ vlan 40
+ name VLAN40
+interface FastEthernet0/1.40
+ name VLAN40-Port
+~~~",True,None,182.11295080184937
+24	Implement Access Control Lists (ACLs) on Router1 to filter inbound traffic	Access-lists,acl,router,3,3,"Router
+~~~
+Router1
+access-list 10 deny ip 192.168.1.0 0.0.0.255 any
+interface FastEthernet0/1
+ ip access-group 10 in
+ no shutdown
+~~~",True,None,205.23333144187927
+25	Change the priority of Router3 in the OSPF network	Topology Routing Protocol,ospf,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,265.99556970596313
+26	Configure Router4 to perform NAT overload for LAN to WAN traffic	Packet Forwarding,nat,router,3,3,"EdgeRouter
+~~~
+Router4
+interface Vlan20
+ no shutdown
+ ip nat outside
+interface Serial0/0/0
+ ip address 192.168.1.1 255.255.255.0
+interface fastethernet0/0
+~~~",True,None,190.45769739151
+27	Implement BGP routing protocol on Router1 for external connectivity	Topology Routing Protocol,bgp,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,738.2355794906616
+28	Configure Router2 to use a different routing metric for OSPF	Topology Routing Protocol,ospf,router,3,3,"exit
+~~~
+router ospf 1
+network 0.0.0.0 0.0.0.0 area 20
+interface GigabitEthernet0/1
+ ip ospf network point-to-point
+ no shutdown
+~~~",False,Garbage output detected,169.16010761260986
+29	Implement VRF (Virtual Routing and Forwarding) on Router3 for network isolation	Configuration Properties,general_config,router,3,3,"exit
+~~~
+interface GigabitEthernet0/0/0
+ description Connected to Server1
+ ip address 192.168.1.100/24
+ no shutdown
+interface GigabitEthernet0/0/1
+ description Connected to Server2
+ ip address 192.168.2.100/24
+ ip vrf my_vrf
+interface GigabitEthernet0/0/0.my_vrf
+ description Connected to Server1 (VRF)
+ ip address 10.1.0.1/24
+interface GigabitEthernet0/0/1.my_vrf
+ description Connected to Server2 (VRF)
+ ip address 10.2.0.1/24
+ ip route 10.1.0.0/16 vrf my_vrf 192.168.1.254
+ ip route 10.2.0.0/16 vrf my_vrf 192.168.2.254
+~~~",False,Garbage output detected,242.124666929245
+30	Configure Router4 to use a different default gateway for specific traffic	Routing,static_route,router,3,3,"command3
+~~~
+Router4
+ip route 10.1.0.0 255.255.0.0 192.168.1.254
+no shutdown
+Router4 (complete configuration)
+interface GigabitEthernet0/0
+interface GigabitEthernet0/1
+~~~",True,None,272.5824191570282
+1	Implement traffic shaping on Router1 to limit bandwidth for HTTP traffic.	Packet Forwarding,qos,router,3,3,"Router
+~~~
+Router1
+interface GigabitEthernet0/0
+ ip qos trust
+ no shutdown
+~~~",True,None,181.2753517627716
+2	Configure Router2 to prioritize VoIP traffic over other traffic types.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router2
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,182.24557662010193
+3	Implement Class-Based Weighted Fair Queuing (CBWFQ) on Router3 for LAN traffic.	Packet Forwarding,general_config,router,3,3,"exit
+~~~
+Router3
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+interface FastEthernet0/3
+~~~",False,Garbage output detected,217.571129322052
+4	Configure Router4 to classify and mark packets for expedited forwarding (EF).	Packet Forwarding,general_config,router,3,3,"exit
+~~~
+Router4
+router eigrp 100
+network 0.0.0.0 0.0.0.0
+router-id 1.1.1.1
+interface GigabitEthernet0/0
+ no shutdown
+~~~",False,Garbage output detected,200.32719326019287
+5	Implement policy-based QoS on Router1 to prioritize traffic from specific VLANs.	Access-lists,vlan,switch,3,3,"Router
+~~~
+Router1
+interface Vlan10
+ ip address 10.1.1.1/24
+ no shutdown
+ access-list 101 permit tcp any any eq 5060
+interface FastEthernet0/1
+interface FastEthernet0/2
+~~~",True,None,173.2161238193512
+6	Configure Router2 to apply traffic policing to limit outbound traffic on WAN interface.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router2
+interface FastEthernet0/1
+ ip police police-map wan-policing
+ no shutdown
+~~~",True,None,220.4636149406433
+7	Implement Low Latency Queuing (LLQ) on Router3 for real-time application traffic.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,227.81996297836304
+8	Set up Router4 to throttle P2P traffic to prevent it from consuming excessive bandwidth.	Packet Forwarding,general_config,router,3,3,"command3
+~~~
+Router4
+interface FastEthernet0/1
+ ip police police-map p2p
+ no shutdown
+ Router1
+ ip police police-map ip1
+interface GigabitEthernet0/0
+ ip qos trust
+~~~",True,None,287.42685294151306
+9	Configure Router1 to prioritize VoIP traffic based on DSCP markings.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router1
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,173.26245880126953
+10	Implement Weighted Random Early Detection (WRED) on Router2 to manage congestion.	Packet Forwarding,general_config,router,3,3,"command3
+~~~
+Router2
+interface FastEthernet0/1
+ ip wred random-detect
+ no shutdown
+~~~",True,None,213.2960228919983
+11	Configure Router3 to apply rate limiting on specific subnets.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/1
+ ip address 172.16.1.1 255.255.255.0
+ no shutdown
+~~~",True,None,230.49473357200623
+12	Set up Router4 to prioritize video conferencing traffic.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router4
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,212.1765375137329
+13	Implement Priority Queuing on Router1 for critical application traffic.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,289.7258143424988
+14	Configure Router2 to prioritize SIP traffic over HTTP traffic.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router2
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+~~~",True,None,166.22026705741882
+15	Implement Class-Based Policing (CBP) on Router3 to control traffic rate.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/1
+ ip police police-map cbp
+ no shutdown
+~~~",True,None,145.6528480052948
+16	Configure Router4 to implement traffic shaping based on ACLs.	Packet Forwarding,acl,router,3,3,"Router
+~~~
+Router4
+access-list 1 permit tcp any any eq 80
+ip access-list 1 in
+interface FastEthernet0/1
+ ip access-group 1 in
+ no shutdown
+~~~",True,None,195.19077849388123
+17	Set up Router1 to apply QoS policies based on MAC addresses.	Access-lists,acl,router,3,3,"Router
+~~~
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+interface FastEthernet0/3
+ access-list 101 permit mac any any
+ access-list 102 deny ip any any
+~~~",True,None,126.60965156555176
+18	Implement Link Fragmentation and Interleaving (LFI) on Router2 for VoIP traffic.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+! No valid commands generated
+~~~",True,None,220.4857304096222
+19	Configure Router3 to prioritize interactive traffic using IP precedence.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,635.717319726944
+20	Implement Traffic Classification on Router4 to distinguish between different traffic types.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router4
+interface FastEthernet0/1
+ ip traffic-classify
+ no shutdown
+~~~",True,None,154.8427813053131
+21	Configure Router1 to apply shaping to outbound traffic based on IP addresses.	Packet Forwarding,general_config,router,3,3,"inherit
+~~~
+Router1
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,179.34179019927979
+22	Implement Class-Based Shaping on Router2 to manage bandwidth usage.	Packet Forwarding,general_config,router,3,3,"inherit
+~~~
+Router2
+interface GigabitEthernet0/0
+ no shutdown
+~~~",True,None,140.56003212928772
+23	Configure Router3 to classify and mark packets using NBAR (Network-Based Application Recognition).	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router3
+ip nbar protocol-discovery
+interface FastEthernet0/0
+ no shutdown
+ ip nbar application-classify
+~~~",True,None,160.11696600914001
+24	Set up Router4 to prioritize VoIP traffic using QoS pre-classification.	Packet Forwarding,qos,router,3,3,"EdgeRouter
+~~~
+Router4
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+ Router
+interface FastEthernet0/3
+~~~",True,None,655.0925920009613
+25	Implement Policer on Router1 to limit traffic from specific VLANs.	Packet Forwarding,vlan,switch,3,3,"Router
+~~~
+Router1
+interface FastEthernet0/1
+ ip police police-map vlan1
+ no shutdown
+~~~",True,None,151.944073677063
+26	Configure Router2 to prioritize traffic based on MPLS EXP markings.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router2
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+ ip address 192.168.1.1 255.255.255.0
+ ip address 192.168.2.1 255.255.255.0
+ ip address 192.168.3.1 255.255.255.0
+ ip address 192.168.4.1 255.255.255.0
+~~~",True,None,663.9487826824188
+27	Implement Class-Based Traffic Management on Router3 for traffic shaping.	Packet Forwarding,qos,router,3,3,"Router
+~~~
+Router3
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,185.66644167900085
+28	Configure Router4 to prioritize video streaming traffic using IP precedence.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router4
+interface FastEthernet0/1
+ no shutdown
+~~~",True,None,195.0343999862671
+29	Set up Router1 to apply QoS based on Layer 3 IP Precedence values.	Packet Forwarding,qos,router,3,3,"Router
+~~~
+Router1
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+interface FastEthernet0/3
+interface FastEthernet0/4
+ ip address 192.168.1.1 255.255.255.0
+ ip address 192.168.2.1 255.255.255.0
+ ip address 192.168.3.1 255.255.255.0
+ ip address 192.168.4.1 255.255.255.0
+~~~",True,None,236.50084948539734
+30	Implement Per-Hop Behavior (PHB) scheduling on Router2 for critical applications.	Packet Forwarding,general_config,router,3,3,"Router
+~~~
+Router2
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+~~~",True,None,229.83532667160034
+30	Implement Per-Hop Behavior (PHB) scheduling on Router2 for critical applications.	Packet Forwarding,general_config,router,3,3,"command3
+~~~
+Router2
+interface FastEthernet0/1
+ no shutdown
+interface FastEthernet0/2
+ ip address 192.168.1.2 255.255.255.0
+ ip address 192.168.2.2 255.255.255.0
+ ip address 192.168.3.2 255.255.255.0
+ ip address 192.168.4.2 255.255.255.0
+~~~",True,None,387.0401759147644
