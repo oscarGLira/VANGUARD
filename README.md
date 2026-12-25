@@ -69,7 +69,7 @@ post-processing) — the file names above only record *when*, not *what*.
 ├── structured_parser.py        # structured parameter extraction
 ├── template_system.py          # command templates / rule-based post-processing
 ├── verification_rag.py         # verification-first RAG orchestration (earlier design)
-├── run_pipeline.py, run_pipeline2.py   # intermediate closed-loop pipelines (with Batfish)
+├── run_pipeline.py, run_pipeline2.py   # intermediate closed-loop pipelines; run_pipeline2 = V5 + Batfish (see 5.1)
 ├── request_rag*.py, Request_v7.py      # RAG-only scripts, versions V1…V6, top-k, mandatory-commands
 ├── improve_rag_database.py, improved2.py   # corpus cleaning / improvement
 ├── generated_data*.csv         # RAG corpus (original and improved versions)
@@ -111,6 +111,63 @@ The server script is not part of this repository (**TODO: add it**).
 ```bash
 python ultimate_pipeline.py
 ```
+
+### 5.1 Run the fine-tuned model with `run_pipeline2.py` (V5 + Batfish)
+
+`run_pipeline2.py` is the earlier closed-loop pipeline ("Enhanced pipeline V5"): **requirement → classifier → decomposer →
+RAG + generator → Batfish API → repair loop** (up to 3 repair attempts, `MIN_SCORE = 0.95`). It uses the fine-tuned model
+`zephyr-finetuned:latest`, the local validators (`cisco_validator.py`), the RAG corpus `generated_data_improved2.csv` and the
+Batfish client `batfish_verifier.py`.
+
+**Step 1 – Create the fine-tuned model in Ollama** (once). The weights are not in the repo; put the GGUF next to `Modelfile`
+(or fix the `FROM` path inside it):
+```bash
+ollama create zephyr-finetuned -f Modelfile
+ollama list                      # must show zephyr-finetuned:latest
+```
+
+**Step 2 – Make sure Batfish really works.** Start the Batfish service and the verifier script on the VM, then from this machine:
+```bash
+curl http://192.168.56.110:5000/health          # must return HTTP 200 ("status": "healthy")
+python vanguard_benchmark.py check              # optional: full self-test (healthy / degraded / down)
+```
+`run_pipeline2.py` ignores the result of `initialize()`: if Batfish is down it keeps running and every validation silently
+becomes *"Batfish not initialized"*. Check first.
+
+**Step 3 – Run** from the repository root (the folder that contains `requirements/`):
+```bat
+cd /d "C:\path\to\RAG - Vanguard"
+python run_pipeline2.py
+```
+It loads every CSV in `requirements/`, prints the evaluation of each requirement (scores, Batfish errors, repairs) and a
+summary at the end. No arguments and no prompts: it runs unattended.
+
+| Item | Value |
+|---|---|
+| Output table | `verification_results_v5_batfish.csv` (overwritten at each run) |
+| Checkpoint (resume) | `checkpoint_v5_batfish.json`, saved after every requirement |
+| Resume | stop with Ctrl+C and run the same command again: it continues from `last_index + 1` |
+| Checkpoint cleanup | deleted automatically when **all** requirements are done; a new run then starts from scratch, so copy the CSV first |
+| Model | `MODEL_NAME` at the top of the file (`zephyr-finetuned:latest`) |
+| Batfish address | hard-coded in `main()`: `BatfishVerifier(host="192.168.56.110", port=5000)` |
+
+**Run the original (non-fine-tuned) model with the same script** — edit one line and use a separate checkpoint/output so
+nothing is mixed:
+```python
+MODEL_NAME      = "zephyr:latest"                          # ollama pull zephyr
+OUTPUT_FILE     = "verification_results_v5_base.csv"
+CHECKPOINT_FILE = "checkpoint_v5_base.json"
+```
+
+**Troubleshooting**
+
+| Symptom | Likely cause / fix |
+|---|---|
+| `model 'zephyr-finetuned' not found` | Step 1 not done; check `ollama list` and that the Ollama service is running |
+| `Batfish API not accessible` / `Batfish not initialized` | VM or verifier script down, or `/health` route missing (the client requires HTTP 200 there) |
+| `Object of type FileLines is not JSON serializable` | server-side bug in the verifier's `jsonify`; Batfish findings are lost (see section 6) |
+| Very slow first requirement | Ollama is loading the model; later requirements are faster |
+| Restarted from 0 | the previous run finished and removed its checkpoint |
 
 **Baseline benchmark.** One command, unattended, resumable:
 ```bash
